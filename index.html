@@ -441,6 +441,10 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .scalekey{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.84rem;color:var(--muted);margin:.2rem 0 1rem}
 .scalekey b{color:var(--ink)}
 .mylist .t em.sel{background:var(--worry);color:var(--worry-ink)}
+.info.tipbox{margin:0;padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--accent-soft)}
+.info.tipbox summary{color:var(--ink)}
+.info a{color:var(--accent);font-weight:700}
+.info.tipbox[open]{padding-bottom:1.1rem}
 .info ul{margin:.6rem 0 0;padding-left:1.15rem;display:grid;gap:.35rem;font-size:.94rem;max-width:64ch}
 /* Zeitraum */
 .range{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -817,17 +821,7 @@ function cellBtn(d,s,row){
   return '<div class="cw'+(row?' row':'')+'">'+(row?tk+btn:btn+tk)+'</div>';
 }
 function planHTML(){
-  const mo=moodOf(moodAvg()),fe=feAvg(),pc=planCounts();
-  let h='<div class="stack"><div class="tiles">'
-   +'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'über alle Einträge mit Stimmung':'Noch keine Stimmung erfasst')+'</span></div>';
-  if(fe.f!=null||fe.e!=null)h+='<div class="tile"><span class="tl">Freude / Erfolg Ø</span><span class="tv">'+(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+'</span><span class="ts">Skala 0 bis 10</span></div>';
-  if(pc.t)h+='<div class="tile"><span class="tl">Geplant</span><span class="tv">'+pc.dn+' erledigt</span><span class="ts">'+(pc.t-pc.dn?(pc.t-pc.dn)+' noch offen':'alles abgehakt')+'</span></div>';
-  h+='</div>';
-  h+='<section class="card"><div class="planhead"><div><h2>Aktivitäten</h2><p>Trage ein, was war, oder plane voraus und hake es später ab.</p></div>'
-   +'<div class="seg" role="group" aria-label="Ansicht"><button data-act="pview" data-v="week" aria-pressed="'+(state.planView==='week')+'">Woche</button><button data-act="pview" data-v="day" aria-pressed="'+(state.planView==='day')+'">Tag</button></div></div>'
-   +'<ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul>';
-  h+=state.planView==='week'?weekGrid():dayView();
-  h+='<details class="info"><summary>Tipps zum Planen</summary><ul>'
+  const tips='<details class="info tipbox"'+(state.tipsOpen?' open':'')+'><summary>Tipps zum Planen</summary><ul>'
    +'<li><strong>Nach Plan, nicht nach Lust:</strong> Die Motivation kommt oft erst beim Tun.</li>'
    +'<li><strong>Klein anfangen:</strong> Lieber eine kleine Aktivität als gar keine.</li>'
    +'<li><strong>Schritt für Schritt:</strong> zuerst eine Aktivität planen, dann einen Tag, dann eine Woche.</li>'
@@ -836,6 +830,16 @@ function planHTML(){
    +'<li>Plane auch Pflichten ein und achte auf einen Ausgleich zwischen Aktivem und Erholsamem.</li>'
    +'<li>Wähle Aktivitäten, die zu dem passen, was dir wichtig ist.</li>'
    +'<li>Ideen findest du in der <a href="#aktivitaeten" data-act="go" data-v="act">Liste angenehmer Aktivitäten</a>.</li></ul></details>';
+  const mo=moodOf(moodAvg()),fe=feAvg(),pc=planCounts();
+  let h='<div class="stack">'+tips+'<div class="tiles">'
+   +'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'über alle Einträge mit Stimmung':'Noch keine Stimmung erfasst')+'</span></div>';
+  if(fe.f!=null||fe.e!=null)h+='<div class="tile"><span class="tl">Freude / Erfolg Ø</span><span class="tv">'+(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+'</span><span class="ts">Skala 0 bis 10</span></div>';
+  if(pc.t)h+='<div class="tile"><span class="tl">Geplant</span><span class="tv">'+pc.dn+' erledigt</span><span class="ts">'+(pc.t-pc.dn?(pc.t-pc.dn)+' noch offen':'alles abgehakt')+'</span></div>';
+  h+='</div>';
+  h+='<section class="card"><div class="planhead"><div><h2>Aktivitäten</h2><p>Trage ein, was war, oder plane voraus und hake es später ab.</p></div>'
+   +'<div class="seg" role="group" aria-label="Ansicht"><button data-act="pview" data-v="week" aria-pressed="'+(state.planView==='week')+'">Woche</button><button data-act="pview" data-v="day" aria-pressed="'+(state.planView==='day')+'">Tag</button></div></div>'
+   +'<ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul>';
+  h+=state.planView==='week'?weekGrid():dayView();
   h+=infoHTML('plan')+'</section>'+patternsHTML()+reviewHTML();
   return h+'</div>';
 }
@@ -1072,7 +1076,7 @@ function actHTML(){
   });
   return h+infoHTML('act')+'</section></div>';
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open},true);
 
 /* Positives Tagebuch */
 const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
