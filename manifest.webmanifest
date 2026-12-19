@@ -1,0 +1,31 @@
+{
+  "name": "Mein Wochenbuch",
+  "short_name": "Wochenbuch",
+  "description": "Wochenplan mit Stimmung und Schlaf, Vorausplanen mit Abhaken und ein Emotionstagebuch. Alle Daten bleiben nur auf deinem Gerät.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F6F5",
+  "theme_color": "#237B76",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
