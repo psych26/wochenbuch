@@ -442,6 +442,7 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .scalekey{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.84rem;color:var(--muted);margin:.2rem 0 1rem}
 .scalekey b{color:var(--ink)}
 .mylist .t em.sel{background:var(--worry);color:var(--worry-ink)}
+.modetabs.three{grid-template-columns:1fr 1fr 1fr;max-width:480px}
 .modetabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);max-width:420px;margin:0 0 1rem}
 .modetabs button{border:0;background:transparent;padding:.65rem 1rem;border-radius:999px;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
 .modetabs button:hover{color:var(--ink)}
@@ -599,8 +600,7 @@ const SUGG=['Arbeit','Pause','Essen','Sport','Weg','Freunde','Erholung','Haushal
 const LEVELS=['leicht','mittel','stark'];
 const WC={ja:'Kann ich angehen',nein:'Kann ich nicht ändern',unklar:'Weiss nicht'};
 const MODS=[
-  {id:'plan',hash:'wochenplan',cls:'t-plan',k:'Verhaltensaktivierung',t:'Wochenplan',d:'Aktivitäten eintragen oder planen und festhalten, wie es dir dabei ging.',ic:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/>'},
-  {id:'act',hash:'aktivitaeten',cls:'t-plan',k:'Verhaltensaktivierung',t:'Angenehme Aktivitäten',d:'Herausfinden, was dir Freude macht, und eine persönliche Liste für die Planung erstellen.',ic:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>'},
+  {id:'plan',hash:'wochenplan',cls:'t-plan',k:'Verhaltensaktivierung',t:'Wochenplan',d:'Aktivitäten eintragen und planen, wie es dir dabei ging, und eine Liste angenehmer Aktivitäten.',ic:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/>'},
   {id:'emo',hash:'emotionen',cls:'t-emo',k:'Am Abend, 5 bis 10 Minuten',t:'Emotionstagebuch',d:'Die Gefühle des Tages auswählen und auf Wunsch ihre Stärke angeben.',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>'},
   {id:'ten',hash:'spannung',cls:'t-ten',k:'Nach der DBT, etwa stündlich',t:'Spannungskurve',d:'Die innere Anspannung von 0 bis 100 einschätzen und notieren, welcher Skill geholfen hat.',ic:'<path d="M3 17l4-5 4 3 4-9 6 10"/><path d="M3 21h18"/>'},
   {id:'sleep',hash:'schlaf',cls:'t-sleep',k:'Am Morgen',t:'Schlaftagebuch',d:'Wie du geschlafen hast, kurz oder mit genauen Zeiten.',ic:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.2 6.2 0 0 0 9.5 9.5z"/>'},
@@ -610,7 +610,7 @@ const MODS=[
   {id:'kit',hash:'skills',cls:'t-ten',k:'Nach der DBT',t:'Skills und Krisenplan',d:'Woran du merkst, dass es schwierig wird, was dir dann hilft und wen du erreichen kannst.',ic:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5h5"/>'},
   {id:'worry',hash:'gedanken',cls:'t-worry',k:'Grübel-Journal',t:'Sorgen ablegen',d:'Wenn die Gedanken kreisen: Sorgen aufschreiben, sortieren und für heute ablegen.',ic:'<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>'}
 ];
-const ORDER=['plan','act','emo','good','thought','worry','ten','kit','sleep','eat'];
+const ORDER=['plan','emo','good','thought','worry','ten','kit','sleep','eat'];
 MODS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const INFO={
   act:['Wenn es einem schlecht geht, macht man oft weniger von dem, was guttut, und dadurch geht es einem noch schlechter. Die Liste hilft dir herauszufinden, was dir Freude macht. Besonders wertvoll sind Aktivitäten, die du sehr angenehm findest, aber selten machst: Diese kannst du im Wochenplan gezielt einplanen. Die Vorschläge sind eine Auswahl, ergänze deine eigenen.','Lewinsohn &amp; Graf (1973); MacPhillamy &amp; Lewinsohn (1982), Pleasant Events Schedule; Hautzinger (2013), Kognitive Verhaltenstherapie bei Depressionen.'],
@@ -818,22 +818,22 @@ function render(){
 }
 function focusFk(fk){const n=app.querySelector('[data-fk="'+(window.CSS&&CSS.escape?CSS.escape(fk):fk)+'"]');if(n)n.focus({preventScroll:true})}
 const statusHTML=()=>'<span class="status" id="status" data-k="'+state.st+'" role="status"><i></i><span>'+STAT[state.st]+'</span></span>';
-const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],act:['Verhaltensaktivierung','Angenehme Aktivitäten'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Skills und Krisenplan'],worry:['Grübel-Journal','Sorgen ablegen'],sum:['Zusammenfassung','Rückblick']};
+const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],act:['Verhaltensaktivierung','Wochenplan'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Skills und Krisenplan'],worry:['Grübel-Journal','Sorgen ablegen'],sum:['Zusammenfassung','Rückblick']};
 
 function headerHTML(){
   const t=new Date();
   if(state.view==='home'){
     return '<header class="top"><div class="toprow"><p class="eyebrow">'+greeting()+' · '+DAYS[(t.getDay()+6)%7]+', '+t.getDate()+'. '+ML[t.getMonth()]+'</p>'
-      +(state.app==='available'?'<button class="chipbtn" data-act="app">Als App installieren</button>':'')+'</div>'
+      +(state.app==='available'?'<button class="chipbtn" data-act="app">Auf dem Computer installieren</button>':'')+'</div>'
       +'<h1>Selbstbeobachtung</h1><p class="lede">Protokolle und Übungen, um besser zu verstehen, wie es dir geht. Für dich allein oder begleitend zu einer Therapie oder Beratung.</p>'
       +'<div>'+statusHTML()+'</div></header>';
   }
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
   const top='<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
     +'<p class="eyebrow" style="margin-top:.6rem">'+ti[0]+'</p><h1>'+ti[1]+'</h1></header>';
-  if(state.view==='sum'||state.view==='kit'||state.view==='act')return top+'<div class="weekbar">'+statusHTML()+'</div>';
   const fut=state.weekStart>mondayOf(t);
-  const tabs=state.view==='plan'?'<div class="modetabs" role="group" aria-label="Aktuell oder planen"><button data-act="week" data-n="0" aria-pressed="'+cur+'">Aktuelle Woche</button><button data-act="plan-next" aria-pressed="'+fut+'">Planen</button></div>':'';
+  const isA=state.view==='act',tabs=(state.view==='plan'||isA)?'<div class="modetabs three" role="group" aria-label="Bereich im Wochenplan"><button data-act="tab-cur" aria-pressed="'+(!isA&&cur)+'">Aktuell</button><button data-act="plan-next" aria-pressed="'+(!isA&&fut)+'">Planen</button><button data-act="go" data-v="act" aria-pressed="'+isA+'">Ideen</button></div>':'';
+  if(state.view==='sum'||state.view==='kit'||state.view==='act')return top+tabs+'<div class="weekbar">'+statusHTML()+'</div>';
   return top+tabs+'<div class="weekbar"><div class="weeknav">'
     +'<button class="iconbtn" data-act="week" data-n="-1" aria-label="Vorherige Woche">'+ICO.l+'</button>'
     +'<div class="weeklabel"><b>'+wl.main+'</b><span>'+wl.sub+(state.weekStart>mondayOf(t)?' · Planung':'')+'</span></div>'
@@ -843,7 +843,7 @@ function headerHTML(){
 }
 
 /* Startseite */
-const GROUPS=[['Aktivität und Stimmung',['plan','act','good']],['Gefühle und Anspannung',['emo','ten','kit']],['Gedanken',['thought','worry']],['Körper',['sleep','eat']]];
+const GROUPS=[['Aktivität und Stimmung',['plan','good']],['Gefühle und Anspannung',['emo','ten','kit']],['Gedanken',['thought','worry']],['Körper',['sleep','eat']]];
 function toolCard(m){
   return '<a class="tool row '+m.cls+'" href="#'+m.hash+'" data-act="go" data-v="'+m.id+'"><span class="ti">'+svg(m.ic,'',24)+'</span><span class="tx"><b>'+m.t+'</b><small>'+m.d+'</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a>';
 }
@@ -879,7 +879,6 @@ function todayItems(){
   if(on('ten')){const n=Object.keys(tenOf(d)).length;it.push({done:false,t:'Anspannung jetzt einschätzen',s:n?pl(n,'Eintrag','Einträge')+' heute':'Spannungskurve',a:'today-ten'})}
   if(on('eat')){const n=eatOf(d).length,nm=nextMeal(d);it.push({done:false,t:nm?nm.n+' ('+nm.t+') eintragen':'Essen eintragen',s:n?pl(n,'Eintrag','Einträge')+' heute':'Esstagebuch',a:'today-eat',v:nm?nm.id:''})}
   if(on('worry')&&state.wt)it.push({done:false,t:'Grübelzeit um '+state.wt,s:'Etwa 15 Minuten, danach bewusst abschliessen',a:'today-worry'});
-  if(backupDue())it.push({done:false,t:'Daten sichern',s:lastBackup()?'Die letzte Sicherung ist über einen Monat her':'Noch keine Sicherung vorhanden',a:'today-backup'});
   return it;
 }
 function todayHTML(){
@@ -945,7 +944,7 @@ function planHTML(){
    +'<li>Verabrede dich mit anderen, das macht verbindlicher.</li>'
    +'<li>Plane auch Pflichten ein und achte auf einen Ausgleich zwischen Aktivem und Erholsamem.</li>'
    +'<li>Wähle Aktivitäten, die zu dem passen, was dir wichtig ist.</li>'
-   +'<li>Ideen findest du in der <a href="#aktivitaeten" data-act="go" data-v="act">Liste angenehmer Aktivitäten</a>.</li></ul></details>';
+   +'<li>Ideen findest du oben unter «Ideen» in der Liste angenehmer Aktivitäten.</li></ul></details>';
   const mo=moodOf(moodAvg()),fe=feAvg(),pc=planCounts();
   let h='<div class="stack">'+tips+'<div class="tiles">'
    +(tips&&!mo?'':'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'über alle Einträge mit Stimmung':'Noch keine Stimmung erfasst')+'</span></div>');
@@ -1187,12 +1186,12 @@ function actRow(n,own){
 }
 function actHTML(){
   const fav=actFav();
-  let h='<div class="stack"><section class="card"><div class="planhead" style="margin-bottom:.6rem"><div><h2>Meine angenehmen Aktivitäten</h2><p>Alles, was du mit ++ bewertest, landet hier und erscheint als Vorschlag im Wochenplan.</p></div></div>';
+  let h='<div class="stack"><section class="card"><div class="planhead" style="margin-bottom:.6rem"><div><h2>Meine angenehmen Aktivitäten</h2><p>Alles, was du mit ++ bewertest, landet hier und erscheint beim Planen als Vorschlag.</p></div></div>';
   if(fav.length){
     const rare=fav.filter(n=>actR(n).f===0);
     h+='<div class="top6 mylist" style="margin:0">'+fav.map(n=>'<span class="t pos">'+esc(n)+(actR(n).f===0?'<em class="sel">selten</em>':'')+'</span>').join('')+'</div>';
     if(rare.length)h+='<p class="pnote" style="margin-top:.8rem">«Selten» heisst: sehr angenehm, aber in den letzten 30 Tagen nicht gemacht. Diese Aktivitäten eignen sich besonders gut zum Einplanen.</p>';
-    h+='<p style="margin:1rem 0 0"><a class="chipbtn" href="#wochenplan" data-act="go" data-v="plan" style="text-decoration:none;color:var(--ink)">Im Wochenplan einplanen →</a></p>';
+    h+='<p style="margin:1rem 0 0"><a class="chipbtn" href="#wochenplan" data-act="plan-next" style="text-decoration:none;color:var(--ink)">Jetzt einplanen →</a></p>';
   }else h+='<p class="pnote">Noch leer. Bewerte unten, wie angenehm du die Aktivitäten findest.</p>';
   h+='</section><section class="card"><div class="planhead" style="margin-bottom:.6rem"><div><h2>Was ist mir wichtig?</h2><p>Aktivitäten wirken länger, wenn sie zu dem passen, was dir wichtig ist. Wähle Lebensbereiche und notiere, was du dort mehr tun möchtest. Optional.</p></div></div>'
    +'<div class="sugg dist" style="margin:0 0 .8rem">'+VALS.map(v=>'<button type="button" data-act="val" data-v="'+esc(v)+'" aria-pressed="'+(state.vals[v]!=null)+'">'+v+'</button>').join('')+'</div>'
@@ -1652,7 +1651,7 @@ function backupHTML(){
    +(due?'<p class="hint warn" style="margin:0">'+(l?'Deine letzte Sicherung ist über einen Monat her.':'Du hast deine Daten noch nie gesichert.')+' Sichere sie am besten jetzt.</p>':(l?'<p class="pnote">Letzte Sicherung: '+fmtDate(new Date(l))+'</p>':''))
    +'<div class="actions"><button class="btn" data-act="backup-export">Daten sichern</button><button class="btn" data-act="backup-import">Daten wiederherstellen</button><input type="file" id="backup-file" accept="application/json,.json" hidden></div>'
    +'<p class="pnote" id="backup-msg" role="status">'+esc(state.backupMsg||'Beim Wiederherstellen werden Einträge der gleichen Wochen ersetzt.')+'</p>'
-   +'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">App-Sperre</h3><p class="pnote">'+(pin?'Die App ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die App mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div></section>';
+   +'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">Sperre mit PIN</h3><p class="pnote">'+(pin?'Die Seite ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die Seite mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div></section>';
 }
 const PINK='wb1-pin';
 function pinData(){try{return JSON.parse(lsGet(PINK)||'null')}catch(e){return null}}
@@ -1675,7 +1674,7 @@ let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(lockOn()&&hiddenAt&&Date.now()-hiddenAt>5*60000&&!document.body.classList.contains('locked'))showLock()});
 function openPin(){
   sh={type:'pin',fk:null};
-  showSheet(head('App-Sperre','PIN festlegen')+'<p class="pnote" style="margin:-.4rem 0 1rem">4 bis 8 Ziffern. Merk sie dir gut: Ohne PIN lässt sich die Sperre nur aufheben, indem alle Einträge auf diesem Gerät gelöscht werden.</p>'
+  showSheet(head('Sperre mit PIN','PIN festlegen')+'<p class="pnote" style="margin:-.4rem 0 1rem">4 bis 8 Ziffern. Merk sie dir gut: Ohne PIN lässt sich die Sperre nur aufheben, indem alle Einträge auf diesem Gerät gelöscht werden.</p>'
     +'<label class="fl" for="pin-a">Neue PIN</label><input type="password" id="pin-a" inputmode="numeric" maxlength="8" autocomplete="off">'
     +'<label class="fl" for="pin-b" style="margin-top:.8rem">PIN wiederholen</label><input type="password" id="pin-b" inputmode="numeric" maxlength="8" autocomplete="off">'
     +'<p class="pnote" id="pin-msg" role="status" style="margin-top:.6rem"></p><div class="actions" style="margin-top:1rem"><span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
@@ -2007,7 +2006,8 @@ const H={
   'ten-help':()=>{state.tenHelp=!state.tenHelp;lsSet('wb1-tenhelp',state.tenHelp?'1':'0');render();focusFk('')},
   'kit-del':el=>{const g=el.dataset.g,a=(state.kit[g]||[]).slice();a.splice(+el.dataset.i,1);state.kit[g]=a;scheduleSettings();render()},
   'kit-sug':el=>{const g=el.dataset.g,v=el.dataset.v,a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render()},
-  'plan-next':()=>{const nm=addDays(mondayOf(new Date()),7);if(state.weekStart<nm)changeWeek(nm)},
+  'plan-next':()=>{const nm=addDays(mondayOf(new Date()),7);if(state.view!=='plan')go('plan');if(state.weekStart<nm)changeWeek(nm)},
+  'tab-cur':()=>{if(state.view!=='plan')go('plan');if(!isCurrentWeek())changeWeek(mondayOf(new Date()))},
   'sheet-dif':el=>{const v=+el.dataset.v;sh.dif=sh.dif===v?null:v;paintKind()},
   'sheet-dur':el=>{sh.dur=+el.dataset.v;paintKind()},
   'grid-mode':el=>{state.grid=Object.assign({},state.grid,{mode:el.dataset.v==='24'?'24':'day'});scheduleSettings();render()},

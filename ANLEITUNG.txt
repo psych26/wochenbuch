@@ -5,7 +5,7 @@ Inhalt dieses Ordners
 - index.html            die Seite
 - manifest.webmanifest  macht die Seite auf dem Handy installierbar (Home-Bildschirm)
 - sw.js                 macht die Seite offline nutzbar
-- icon-*.png, apple-touch-icon.png   App-Symbol
+- icon-*.png, apple-touch-icon.png   Symbol
 - fonts/                Schriften (werden mitgeliefert, keine Verbindung zu Google)
 
 Datenschutz und Speicherung
@@ -28,7 +28,7 @@ Wichtig: Immer den ganzen Ordner hochladen, nicht nur index.html.
 Die Seite muss ueber https erreichbar sein, damit die Offline-Funktion arbeitet.
 
 Tipp fuer iPhone-Nutzer
-Seite in Safari oeffnen > Teilen > "Zum Home-Bildschirm". Dann startet sie wie eine App.
+Seite in Safari oeffnen > Teilen > "Zum Home-Bildschirm". Dann startet sie mit eigenem Symbol und ohne Browserleiste.
 Safari kann Website-Daten loeschen, wenn eine Seite laengere Zeit nicht genutzt wird.
 Auf dem Home-Bildschirm passiert das nicht. Trotzdem gelegentlich "Daten sichern".
 
