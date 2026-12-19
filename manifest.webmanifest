@@ -1,6 +1,6 @@
 {
-  "name": "Mein Begleitheft",
-  "short_name": "Begleitheft",
+  "name": "Therapie-Journal",
+  "short_name": "Therapie-Journal",
   "description": "Wochenplan, Emotionstagebuch, Spannungskurve, Schlaftagebuch, Esstagebuch und Grübel-Journal für die Therapie. Alle Daten bleiben nur auf deinem Gerät.",
   "lang": "de",
   "start_url": "./",

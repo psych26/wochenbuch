@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#237B76">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Begleitheft">
+<meta name="apple-mobile-web-app-title" content="Therapie-Journal">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Mein Begleitheft</title>
+<title>Therapie-Journal</title>
 <style>
 html{color-scheme:light}body{margin:0}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
@@ -736,7 +736,7 @@ function headerHTML(){
   if(state.view==='home'){
     return '<header class="top"><div class="toprow"><p class="eyebrow">'+greeting()+' · '+DAYS[(t.getDay()+6)%7]+', '+t.getDate()+'. '+ML[t.getMonth()]+'</p>'
       +(state.app==='available'?'<button class="chipbtn" data-act="app">Als App installieren</button>':'')+'</div>'
-      +'<h1>Mein Begleitheft</h1><p class="lede">Halte fest, wie es dir geht, entdecke, was dir guttut, und nimm deine Notizen mit in die Therapie.</p>'
+      +'<h1>Therapie-Journal</h1><p class="lede">Protokolle zur Selbstbeobachtung und Übungen, begleitend zur Psychotherapie.</p>'
       +'<div>'+statusHTML()+'</div></header>';
   }
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
@@ -1539,7 +1539,7 @@ document.addEventListener('change',e=>{
         for(const k in o.data){if(k.indexOf('wb1:anon:')!==0||typeof o.data[k]!=='string')continue;JSON.parse(o.data[k]);localStorage.setItem(k,o.data[k]);n++}
         if(!n)throw 0;
         await loadSettings();await loadWeek();state.loading=false;render();backupMsg('Sicherung wiederhergestellt.');
-      }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei vom Begleitheft wählen.')}
+      }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei vom Therapie-Journal wählen.')}
     };
     r.readAsText(f);e.target.value='';
   }
