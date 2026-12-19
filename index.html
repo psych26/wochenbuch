@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#237B76">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wochenbuch">
+<meta name="apple-mobile-web-app-title" content="Begleitheft">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Mein Wochenbuch</title>
+<title>Mein Begleitheft</title>
 <style>
 html{color-scheme:light}body{margin:0}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
@@ -388,10 +388,16 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .range button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .dates{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
 .dates label{display:grid;gap:.3rem;font-size:.84rem;font-weight:700}
-input[type="date"]{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:.55rem .8rem}
+input[type="date"]{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:.55rem .8rem;width:11.5rem}
+/* iOS: Zeit- und Datumsfelder sonst breiter als ihre Spalte */
+input[type="time"],input[type="date"]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:3rem;line-height:1.2;text-align:left}
+input[type="time"]::-webkit-date-and-time-value,input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
+.sgrid>*,.sgrid label>*{min-width:0}
+.sgrid label{grid-template-rows:1fr auto;align-items:end}
+input[type="number"]{height:3rem}
 /* Sheet */
 #sheet .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:var(--scrim);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);animation:fade .18s ease-out}
-#sheet .panel{width:100%;max-width:500px;max-height:92vh;overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;padding:1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:rise .24s cubic-bezier(.2,.8,.2,1)}
+#sheet .panel{width:100%;max-width:500px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;padding:1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:rise .24s cubic-bezier(.2,.8,.2,1)}
 @media (min-width:640px){#sheet .overlay{align-items:center;padding:1.5rem}#sheet .panel{border-radius:28px;padding-bottom:1.4rem}}
 .phead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
 .phead h2{font-size:1.7rem;line-height:1.1}
@@ -683,7 +689,7 @@ function headerHTML(){
   if(state.view==='home'){
     return '<header class="top"><div class="toprow"><p class="eyebrow">'+greeting()+' · '+DAYS[(t.getDay()+6)%7]+', '+t.getDate()+'. '+ML[t.getMonth()]+'</p>'
       +(state.app==='available'?'<button class="chipbtn" data-act="app">Als App installieren</button>':'')+'</div>'
-      +'<h1>Mein Wochenbuch</h1><p class="lede">Beobachte, wie es dir geht, plane, was dir guttut, und bring deine Notizen in die Therapie mit.</p>'
+      +'<h1>Mein Begleitheft</h1><p class="lede">Halte fest, wie es dir geht, entdecke, was dir guttut, und nimm deine Notizen mit in die Therapie.</p>'
       +'<div>'+statusHTML()+'</div></header>';
   }
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
@@ -1355,7 +1361,7 @@ document.addEventListener('change',e=>{
         for(const k in o.data){if(k.indexOf('wb1:anon:')!==0||typeof o.data[k]!=='string')continue;JSON.parse(o.data[k]);localStorage.setItem(k,o.data[k]);n++}
         if(!n)throw 0;
         await loadSettings();await loadWeek();state.loading=false;render();backupMsg('Sicherung wiederhergestellt.');
-      }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei vom Wochenbuch wählen.')}
+      }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei vom Begleitheft wählen.')}
     };
     r.readAsText(f);e.target.value='';
   }
