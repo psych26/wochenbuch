@@ -26,6 +26,7 @@ html{color-scheme:light}body{margin:0}
   --pos:#237B76; --neg:#A8476A; --neg-ink:#FFFFFF; --neg-soft:#F8E4EB;
   --worry:#94650F; --worry-soft:#F8EDD5; --worry-ink:#FFFFFF;
   --ten:#B4532A; --ten-soft:#FBE6DC; --ten-ink:#FFFFFF; --eat:#4E7A27; --eat-soft:#E5F0D6; --eat-ink:#FFFFFF;
+  --good:#9C3F8A; --good-soft:#F6E4F1; --good-ink:#FFFFFF; --thought:#2F6FA8; --thought-soft:#E0ECF7; --thought-ink:#FFFFFF;
   --glow1:rgba(35,123,118,.17); --glow2:rgba(110,100,220,.13);
   --m2-bg:#3FAF86; --m2-fg:#0E2A21; --m1-bg:#A9DCC2; --m1-fg:#12362A; --m0-bg:#F5E3A0; --m0-fg:#3B3210; --mn1-bg:#F7B98B; --mn1-fg:#4A2508; --mn2-bg:#EB8294; --mn2-fg:#4A0F1D;
   --shadow:0 1px 2px rgba(23,40,43,.06),0 10px 28px rgba(23,40,43,.07);
@@ -40,6 +41,7 @@ html{color-scheme:light}body{margin:0}
   --pos:#5CC6BD; --neg:#E58AA9; --neg-ink:#2B0F1B; --neg-soft:#3B2230;
   --worry:#E3B261; --worry-soft:#3A2F1A; --worry-ink:#2A1E06;
   --ten:#F09A72; --ten-soft:#3D2820; --ten-ink:#2A1208; --eat:#A6D277; --eat-soft:#25321A; --eat-ink:#15220A;
+  --good:#E79AD5; --good-soft:#3A2236; --good-ink:#2A0F25; --thought:#8EC0F0; --thought-soft:#1E2E3F; --thought-ink:#0D1C2B;
   --glow1:rgba(92,198,189,.12); --glow2:rgba(140,130,255,.12);
   --m2-bg:#1F8A68; --m2-fg:#F0FBF6; --m1-bg:#2E5F4F; --m1-fg:#DFF3EA; --m0-bg:#5B5128; --m0-fg:#F6EBC0; --mn1-bg:#7A4A25; --mn1-fg:#FBE3CF; --mn2-bg:#8A2F43; --mn2-fg:#FBDDE3;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);
@@ -51,6 +53,7 @@ html{color-scheme:light}body{margin:0}
   --pos:#5CC6BD; --neg:#E58AA9; --neg-ink:#2B0F1B; --neg-soft:#3B2230;
   --worry:#E3B261; --worry-soft:#3A2F1A; --worry-ink:#2A1E06;
   --ten:#F09A72; --ten-soft:#3D2820; --ten-ink:#2A1208; --eat:#A6D277; --eat-soft:#25321A; --eat-ink:#15220A;
+  --good:#E79AD5; --good-soft:#3A2236; --good-ink:#2A0F25; --thought:#8EC0F0; --thought-soft:#1E2E3F; --thought-ink:#0D1C2B;
   --glow1:rgba(92,198,189,.12); --glow2:rgba(140,130,255,.12);
   --m2-bg:#1F8A68; --m2-fg:#F0FBF6; --m1-bg:#2E5F4F; --m1-fg:#DFF3EA; --m0-bg:#5B5128; --m0-fg:#F6EBC0; --mn1-bg:#7A4A25; --mn1-fg:#FBE3CF; --mn2-bg:#8A2F43; --mn2-fg:#FBDDE3;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);
@@ -131,7 +134,7 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spaci
 .btn.worry{background:var(--worry);border-color:var(--worry);color:var(--worry-ink)}
 
 /* Kacheln */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
 .tile{display:grid;gap:.2rem;align-content:start;padding:1rem 1.15rem;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
 .tile .tl{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .tile .tv{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-size:1.5rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -382,6 +385,40 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .mtag{display:inline-block;padding:.05rem .55rem;border-radius:999px;background:var(--neg-soft);color:var(--ink);font-weight:700;font-size:.75rem}
 .checkrow{display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font-size:.92rem;cursor:pointer;margin-bottom:.5rem}
 .checkrow input{width:20px;height:20px;accent-color:var(--eat);flex:none}
+.t-good{--tc:var(--good);--tcs:var(--good-soft)}
+.t-thought{--tc:var(--thought);--tcs:var(--thought-soft)}
+.btn.thought{background:var(--thought);border-color:var(--thought);color:var(--thought-ink)}
+.wentry.as-btn{width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.wentry.as-btn:hover{border-color:var(--thought)}
+.wentry .wt.sm{font-size:.9rem;color:var(--muted)}
+/* Hilfe Spannung */
+.helpbox{padding:1rem 1.1rem;border-radius:18px;background:var(--ten-soft);border:1px solid var(--line);margin:0 0 .4rem}
+.helpbox .hbh{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.6rem}
+.helpbox .hbh b{font-family:var(--font-display);font-size:1.05rem}
+.helpbox ul{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+.helpbox li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.7rem;align-items:start;font-size:.92rem}
+.helpbox li>b{display:inline-grid;place-items:center;height:1.45rem;border-radius:999px;font-size:.72rem}
+.helpbox .linkbtn{margin-top:.6rem;padding-left:0}
+.iconbtn.sm{width:34px;height:34px;flex:none}
+.zrow{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}
+/* Skills */
+.kitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
+.kitg{padding:1rem 1.1rem;border-radius:18px;border:1px solid var(--line);background:var(--surface-2);display:grid;gap:.6rem;align-content:start;min-width:0}
+.kitg h3{font-size:1.05rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.zb{display:inline-grid;place-items:center;min-width:3.4rem;height:1.45rem;padding:0 .45rem;border-radius:999px;font-size:.72rem;font-family:var(--font-body)}
+.kitl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.kitl li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .4rem .4rem .8rem;border-radius:12px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
+.kitg .customform{margin-top:0}
+.kitg .sugg{margin:0}
+.crisis h2{font-size:1.2rem}
+.crl{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.5rem}
+.crl li{display:flex;align-items:center;gap:.8rem}
+.crl a{flex:none;min-width:3.8rem;text-align:center;padding:.35rem .7rem;border-radius:999px;background:var(--neg-soft);color:var(--ink);font-weight:700;font-family:var(--font-display);text-decoration:none;font-size:1.05rem}
+/* Positives */
+.goodrow{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.7rem;align-items:start;margin-top:.9rem}
+.goodrow .gn{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--good-soft);color:var(--good);font-weight:700;font-family:var(--font-display);margin-top:.45rem}
+.goodrow .gi{display:grid;gap:.35rem;min-width:0}
+.goodrow input.sub{font-size:.9rem;padding:.5rem .8rem;background:transparent;height:auto}
 /* Zeitraum */
 .range{display:flex;flex-wrap:wrap;gap:.4rem}
 .range button{padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:.88rem}
@@ -485,9 +522,17 @@ const MODS=[
   {id:'ten',hash:'spannung',cls:'t-ten',k:'Nach der DBT, etwa stündlich',t:'Spannungskurve',d:'Die innere Anspannung von 0 bis 100 einschätzen und notieren, welcher Skill geholfen hat.',ic:'<path d="M3 17l4-5 4 3 4-9 6 10"/><path d="M3 21h18"/>'},
   {id:'sleep',hash:'schlaf',cls:'t-sleep',k:'Am Morgen',t:'Schlaftagebuch',d:'Wie du geschlafen hast, kurz oder mit genauen Zeiten.',ic:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.2 6.2 0 0 0 9.5 9.5z"/>'},
   {id:'eat',hash:'essen',cls:'t-eat',k:'Direkt nach dem Essen',t:'Esstagebuch',d:'Was, wann und wo du gegessen hast, und wie es dir dabei ging.',ic:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 3c-2 0-3 3-3 6.5S15 13 17 13v8"/>'},
+  {id:'good',hash:'positiv',cls:'t-good',k:'Drei gute Dinge, am Abend',t:'Positives Tagebuch',d:'Jeden Abend drei Dinge notieren, die gut waren, auch ganz kleine.',ic:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'},
+  {id:'thought',hash:'protokoll',cls:'t-thought',k:'Kognitive Verhaltenstherapie',t:'Gedankenprotokoll',d:'Belastende Gedanken in vier kurzen Schritten prüfen und ausgewogener sehen.',ic:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'},
+  {id:'kit',hash:'skills',cls:'t-ten',k:'Nach der DBT',t:'Meine Skills',d:'Was dir bei hoher, mittlerer und tiefer Anspannung hilft und wen du anrufen kannst.',ic:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5h5"/>'},
   {id:'worry',hash:'gedanken',cls:'t-worry',k:'Grübel-Journal',t:'Gedanken ablegen',d:'Wenn die Gedanken kreisen: aufschreiben, sortieren und für heute ablegen.',ic:'<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>'}
 ];
+const ORDER=['plan','emo','good','thought','worry','ten','kit','sleep','eat'];
+MODS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const INFO={
+  good:['Bei gedrückter Stimmung fällt der Blick vor allem auf das, was schiefläuft. Wer abends drei gute Dinge aufschreibt und überlegt, wie es dazu kam, richtet die Aufmerksamkeit bewusst auch auf Positives. In einer bekannten Studie waren Teilnehmende danach über Monate zufriedener und weniger depressiv.','Seligman, Steen, Park &amp; Peterson (2005), «Three Good Things».'],
+  thought:['Wie wir uns fühlen, hängt oft weniger von der Situation ab als davon, wie wir sie bewerten. Automatische Gedanken kommen schnell, wirken überzeugend und sind oft zu negativ. Das Protokoll hilft, sie zu erkennen, zu prüfen und durch einen ausgewogeneren Gedanken zu ergänzen. Es ist ein Kernstück der kognitiven Verhaltenstherapie bei Depression und Angst.','Beck et al. (1979); Greenberger &amp; Padesky (2016), Mind over Mood.'],
+  kit:['In einer Krise ist es schwer, klar zu denken und sich an hilfreiche Strategien zu erinnern. Deshalb stellt man sie vorher zusammen, am besten in der Therapie und geordnet nach Höhe der Anspannung. So weisst du im schwierigen Moment, was du tun kannst. Solche persönlichen Pläne mit Strategien und Kontakten haben sich auch in schweren Krisen bewährt.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining; Stanley &amp; Brown (2012), Safety Planning.'],
   plan:['Wer niedergeschlagen ist, zieht sich oft zurück und erlebt weniger Schönes und weniger Erfolg. Das drückt die Stimmung weiter. Das Protokoll zeigt, welche Aktivitäten dir guttun, damit du sie gezielt einplanen kannst. Diese Verhaltensaktivierung wirkt bei Depression gut. Freude und Erfolg getrennt zu bewerten hilft, auch kleine Fortschritte zu sehen.','Martell, Dimidjian &amp; Herman-Dunn (2010); Dimidjian et al. (2006); Cuijpers et al. (2007); Beck et al. (1979).'],
   emo:['Gefühle bewusst wahrzunehmen und zu benennen ist ein erster Schritt, um sie zu verstehen und mit ihnen umzugehen. Wer Gefühle feiner unterscheiden kann, kommt mit Belastungen im Schnitt besser zurecht. Über mehrere Tage werden auch Muster sichtbar.','Greenberg (2006), Emotionsfokussierte Therapie; Kashdan, Barrett &amp; McKnight (2015).'],
   ten:['Anspannung steigt oft, ohne dass man es früh bemerkt. Wer sie regelmässig einschätzt, erkennt Auslöser und Warnzeichen und kann rechtzeitig gegensteuern. In der DBT gilt als Faustregel: Bei tiefer Spannung helfen Achtsamkeitsübungen, bei mittlerer Skills zur Gefühlsregulation. Ab etwa 70 fällt klares Denken schwer, dann helfen am ehesten Stresstoleranz-Skills mit starken Sinnesreizen.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining für Borderline-Patienten.'],
@@ -497,8 +542,8 @@ const INFO={
 };
 function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
 const MORNING_UNTIL=11;
-const VIEWS={'':'home',wochenplan:'plan',emotionen:'emo',spannung:'ten',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
-const HASH={home:'',plan:'wochenplan',emo:'emotionen',ten:'spannung',sleep:'schlaf',eat:'essen',worry:'gedanken',sum:'zusammenfassung'};
+const VIEWS={'':'home',wochenplan:'plan',emotionen:'emo',positiv:'good',protokoll:'thought',spannung:'ten',skills:'kit',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
+const HASH={home:'',plan:'wochenplan',emo:'emotionen',good:'positiv',thought:'protokoll',ten:'spannung',kit:'skills',sleep:'schlaf',eat:'essen',worry:'gedanken',sum:'zusammenfassung'};
 
 const svg=(p,f,sz)=>'<svg viewBox="0 0 24 24" width="'+(sz||18)+'" height="'+(sz||18)+'" fill="'+(f||'none')+'" stroke="'+(f?'none':'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const ICO={
@@ -537,18 +582,19 @@ function defaultEmoDay(){const i=todayIdx();if(i>0&&new Date().getHours()<MORNIN
 const isCurrentWeek=()=>sameDay(state.weekStart,mondayOf(new Date()));
 
 /* ---------- Zustand ---------- */
-const emptyData=()=>({plan:{},sleep:{},emo:{},inten:{},notes:{},worry:[],review:{},ten:{},eat:{}});
+const emptyData=()=>({plan:{},sleep:{},emo:{},inten:{},notes:{},worry:[],review:{},ten:{},eat:{},good:{},thought:[]});
 function normalize(d){
   const o=emptyData();
   if(d&&typeof d==='object'){for(const k in o){if(d[k]&&typeof d[k]==='object')o[k]=d[k]}}
   if(!Array.isArray(o.worry))o.worry=[];
+  if(!Array.isArray(o.thought))o.thought=[];
   return o;
 }
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const state={view:'home',planView:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending',
-  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,tenNight:false};
-state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=defaultDay();
+  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')!=='0',sumTexts:false,kit:{h:[],m:[],l:[],p:[]}};
+state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=state.goodDay=defaultDay();
 
 /* ---------- Speicher ---------- */
 const store={mode:'local',db:null,uid:null,err:false};
@@ -573,6 +619,7 @@ async function loadSettings(){
   if(store.mode==='cloud'){try{const sn=await store.db.doc(wpath('settings')).get();if(sn.exists)s=clone(sn.data())}catch(e){store.err=true}}
   if(!s)s=readLocal('settings');
   state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'):[];
+  const k=s&&s.kit;state.kit={h:[],m:[],l:[],p:[]};if(k&&typeof k==='object')['h','m','l','p'].forEach(g=>{if(Array.isArray(k[g]))state.kit[g]=k[g].filter(x=>typeof x==='string')});
   state.mods=Array.isArray(s&&s.mods)?MODS.map(m=>m.id).filter(id=>s.mods.indexOf(id)>-1):null;
 }
 let loadToken=0;
@@ -594,7 +641,7 @@ function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(save
 function flush(){
   clearTimeout(saveTimer);
   if(!dirty&&!dirtySet)return chain;
-  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null}:null;
+  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null,kit:clone(state.kit)}:null;
   dirty=false;dirtySet=false;
   chain=chain.then(async()=>{
     let ok=true;
@@ -675,14 +722,14 @@ function render(){
   const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;
   app.classList.toggle('is-loading',state.loading);
   app.setAttribute('aria-busy',state.loading?'true':'false');
-  const body={home:homeHTML,plan:planHTML,emo:emoHTML,ten:tenHTML,sleep:sleepHTML,eat:eatHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
+  const body={home:homeHTML,plan:planHTML,emo:emoHTML,good:goodHTML,thought:thoughtHTML,ten:tenHTML,kit:kitHTML,sleep:sleepHTML,eat:eatHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
   app.innerHTML=headerHTML()+body();
   const sc2=$('.gridscroll');if(sc2)sc2.scrollLeft=sl;
   if(fk)focusFk(fk);
 }
 function focusFk(fk){const n=app.querySelector('[data-fk="'+(window.CSS&&CSS.escape?CSS.escape(fk):fk)+'"]');if(n)n.focus({preventScroll:true})}
 const statusHTML=()=>'<span class="status" id="status" data-k="'+state.st+'" role="status"><i></i><span>'+STAT[state.st]+'</span></span>';
-const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Für die Therapie','Rückblick für die Sitzung']};
+const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Meine Skills'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Für die Therapie','Rückblick für die Sitzung']};
 
 function headerHTML(){
   const t=new Date();
@@ -695,7 +742,7 @@ function headerHTML(){
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
   const top='<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
     +'<p class="eyebrow" style="margin-top:.6rem">'+ti[0]+'</p><h1>'+ti[1]+'</h1></header>';
-  if(state.view==='sum')return top+'<div class="weekbar">'+statusHTML()+'</div>';
+  if(state.view==='sum'||state.view==='kit')return top+'<div class="weekbar">'+statusHTML()+'</div>';
   return top+'<div class="weekbar"><div class="weeknav">'
     +'<button class="iconbtn" data-act="week" data-n="-1" aria-label="Vorherige Woche">'+ICO.l+'</button>'
     +'<div class="weeklabel"><b>'+wl.main+'</b><span>'+wl.sub+(state.weekStart>mondayOf(t)?' · Planung':'')+'</span></div>'
@@ -723,7 +770,7 @@ function homeHTML(){
     h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div><div class="homegrid">'+sel.map(toolCard).join('')
      +'<a class="tool wide" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',26)+'</span><h2>Rückblick für die Sitzung</h2><p>Die wichtigsten Punkte für einen Zeitraum, den du wählst, zum Beispiel seit der letzten Sitzung. Du entscheidest, was du teilst.</p><span class="go">Öffnen →</span></a></div>';
   }
-  h+=backupHTML();
+  h+=backupHTML()+crisisHTML();
   return h+'</div>';
 }
 
@@ -931,7 +978,12 @@ function tenHTML(){
   h+='<section class="card"><p class="intro">Schätze mehrmals am Tag ein, wie hoch deine innere Anspannung gerade ist, am besten etwa stündlich. 0 heisst völlig entspannt, 100 die höchste Anspannung, die du dir vorstellen kannst.</p>';
   h+=daypickHTML('tenday',d,i=>Object.keys(tenOf(i)).length);
   h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3>'+(isToday(d)?'<button class="btn ten" data-act="ten-now">Jetzt eintragen</button>':'')+'</div>';
-  h+='<ul class="zones" aria-label="Bereiche"><li><b class="tl0">0–29</b>tief</li><li><b class="tl1">30–69</b>mittel</li><li><b class="tl2">70–100</b>hoch</li></ul>';
+  if(state.tenHelp)h+='<div class="helpbox" role="note"><div class="hbh"><b>Was bedeuten die Stufen?</b><button class="iconbtn sm" data-act="ten-help" aria-label="Erklärung schliessen">'+ICO.x+'</button></div><ul>'
+    +'<li><b class="tl0">0–29</b><span><strong>Tief:</strong> Du bist ruhig oder leicht angespannt. Ein guter Moment für Achtsamkeit und für Dinge, die dir guttun.</span></li>'
+    +'<li><b class="tl1">30–69</b><span><strong>Mittel:</strong> Die Anspannung ist deutlich spürbar, klar denken geht noch. Schau hin, was los ist, und nutze Skills, die Gefühle regulieren.</span></li>'
+    +'<li><b class="tl2">70–100</b><span><strong>Hoch:</strong> Starke Anspannung, klares Denken fällt schwer. Jetzt helfen Stresstoleranz-Skills, die schnell wirken.</span></li></ul>'
+    +'<button class="linkbtn" data-act="go" data-v="kit">Meine Skills ansehen</button></div>';
+  else h+='<div class="zrow"><ul class="zones" aria-label="Stufen"><li><b class="tl0">0–29</b>tief</li><li><b class="tl1">30–69</b>mittel</li><li><b class="tl2">70–100</b>hoch</li></ul><button class="linkbtn" data-act="ten-help">Was bedeuten die Stufen?</button></div>';
   h+=tenChart(d);
   const nowH=isToday(d)?new Date().getHours():-1;
   h+='<ul class="hours">'+tenHours().map(hr=>{const e=t[hr],has=!!(e&&num(e.v));return '<li><button class="hr'+(has?' has tl'+tlv(e.v):'')+(hr===nowH?' now':'')+'" data-act="ten" data-d="'+d+'" data-h="'+hr+'" data-fk="h:'+d+':'+hr+'" aria-label="'+hr+' bis '+(hr+1)+' Uhr: '+(has?'Spannung '+e.v:'leer')+'"><span>'+hr+'–'+(hr+1)+' Uhr</span><b>'+(has?e.v:'–')+'</b></button></li>'}).join('')+'</ul>';
@@ -939,6 +991,63 @@ function tenHTML(){
   const notes=Object.keys(t).map(Number).sort((a,b)=>a-b).filter(hr=>t[hr].n||t[hr].s);
   if(notes.length)h+='<div class="group"><h3>Notizen und Skills</h3><ul class="wlist">'+notes.map(hr=>{const e=t[hr];return '<li class="wentry"><div class="wmeta"><span>'+hr+'–'+(hr+1)+' Uhr</span>'+(num(e.v)?'<span class="wtag">Spannung '+e.v+'</span>':'')+'</div>'+(e.n?'<p class="wt">'+esc(e.n)+'</p>':'')+(e.s?'<p class="wt"><b>Skill:</b> '+esc(e.s)+'</p>':'')+'</li>'}).join('')+'</ul></div>';
   return h+infoHTML('ten')+'</section></div>';
+}
+
+/* Positives Tagebuch */
+const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
+function goodHTML(){
+  const d=state.goodDay,a=state.data.good[d]||[];
+  let h='<div class="stack"><section class="card"><p class="intro">Schreib am Abend drei Dinge auf, die heute gut waren, auch ganz kleine. Wenn du magst, notiere dazu, wie es dazu kam oder was du selbst beigetragen hast.</p>';
+  h+=daypickHTML('goodday',d,i=>goodOf(i).length);
+  h+='<div class="dayhead" style="margin-top:1.3rem;margin-bottom:0"><h3>'+dayTitle(d)+'</h3></div>';
+  for(let i=0;i<3;i++){const x=a[i]||{};
+    h+='<div class="goodrow"><span class="gn" aria-hidden="true">'+(i+1)+'</span><div class="gi"><label class="sr" for="g-t-'+i+'">Gutes Ding '+(i+1)+'</label><input type="text" id="g-t-'+i+'" data-gi="'+i+'" data-gk="t" maxlength="160" autocomplete="off" placeholder="'+['Was war heute gut?','Was noch?','Und noch etwas?'][i]+'" value="'+esc(x.t||'')+'">'
+     +'<label class="sr" for="g-w-'+i+'">Wie kam es dazu?</label><input type="text" class="sub" id="g-w-'+i+'" data-gi="'+i+'" data-gk="w" maxlength="160" autocomplete="off" placeholder="Wie kam es dazu? (optional)" value="'+esc(x.w||'')+'"></div></div>';
+  }
+  return h+infoHTML('good')+'</section></div>';
+}
+
+/* Gedankenprotokoll */
+const TSTEPS=['Situation','Gedanke und Gefühl','Prüfen','Neu einschätzen'];
+function thoughtHTML(){
+  const list=state.data.thought.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
+  let h='<div class="stack"><section class="card"><p class="intro">Wenn dich etwas stark belastet: Halte die Situation und deinen ersten Gedanken fest und prüfe ihn dann in Ruhe. Du kannst nach jedem Schritt speichern und später weitermachen.</p>';
+  h+=isCurrentWeek()?'<button class="btn thought" data-act="th-new">Neues Protokoll</button>':'<p class="pnote">Neue Protokolle legst du in der aktuellen Woche an.</p>';
+  h+=infoHTML('thought')+'</section>';
+  h+='<section class="card"><div class="planhead"><div><h2>Protokolle dieser Woche</h2><p>'+(list.length?pl(list.length,'Protokoll','Protokolle'):'Noch keine Protokolle.')+'</p></div></div>';
+  if(list.length){
+    h+='<ul class="wlist">'+list.map(o=>{const x=o.x,dt=new Date(x.ts),ok=!isNaN(dt);
+      return '<li><button class="wentry as-btn" data-act="th-edit" data-i="'+o.i+'" data-fk="th:'+o.i+'"><span class="wmeta"><span>'+(ok?DS[(dt.getDay()+6)%7]+', '+dt.getDate()+'.'+(dt.getMonth()+1)+'., '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0'):'')+'</span>'+(num(x.b1)&&num(x.b2)?'<span class="wtag">Glaube '+x.b1+' % → '+x.b2+' %</span>':'')+'</span>'
+       +(x.s?'<span class="wt"><b>'+esc(x.s)+'</b></span>':'')+(x.g?'<span class="wt">Gedanke: '+esc(x.g)+'</span>':'')+(x.a?'<span class="wt">Ausgewogen: '+esc(x.a)+'</span>':'')
+       +(x.e?'<span class="wt sm">'+esc(x.e)+(num(x.f1)?' '+x.f1+(num(x.f2)?' → '+x.f2:''):'')+'</span>':'')+'</button></li>'}).join('')+'</ul>';
+  }
+  return h+'</section></div>';
+}
+
+/* Meine Skills */
+const KITG=[
+  ['h','Bei hoher Anspannung','70–100','tl2','Skills, die schnell wirken, wenn klares Denken schwerfällt.',['Intensive Bewegung, z. B. Treppen steigen','Rückwärts zählen in 7er-Schritten','Laute Musik hören','Jemanden anrufen']],
+  ['m','Bei mittlerer Anspannung','30–69','tl1','Hinschauen, was los ist, und gegensteuern.',['Gefühl benennen','Spazieren gehen','Ruhig und langsam atmen','Das Gegenteil von dem tun, was das Gefühl will']],
+  ['l','Bei tiefer Anspannung','0–29','tl0','Achtsam sein, auftanken und vorbeugen.',['Achtsam atmen','5-4-3-2-1-Übung','Etwas Schönes einplanen','Regelmässig essen und schlafen']],
+  ['p','Menschen, die ich erreichen kann','','','Name und Telefonnummer, zum Beispiel aus deinem Umfeld.',[]]
+];
+function kitHTML(){
+  let h='<div class="stack"><section class="card"><p class="intro">Stell hier zusammen, was dir bei welcher Anspannung hilft, am besten gemeinsam in der Therapie. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.</p><div class="kitgrid">';
+  KITG.forEach(g=>{
+    const list=state.kit[g[0]]||[],sug=g[5].filter(x=>list.indexOf(x)<0);
+    h+='<div class="kitg"><h3>'+(g[3]?'<b class="zb '+g[3]+'">'+g[2]+'</b>':'')+g[1]+'</h3><p class="pnote">'+g[4]+'</p>'
+     +(list.length?'<ul class="kitl">'+list.map((x,i)=>'<li><span>'+esc(x)+'</span><button class="chipx" data-act="kit-del" data-g="'+g[0]+'" data-i="'+i+'" aria-label="'+esc(x)+' entfernen">'+ICO.x+'</button></li>').join('')+'</ul>':'')
+     +'<form class="customform" id="kit-form-'+g[0]+'"><label class="sr" for="kit-in-'+g[0]+'">Hinzufügen: '+g[1]+'</label><input type="text" id="kit-in-'+g[0]+'" data-fk="kit-in-'+g[0]+'" maxlength="80" autocomplete="off" placeholder="'+(g[0]==='p'?'z. B. Anna, 079 123 45 67':'Eigenen Skill hinzufügen')+'"><button class="btn" type="submit">Hinzufügen</button></form>'
+     +(sug.length?'<div class="sugg" aria-label="Vorschläge">'+sug.map(x=>'<button type="button" data-act="kit-sug" data-g="'+g[0]+'" data-v="'+esc(x)+'">+ '+esc(x)+'</button>').join('')+'</div>':'')
+     +'</div>';
+  });
+  return h+'</div>'+infoHTML('kit')+'</section>'+crisisHTML()+'</div>';
+}
+function crisisHTML(){
+  return '<section class="card crisis"><h2>Wenn es dir sehr schlecht geht</h2><p class="pnote" style="margin-top:.3rem">Du musst da nicht allein durch. Hier erreichst du rund um die Uhr jemanden:</p><ul class="crl">'
+    +'<li><a href="tel:144">144</a><span>Notruf, Sanität</span></li>'
+    +'<li><a href="tel:143">143</a><span>Die Dargebotene Hand, für Erwachsene</span></li>'
+    +'<li><a href="tel:147">147</a><span>Pro Juventute, für Kinder und Jugendliche</span></li></ul></section>';
 }
 
 /* Esstagebuch */
@@ -983,7 +1092,7 @@ async function buildSum(){
   const r=sumRange(),weeks=[];for(let m=mondayOf(r.from);m<=r.to;m=addDays(m,7))weeks.push(m);
   const datas=await Promise.all(weeks.map(m=>readWeek(weekKeyOf(m))));
   if(tok!==sumTok)return;
-  const S={from:r.from,to:r.to,n:r.n,plan:[],nights:[],emo:[],notes:[],worry:[],ten:[],tenHigh:0,tenDays:0,skills:[],eat:[],eatDays:0,reviews:[]};
+  const S={from:r.from,to:r.to,n:r.n,plan:[],nights:[],emo:[],notes:[],worry:[],ten:[],tenHigh:0,tenDays:0,skills:[],eat:[],eatDays:0,reviews:[],good:[],goodDays:0,thought:[]};
   weeks.forEach((m,wi)=>{
     const D=datas[wi];
     for(let d=0;d<7;d++){
@@ -996,35 +1105,57 @@ async function buildSum(){
       for(const h in T){const e=T[h]||{};if(num(e.v)){S.ten.push(e.v);any=true;if(e.v>=70)S.tenHigh++}if(e.s)S.skills.push(e.s)}
       if(any)S.tenDays++;
       const E=D.eat[d]||[];if(E.length){S.eatDays++;E.forEach(x=>S.eat.push(x))}
+      const G=(D.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());if(G.length){S.goodDays++;G.forEach(x=>S.good.push({dt:dt,t:x.t,w:x.w}))}
     }
     (D.worry||[]).forEach(x=>{const t=new Date(x.ts);if(isNaN(t))return;const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(t0>=r.from&&t0<=r.to)S.worry.push(x)});
+    (D.thought||[]).forEach(x=>{const t=new Date(x.ts);if(isNaN(t))return;const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(t0>=r.from&&t0<=r.to)S.thought.push(x)});
     const R=D.review||{};if(R.good||R.change)S.reviews.push({wk:isoWeek(m).wk,r:R});
   });
   state.sumData=S;state.sumBusy=false;render();
 }
 function sumSections(){
-  const S=state.sumData,out=[];if(!S)return out;
+  const S=state.sumData,out=[],T=state.sumTexts;if(!S)return out;
   const flat=s=>String(s).replace(/\s+/g,' ').trim(),names=a=>a.map(x=>x.name).join(', ');
-  if(isOn('plan')){
-    const mo=moodOf(moodAvgL(S.plan)),fe=feAvg(S.plan),pc=planCounts(S.plan),g=actGroups(S.plan),r=[['Stimmung Ø',mo?mo.short:'keine Angabe']];
+  const dl=dt=>DS[(dt.getDay()+6)%7]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'.',tsD=x=>{const t=new Date(x.ts);return isNaN(t)?'':dl(t)};
+  const avg=(a,k)=>Math.round(a.reduce((s,x)=>s+x[k],0)/a.length);
+  if(S.plan.length||S.reviews.length){
+    const mo=moodOf(moodAvgL(S.plan)),fe=feAvg(S.plan),pc=planCounts(S.plan),g=actGroups(S.plan),r=[];
+    if(mo)r.push(['Stimmung Ø',mo.short]);
     if(fe.f!=null||fe.e!=null)r.push(['Freude / Erfolg Ø',(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+' (0–10)']);
     if(pc.t)r.push(['Geplant',pc.dn+' von '+pc.t+' erledigt']);
     [['Hebt die Stimmung',topBy(g,'m',4,.5,true)],['Drückt die Stimmung',topBy(g,'m',4,-.5,false)],['Viel Freude',topBy(g,'f',3,5,true)],['Viel Erfolg',topBy(g,'e',3,5,true)]].forEach(x=>{if(x[1].length)r.push([x[0],names(x[1])])});
     S.reviews.forEach(v=>{if(v.r.good)r.push(['Gutgetan (KW '+v.wk+')',flat(v.r.good)]);if(v.r.change)r.push(['Anders machen (KW '+v.wk+')',flat(v.r.change)])});
-    out.push({t:'Aktivitäten und Stimmung',rows:r});
+    if(r.length)out.push({t:'Aktivitäten und Stimmung',rows:r});
   }
-  if(isOn('emo')){
-    const ec=emoCounts(S.emo).slice(0,8),r=[['Ausgefüllt',S.emo.length+' von '+S.n+' Tagen']];
+  if(S.emo.length||(T&&S.notes.length)){
+    const ec=emoCounts(S.emo).slice(0,8),r=[];
+    if(S.emo.length)r.push(['Ausgefüllt',S.emo.length+' von '+S.n+' Tagen']);
     if(ec.length)r.push(['Häufigste Gefühle',ec.map(x=>x.name+' '+x.n+'×'+(x.lv?' ('+LEVELS[Math.round(x.lv)-1]+')':'')).join(', ')]);
-    out.push({t:'Gefühle',rows:r,q:state.sumNotes?S.notes.map(x=>DS[(x.dt.getDay()+6)%7]+' '+x.dt.getDate()+'.'+(x.dt.getMonth()+1)+'.: '+flat(x.t)):[]});
+    out.push({t:'Gefühle',rows:r,q:T?S.notes.map(x=>dl(x.dt)+': '+flat(x.t)):[]});
   }
-  if(isOn('ten')){
-    const v=S.ten,r=[['Erfasst',pl(v.length,'Eintrag','Einträge')+' an '+S.tenDays+' von '+S.n+' Tagen']];
-    if(v.length){r.push(['Spannung Ø',String(Math.round(v.reduce((a,b)=>a+b,0)/v.length))]);r.push(['Höchster Wert',String(Math.max.apply(null,v))]);r.push(['Hohe Spannung (ab 70)',S.tenHigh+'×'])}
+  if(S.good.length){
+    out.push({t:'Positives Tagebuch',rows:[['Ausgefüllt',S.goodDays+' von '+S.n+' Tagen'],['Gute Dinge notiert',String(S.good.length)]],q:T?S.good.map(x=>dl(x.dt)+': '+flat(x.t)+(x.w?' (wie: '+flat(x.w)+')':'')):[]});
+  }
+  if(S.thought.length){
+    const b=S.thought.filter(x=>num(x.b1)&&num(x.b2)),f=S.thought.filter(x=>num(x.f1)&&num(x.f2)),r=[['Protokolle',String(S.thought.length)]];
+    if(b.length)r.push(['Glaube an den ersten Gedanken Ø',avg(b,'b1')+' % → '+avg(b,'b2')+' %']);
+    if(f.length)r.push(['Stärke des Gefühls Ø',avg(f,'f1')+' → '+avg(f,'f2')]);
+    const em={};S.thought.forEach(x=>{if(x.e){const k=x.e.trim();em[k]=(em[k]||0)+1}});const ek=Object.keys(em).sort((a,c)=>em[c]-em[a]);
+    if(ek.length)r.push(['Gefühle',ek.slice(0,6).map(k=>k+' '+em[k]+'×').join(', ')]);
+    out.push({t:'Gedankenprotokolle',rows:r,q:T?S.thought.map(x=>tsD(x)+': '+[x.s,x.g?'Gedanke: '+x.g:'',x.a?'Ausgewogen: '+x.a:''].filter(Boolean).map(flat).join(' · ')):[]});
+  }
+  if(S.worry.length){
+    const st=S.worry.filter(x=>x.s),r=[['Gedanken abgelegt',String(S.worry.length)]];
+    if(st.length)r.push(['Schritte erledigt',st.filter(x=>x.dn).length+' von '+st.length]);
+    out.push({t:'Gedanken abgelegt',rows:r,q:T?S.worry.map(x=>tsD(x)+': '+flat(x.t||'')+(x.s?' → '+x.s+(x.dn?' (erledigt)':''):'')):[]});
+  }
+  if(S.ten.length||S.skills.length){
+    const v=S.ten,r=[];
+    if(v.length){r.push(['Erfasst',pl(v.length,'Eintrag','Einträge')+' an '+S.tenDays+' von '+S.n+' Tagen']);r.push(['Spannung Ø',String(Math.round(v.reduce((a,c)=>a+c,0)/v.length))]);r.push(['Höchster Wert',String(Math.max.apply(null,v))]);if(S.tenHigh)r.push(['Hohe Spannung (ab 70)',S.tenHigh+'×'])}
     if(S.skills.length){const u=[],seen={};S.skills.forEach(x=>{const k=x.trim().toLowerCase();if(k&&!seen[k]){seen[k]=1;u.push(x.trim())}});r.push(['Eingesetzte Skills',u.slice(0,12).join(', ')])}
     out.push({t:'Spannung',rows:r});
   }
-  if(isOn('sleep')){
+  if(S.nights.length){
     const st=sleepStats(S.nights),r=[['Erfasste Nächte',st.n+' von '+S.n]];
     if(st.min!=null)r.push(['Schlafdauer Ø',fmtHM(st.min)]);
     if(st.q!=null)r.push(['Qualität Ø',SLEEPQ[Math.round(st.q)-1]]);
@@ -1032,15 +1163,11 @@ function sumSections(){
     if(st.sol!=null)r.push(['Einschlafdauer Ø',Math.round(st.sol)+' Min.']);
     out.push({t:'Schlaf',rows:r});
   }
-  if(isOn('eat')){
-    const r=[['Erfasst',pl(S.eat.length,'Eintrag','Einträge')+' an '+S.eatDays+' von '+S.n+' Tagen']];
-    if(S.eatDays){r.push(['Einträge pro Tag Ø',fmt1(S.eat.length/S.eatDays)]);r.push(['Mit * markiert',S.eat.filter(x=>x.x).length+'×']);r.push(['Erbrechen oder Abführmittel',S.eat.filter(x=>x.e).length+'×'])}
+  if(S.eat.length){
+    const r=[['Erfasst',pl(S.eat.length,'Eintrag','Einträge')+' an '+S.eatDays+' von '+S.n+' Tagen'],['Einträge pro Tag Ø',fmt1(S.eat.length/S.eatDays)]];
+    const xs=S.eat.filter(x=>x.x).length,es=S.eat.filter(x=>x.e).length;
+    if(xs)r.push(['Mit * markiert',xs+'×']);if(es)r.push(['Erbrechen oder Abführmittel',es+'×']);
     out.push({t:'Essen',rows:r});
-  }
-  if(isOn('worry')){
-    const st=S.worry.filter(x=>x.s),r=[['Gedanken abgelegt',String(S.worry.length)]];
-    if(st.length)r.push(['Schritte erledigt',st.filter(x=>x.dn).length+' von '+st.length]);
-    out.push({t:'Gedanken abgelegt',rows:r,q:state.sumWorry?S.worry.map(x=>flat(x.t||'')+(x.s?' → '+x.s+(x.dn?' (erledigt)':''):'')):[]});
   }
   return out;
 }
@@ -1052,15 +1179,16 @@ function sumLines(){
 }
 function sumHTML(){
   const r=sumRange(),S=state.sumData,t0=today0();
-  let h='<div class="stack"><section class="card stack"><p class="intro" style="margin:0">Die wichtigsten Punkte für die nächste Sitzung. Wähle den Zeitraum, zum Beispiel seit der letzten Sitzung. Es erscheinen nur die Bereiche, die du nutzt.</p>'
+  let h='<div class="stack"><section class="card stack"><p class="intro" style="margin:0">Die wichtigsten Punkte für die nächste Sitzung. Wähle den Zeitraum, zum Beispiel seit der letzten Sitzung. Es erscheint nur, was du in dieser Zeit ausgefüllt hast.</p>'
    +'<div><div class="fl" id="rg-lbl">Zeitraum</div><div class="range" role="group" aria-labelledby="rg-lbl">'
    +[[7,'7 Tage'],[14,'14 Tage'],[21,'3 Wochen'],[28,'4 Wochen'],['c','Eigener Zeitraum']].map(x=>'<button data-act="sum-p" data-v="'+x[0]+'" aria-pressed="'+(String(state.sum.p)===String(x[0]))+'">'+x[1]+'</button>').join('')+'</div>';
   if(state.sum.p==='c')h+='<div class="dates" style="margin-top:.8rem"><label>Von<input type="date" id="sum-from" value="'+dstr(r.from)+'" max="'+dstr(t0)+'"></label><label>Bis<input type="date" id="sum-to" value="'+dstr(r.to)+'" max="'+dstr(t0)+'"></label></div>';
   h+='<p class="pnote" style="margin-top:.6rem">'+fmtDate(r.from)+' bis '+fmtDate(r.to)+' · '+r.n+' Tage'+(r.n>=184?' (höchstens 6 Monate)':'')+'</p></div>';
   if(!S||state.sumBusy)return h+'<p class="pnote">Lädt …</p></section></div>';
-  sumSections().forEach(s=>{h+='<div class="sumsec"><h3>'+s.t+'</h3><dl class="kv">'+s.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>'+(s.q||[]).map(q=>'<p class="quote">'+esc(q)+'</p>').join('')+'</div>'});
-  const opts=(isOn('emo')?'<label><input type="checkbox" id="sum-notes"'+(state.sumNotes?' checked':'')+'> Tagesnotizen einschliessen</label>':'')+(isOn('worry')?'<label><input type="checkbox" id="sum-worry"'+(state.sumWorry?' checked':'')+'> Abgelegte Gedanken einschliessen</label>':'');
-  h+='<div class="sumsec">'+(opts?'<div class="opts">'+opts+'</div>':'')
+  const secs=sumSections(),anyT=S.notes.length||S.worry.length||S.thought.length||S.good.length;
+  if(!secs.length&&!anyT)return h+'<p class="pnote">Für diesen Zeitraum gibt es noch keine Einträge.</p></section></div>';
+  secs.forEach(s=>{h+='<div class="sumsec"><h3>'+s.t+'</h3>'+(s.rows.length?'<dl class="kv">'+s.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':'')+(s.q||[]).map(q=>'<p class="quote">'+esc(q)+'</p>').join('')+'</div>'});
+  h+='<div class="sumsec">'+(anyT?'<div class="opts"><label><input type="checkbox" id="sum-texts"'+(state.sumTexts?' checked':'')+'> Persönliche Texte einschliessen (Notizen, Gedanken, gute Dinge)</label></div>':'')
    +'<div class="actions"><button class="btn primary" data-act="sum-copy">Als Text kopieren</button>'+(!window.claude?'<button class="btn" data-act="sum-file">Als Textdatei speichern</button>':'')+'</div>'
    +'<p class="pnote" role="status" id="sum-msg">'+esc(state.msg)+'</p>'
    +(state.sumText?'<textarea id="sum-text" readonly style="min-height:14rem">'+esc(sumLines().join('\n'))+'</textarea>':'')+'</div>';
@@ -1092,7 +1220,7 @@ async function changeWeek(mon){
   state.loading=true;state.weekStart=mon;state.st='pending';state.wSaved=false;state.wDel=null;render();
   const ok=await loadWeek();
   if(!ok)return;
-  state.loading=false;state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=defaultDay();state.st=baseStatus();render();
+  state.loading=false;state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=state.goodDay=defaultDay();state.st=baseStatus();render();
 }
 function go(v){
   if(!HASH.hasOwnProperty(v))v='home';
@@ -1206,18 +1334,20 @@ function openTen(d,hr){
    +'<div class="fl" id="tv-lbl">Wie hoch ist deine Anspannung?</div>'
    +'<div class="scale ten" role="radiogroup" aria-labelledby="tv-lbl">'+[0,10,20,30,40,50,60,70,80,90,100].map(v=>'<button type="button" role="radio" aria-checked="false" data-act="sheet-tv" data-v="'+v+'">'+v+'</button>').join('')+'</div>'
    +'<div class="scale-ends"><span>0 = völlig entspannt</span><span>100 = maximal</span></div>'
-   +'<p class="hint" id="tz" hidden></p>'
+   +'<p class="hint" id="tz" hidden></p><p class="pnote" id="tcr" hidden style="margin:-.5rem 0 1rem">Im Notfall: <a href="tel:144">144</a> · Die Dargebotene Hand <a href="tel:143">143</a></p>'
    +'<label class="fl" for="t-n">Was war los? (optional)</label><input type="text" id="t-n" maxlength="160" autocomplete="off" placeholder="z. B. Streit, Termin, allein zu Hause" value="'+esc(e.n||'')+'">'
-   +'<label class="fl" for="t-s" style="margin-top:.9rem">Welchen Skill hast du eingesetzt? (optional)</label><input type="text" id="t-s" maxlength="120" autocomplete="off" placeholder="z. B. Atemübung, Musik, Spaziergang" value="'+esc(e.s||'')+'">'
+   +'<label class="fl" for="t-s" style="margin-top:.9rem">Welchen Skill hast du eingesetzt? (optional)</label><input type="text" id="t-s" maxlength="120" autocomplete="off" placeholder="z. B. Atemübung, Musik, Spaziergang" value="'+esc(e.s||'')+'">'+'<div class="sugg" id="t-chips" aria-label="Deine Skills"></div>'
    +'<div class="actions" style="margin-top:1.3rem"><button type="button" class="btn danger" data-act="sheet-clear">Löschen</button><span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
   paintTen();const f=root.querySelector('[data-act="sheet-tv"]');if(f)f.focus();
 }
 function paintTen(){
   root.querySelectorAll('[data-act="sheet-tv"]').forEach(b=>{const on=+b.dataset.v===sh.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
-  const z=$('#tz');if(!z)return;
-  if(sh.v==null){z.hidden=true;return}
-  z.hidden=false;
-  z.textContent=sh.v>=70?'Hohe Anspannung: Jetzt helfen am ehesten Stresstoleranz-Skills, zum Beispiel aus deinem Notfallkoffer.':sh.v>=30?'Mittlere Anspannung: ein guter Moment, hinzuschauen, was los ist, und gegenzusteuern.':'Tiefe Anspannung: ein guter Moment für Achtsamkeitsübungen.';
+  const z=$('#tz'),cr=$('#tcr'),ch=$('#t-chips');if(!z)return;
+  if(sh.v==null){z.hidden=true;cr.hidden=true;ch.innerHTML='';return}
+  const lv=sh.v>=70?'h':sh.v>=30?'m':'l',list=state.kit[lv]||[];
+  z.hidden=false;cr.hidden=sh.v<70;
+  z.textContent=(sh.v>=70?'Hohe Anspannung: Jetzt helfen am ehesten Stresstoleranz-Skills, die schnell wirken.':sh.v>=30?'Mittlere Anspannung: ein guter Moment, hinzuschauen, was los ist, und gegenzusteuern.':'Tiefe Anspannung: ein guter Moment für Achtsamkeit und für Dinge, die dir guttun.')+(list.length?' Deine Skills dafür stehen unten, tippe einen an.':'');
+  ch.innerHTML=list.map(x=>'<button type="button" data-act="t-chip" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('');
 }
 function delTen(d,hr){const T=Object.assign({},tenOf(d));delete T[hr];if(Object.keys(T).length)state.data.ten[d]=T;else delete state.data.ten[d]}
 function saveTen(){
@@ -1237,6 +1367,36 @@ function openEat(d,i){
    +'<label class="fl" for="e-k">Situation, Gedanken, Gefühle (optional)</label><textarea id="e-k" maxlength="400" placeholder="Was war los? Wie ging es dir vorher und nachher?">'+esc(x&&x.k||'')+'</textarea>'
    +'<div class="actions" style="margin-top:1.3rem">'+(x?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
   const f=$('#e-f');if(f)f.focus();
+}
+function openThought(i){
+  const x=i!=null?state.data.thought[i]:null;
+  sh={type:'thought',i:i,step:1,x:x?clone(x):{},fk:x?'th:'+i:null};
+  showSheet(head('Gedankenprotokoll',x?'Protokoll bearbeiten':'Neues Protokoll')+'<div id="th-body"></div><div class="actions" id="th-foot" style="margin-top:1.3rem"></div>');
+  paintThought();
+}
+function paintThought(){
+  const x=sh.x,st=sh.step;
+  const sc=(k,lbl)=>'<div class="fl" id="l-'+k+'" style="margin-top:1rem">'+lbl+'</div><div class="scale" role="radiogroup" aria-labelledby="l-'+k+'">'+[0,10,20,30,40,50,60,70,80,90,100].map(v=>'<button type="button" role="radio" aria-checked="'+(x[k]===v)+'" class="'+(x[k]===v?'on':'')+'" data-act="th-sc" data-k="'+k+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
+  let b='<p class="eyebrow" style="margin:0 0 .8rem">Schritt '+st+' von 4 · '+TSTEPS[st-1]+'</p>';
+  if(st===1)b+='<label class="fl" for="th-s">Was ist passiert?</label><textarea id="th-s" maxlength="500" placeholder="Wann, wo, mit wem? Beschreibe nur die Situation.">'+esc(x.s||'')+'</textarea>';
+  if(st===2)b+='<label class="fl" for="th-g">Was ging dir durch den Kopf?</label><textarea id="th-g" maxlength="500" placeholder="z. B. «Ich mache sowieso alles falsch.»">'+esc(x.g||'')+'</textarea>'+sc('b1','Wie stark glaubst du diesen Gedanken? (in %)')
+    +'<label class="fl" for="th-e" style="margin-top:1rem">Welches Gefühl hattest du?</label><input type="text" id="th-e" maxlength="60" autocomplete="off" placeholder="z. B. Traurigkeit, Angst, Ärger" value="'+esc(x.e||'')+'">'+sc('f1','Wie stark war das Gefühl? (0 bis 100)');
+  if(st===3)b+=(x.g?'<p class="hint">Dein Gedanke: «'+esc(x.g)+'»</p>':'')+'<label class="fl" for="th-c">Was spricht gegen den Gedanken?</label><textarea id="th-c" maxlength="600" placeholder="Welche Fakten passen nicht dazu? Was würdest du einer guten Freundin sagen?">'+esc(x.c||'')+'</textarea>'
+    +'<label class="fl" for="th-a" style="margin-top:1rem">Wie kannst du es auch sehen?</label><textarea id="th-a" maxlength="500" placeholder="Ein ausgewogener, realistischer Gedanke">'+esc(x.a||'')+'</textarea>';
+  if(st===4)b+=(x.g?'<p class="hint">Dein erster Gedanke: «'+esc(x.g)+'»</p>':'')+sc('b2','Wie stark glaubst du ihn jetzt? (in %)')+sc('f2','Wie stark ist das Gefühl'+(x.e?' ('+esc(x.e)+')':'')+' jetzt?');
+  $('#th-body').innerHTML=b;
+  $('#th-foot').innerHTML=(st>1?'<button type="button" class="btn" data-act="th-step" data-n="-1">Zurück</button>':(sh.i!=null?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':''))
+    +'<span class="sp"></span>'+(st<4?'<button type="button" class="btn" data-act="sheet-save">Speichern</button><button type="button" class="btn primary" data-act="th-step" data-n="1">Weiter</button>':'<button type="button" class="btn primary" data-act="sheet-save">Speichern</button>');
+  const f=root.querySelector('#th-body textarea,#th-body input,#th-body button');if(f)f.focus();
+  const pn=root.querySelector('.panel');if(pn)pn.scrollTop=0;
+}
+function saveThought(){
+  const x={},src=sh.x;
+  ['s','g','e','c','a'].forEach(k=>{const v=String(src[k]||'').trim();if(v)x[k]=v});
+  ['b1','f1','b2','f2'].forEach(k=>{if(num(src[k]))x[k]=src[k]});
+  const a=state.data.thought.slice(),empty=!x.s&&!x.g&&!x.c&&!x.a;
+  if(sh.i!=null){if(empty)a.splice(sh.i,1);else{x.ts=a[sh.i].ts;a[sh.i]=x}}else if(!empty){x.ts=new Date().toISOString();a.push(x)}
+  state.data.thought=a;scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
 }
 function saveEat(){
   const g=id=>$('#'+id).value.trim();
@@ -1306,6 +1466,15 @@ const H={
   'eat-edit':el=>openEat(+el.dataset.d,+el.dataset.i),
   'sheet-tv':el=>{const v=+el.dataset.v;sh.v=sh.v===v?null:v;paintTen()},
   'sum-p':el=>{const v=el.dataset.v;if(v==='c'){const r=sumRange();state.sum.from=dstr(r.from);state.sum.to=dstr(r.to);state.sum.p='c'}else state.sum.p=+v;buildSum()},
+  goodday:el=>{state.goodDay=+el.dataset.d;render()},
+  'th-new':()=>openThought(null),
+  'th-edit':el=>openThought(+el.dataset.i),
+  'th-sc':el=>{const k=el.dataset.k,v=+el.dataset.v;sh.x[k]=sh.x[k]===v?null:v;root.querySelectorAll('[data-act="th-sc"][data-k="'+k+'"]').forEach(b=>{const on=+b.dataset.v===sh.x[k];b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})},
+  'th-step':el=>{sh.step=Math.min(4,Math.max(1,sh.step+ +el.dataset.n));paintThought()},
+  't-chip':el=>{const i=$('#t-s');if(!i)return;const v=el.dataset.v,cur=i.value.trim();i.value=cur?(cur.indexOf(v)>-1?cur:cur+', '+v):v},
+  'ten-help':()=>{state.tenHelp=!state.tenHelp;lsSet('wb1-tenhelp',state.tenHelp?'1':'0');render();focusFk('')},
+  'kit-del':el=>{const g=el.dataset.g,a=(state.kit[g]||[]).slice();a.splice(+el.dataset.i,1);state.kit[g]=a;scheduleSettings();render()},
+  'kit-sug':el=>{const g=el.dataset.g,v=el.dataset.v,a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render()},
   scrim:(el,e)=>{if(e.target===el)closeAndFocus()},
   'sheet-close':()=>closeAndFocus(),
   'sheet-sug':el=>{const i=$('#act-input');i.value=el.dataset.v;i.focus()},
@@ -1315,10 +1484,10 @@ const H={
   'sheet-fe':()=>{sh.fe=!sh.fe;state.feOpen=sh.fe;lsSet('wb1-fe',sh.fe?'1':'0');paintFE()},
   'sheet-f':el=>{const v=+el.dataset.v;sh.f=sh.f===v?null:v;paintFE()},
   'sheet-e':el=>{const v=+el.dataset.v;sh.e=sh.e===v?null:v;paintFE()},
-  'sheet-save':()=>{({cell:()=>saveCell(false),sleep:saveSleep,ten:saveTen,eat:saveEat})[sh.type]()},
+  'sheet-save':()=>{({cell:()=>saveCell(false),sleep:saveSleep,ten:saveTen,eat:saveEat,thought:saveThought})[sh.type]()},
   'sheet-savenext':()=>saveCell(true),
   'sheet-clear':()=>{
-    if(sh.type==='cell')delete state.data.plan[sh.d+'_'+sh.s];else if(sh.type==='sleep')delete state.data.sleep[sh.d];else if(sh.type==='ten')delTen(sh.d,sh.h);else if(sh.type==='eat'&&sh.i!=null){const a=eatOf(sh.d).slice();a.splice(sh.i,1);setEat(sh.d,a)}
+    if(sh.type==='cell')delete state.data.plan[sh.d+'_'+sh.s];else if(sh.type==='sleep')delete state.data.sleep[sh.d];else if(sh.type==='ten')delTen(sh.d,sh.h);else if(sh.type==='eat'&&sh.i!=null){const a=eatOf(sh.d).slice();a.splice(sh.i,1);setEat(sh.d,a)}else if(sh.type==='thought'&&sh.i!=null){state.data.thought=state.data.thought.filter((_,j)=>j!==sh.i);sh.fk=null}
     scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
   },
   'sheet-q':el=>{const v=+el.dataset.v;sh.q=sh.q===v?null:v;paintSleep()},
@@ -1328,6 +1497,8 @@ const H={
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=H[el.dataset.act];if(f)f(el,e)});
 document.addEventListener('submit',e=>{
+  const kf=/^kit-form-([hmlp])$/.exec(e.target.id||'');
+  if(kf){e.preventDefault();const g=kf[1],inp=$('#kit-in-'+g),v=(inp&&inp.value||'').trim().slice(0,80);if(!v)return;const a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render();focusFk('kit-in-'+g);return}
   if(e.target.id!=='custom-form')return;e.preventDefault();
   const v=$('#custom-input').value.trim().slice(0,30);if(!v)return;
   const all=POS.concat(NEG,state.custom),ex=all.find(x=>x.toLowerCase()===v.toLowerCase()),name=ex||v;
@@ -1341,6 +1512,12 @@ document.addEventListener('input',e=>{
   if(id==='custom-input')state.customDraft=e.target.value;
   else if(id==='note'){const v=e.target.value;if(v.trim())state.data.notes[state.emoDay]=v;else delete state.data.notes[state.emoDay];scheduleSave()}
   else if(id==='review-good'||id==='review-change'){const r=Object.assign({},state.data.review||{}),k=id==='review-good'?'good':'change',v=e.target.value;if(v.trim())r[k]=v;else delete r[k];state.data.review=r;scheduleSave()}
+  else if(e.target.dataset&&e.target.dataset.gk){
+    const d=state.goodDay,i=+e.target.dataset.gi,k=e.target.dataset.gk,a=(state.data.good[d]||[]).slice();
+    while(a.length<3)a.push({});a[i]=Object.assign({},a[i]);if(e.target.value.trim())a[i][k]=e.target.value;else delete a[i][k];
+    if(a.some(x=>x&&(x.t||x.w)))state.data.good[d]=a;else delete state.data.good[d];scheduleSave();
+  }
+  else if(/^th-[sgeca]$/.test(id)&&sh&&sh.type==='thought')sh.x[id.slice(3)]=e.target.value;
   else if(id==='w-text')state.wDraft.t=e.target.value;
   else if(id==='w-step')state.wDraft.s=e.target.value;
   else if(sh&&sh.type==='sleep'&&/^s-/.test(id))paintSleep();
@@ -1348,7 +1525,8 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='sum-from'||id==='sum-to'){if(e.target.value){state.sum[id==='sum-from'?'from':'to']=e.target.value;buildSum()}return}
-  if(id==='sum-notes'){state.sumNotes=e.target.checked;state.sumText=false;render();focusFk('')}
+  if(id==='sum-texts'){state.sumTexts=e.target.checked;state.sumText=false;render()}
+  else if(id==='sum-notes'){state.sumNotes=e.target.checked;state.sumText=false;render();focusFk('')}
   else if(id==='sum-worry'){state.sumWorry=e.target.checked;state.sumText=false;render()}
   else if(id==='backup-file'){
     const f=e.target.files&&e.target.files[0];if(!f)return;
