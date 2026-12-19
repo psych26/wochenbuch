@@ -1,7 +1,7 @@
 {
   "name": "Mein Wochenbuch",
   "short_name": "Wochenbuch",
-  "description": "Wochenplan zur Verhaltensaktivierung, Emotionstagebuch, Schlaftagebuch und Grübel-Journal. Alle Daten bleiben nur auf deinem Gerät.",
+  "description": "Wochenplan, Emotionstagebuch, Spannungskurve, Schlaftagebuch, Esstagebuch und Grübel-Journal für die Therapie. Alle Daten bleiben nur auf deinem Gerät.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

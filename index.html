@@ -2,7 +2,7 @@
 <html lang="de"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Wochenplan zur Verhaltensaktivierung, Emotionstagebuch, Schlaftagebuch und Grübel-Journal. Alle Daten bleiben nur auf deinem Gerät.">
+<meta name="description" content="Wochenplan, Emotionstagebuch, Spannungskurve, Schlaftagebuch, Esstagebuch und Grübel-Journal für die Therapie. Alle Daten bleiben nur auf deinem Gerät.">
 <meta name="theme-color" content="#237B76">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,6 +25,7 @@ html{color-scheme:light}body{margin:0}
   --sleep:#5359C9; --sleep-soft:#E8E9FA; --sleep-ink:#2A2F86; --sleep-ink-on:#FFFFFF;
   --pos:#237B76; --neg:#A8476A; --neg-ink:#FFFFFF; --neg-soft:#F8E4EB;
   --worry:#94650F; --worry-soft:#F8EDD5; --worry-ink:#FFFFFF;
+  --ten:#B4532A; --ten-soft:#FBE6DC; --ten-ink:#FFFFFF; --eat:#4E7A27; --eat-soft:#E5F0D6; --eat-ink:#FFFFFF;
   --glow1:rgba(35,123,118,.17); --glow2:rgba(110,100,220,.13);
   --m2-bg:#3FAF86; --m2-fg:#0E2A21; --m1-bg:#A9DCC2; --m1-fg:#12362A; --m0-bg:#F5E3A0; --m0-fg:#3B3210; --mn1-bg:#F7B98B; --mn1-fg:#4A2508; --mn2-bg:#EB8294; --mn2-fg:#4A0F1D;
   --shadow:0 1px 2px rgba(23,40,43,.06),0 10px 28px rgba(23,40,43,.07);
@@ -38,6 +39,7 @@ html{color-scheme:light}body{margin:0}
   --sleep:#A3A7F5; --sleep-soft:#24264A; --sleep-ink:#D6D8FF; --sleep-ink-on:#14163A;
   --pos:#5CC6BD; --neg:#E58AA9; --neg-ink:#2B0F1B; --neg-soft:#3B2230;
   --worry:#E3B261; --worry-soft:#3A2F1A; --worry-ink:#2A1E06;
+  --ten:#F09A72; --ten-soft:#3D2820; --ten-ink:#2A1208; --eat:#A6D277; --eat-soft:#25321A; --eat-ink:#15220A;
   --glow1:rgba(92,198,189,.12); --glow2:rgba(140,130,255,.12);
   --m2-bg:#1F8A68; --m2-fg:#F0FBF6; --m1-bg:#2E5F4F; --m1-fg:#DFF3EA; --m0-bg:#5B5128; --m0-fg:#F6EBC0; --mn1-bg:#7A4A25; --mn1-fg:#FBE3CF; --mn2-bg:#8A2F43; --mn2-fg:#FBDDE3;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);
@@ -48,6 +50,7 @@ html{color-scheme:light}body{margin:0}
   --sleep:#A3A7F5; --sleep-soft:#24264A; --sleep-ink:#D6D8FF; --sleep-ink-on:#14163A;
   --pos:#5CC6BD; --neg:#E58AA9; --neg-ink:#2B0F1B; --neg-soft:#3B2230;
   --worry:#E3B261; --worry-soft:#3A2F1A; --worry-ink:#2A1E06;
+  --ten:#F09A72; --ten-soft:#3D2820; --ten-ink:#2A1208; --eat:#A6D277; --eat-soft:#25321A; --eat-ink:#15220A;
   --glow1:rgba(92,198,189,.12); --glow2:rgba(140,130,255,.12);
   --m2-bg:#1F8A68; --m2-fg:#F0FBF6; --m1-bg:#2E5F4F; --m1-fg:#DFF3EA; --m0-bg:#5B5128; --m0-fg:#F6EBC0; --mn1-bg:#7A4A25; --mn1-fg:#FBE3CF; --mn2-bg:#8A2F43; --mn2-fg:#FBDDE3;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);
@@ -325,6 +328,67 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 .actions .sp{flex:1}
 
+.t-ten{--tc:var(--ten);--tcs:var(--ten-soft)}
+.t-eat{--tc:var(--eat);--tcs:var(--eat-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.eat{background:var(--eat);border-color:var(--eat);color:var(--eat-ink)}
+.btn.ten{background:var(--ten);border-color:var(--ten);color:var(--ten-ink)}
+.hint{margin:0 0 1.1rem;padding:.7rem .9rem;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);font-size:.9rem}
+/* Info */
+.info{border-top:1px solid var(--line);margin-top:1.3rem;padding-top:.9rem}
+.info summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:.92rem;list-style:none;display:inline-flex;align-items:center;gap:.45rem}
+.info summary::-webkit-details-marker{display:none}
+.info summary::before{content:"i";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:.74rem;font-weight:700;font-family:Georgia,serif;font-style:italic}
+.info[open] summary,.info summary:hover{color:var(--ink)}
+.info p{margin:.6rem 0 0;max-width:64ch;font-size:.94rem}
+.info .source{margin-top:.6rem}
+/* Bereiche */
+.homehead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.homehead h2{font-size:1.3rem}
+.modpick{--tc:var(--accent);--tcs:var(--accent-soft);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem}
+.mp2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.1rem .8rem;align-items:center;padding:.85rem 1rem;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);text-align:left}
+.mp2 .ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tcs);color:var(--tc);grid-row:span 2}
+.mp2 b{font-family:var(--font-display);font-size:1.05rem;line-height:1.2;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.mp2 small{color:var(--muted);font-size:.8rem;grid-column:2}
+.mp2 .sw{grid-row:1/span 2;grid-column:3;width:44px;height:26px;border-radius:999px;background:var(--line-strong);position:relative;transition:background .15s}
+.mp2 .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.mp2[aria-pressed="true"]{border-color:var(--tc)}
+.mp2[aria-pressed="true"] .sw{background:var(--tc)}
+.mp2[aria-pressed="true"] .sw::after{transform:translateX(18px)}
+/* Spannung */
+.tchart{width:100%;max-width:640px;height:auto;display:block;margin:.4rem 0 0}
+.tchart .zl{fill:var(--m1-bg);opacity:.4}.tchart .zm{fill:var(--m0-bg);opacity:.45}.tchart .zh{fill:var(--mn2-bg);opacity:.35}
+.tchart text{fill:var(--muted);font-size:15px;font-family:var(--font-body)}
+.tchart .ln{fill:none;stroke:var(--ten);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.tchart circle{fill:var(--ten);stroke:var(--surface);stroke-width:2.5}
+.zones{display:flex;flex-wrap:wrap;gap:.45rem;margin:0;padding:0;list-style:none}
+.zones li{display:inline-flex;align-items:center;gap:.4rem;padding:.25rem .7rem .25rem .3rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:.8rem}
+.zones b{display:inline-grid;place-items:center;min-width:3.4rem;height:1.4rem;padding:0 .4rem;border-radius:999px;font-size:.72rem}
+.tl0{background:var(--m1-bg);color:var(--m1-fg)}.tl1{background:var(--m0-bg);color:var(--m0-fg)}.tl2{background:var(--mn2-bg);color:var(--mn2-fg)}
+.hours{list-style:none;margin:1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.45rem}
+.hr{width:100%;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:14px;border:1px dashed var(--line-strong);background:var(--surface-2);font-size:.9rem;color:var(--ink)}
+.hr b{font-variant-numeric:tabular-nums}
+.hr.has{border-style:solid;border-color:transparent}
+.hr.now{outline:2px solid var(--ten);outline-offset:1px}
+.hr.has.tl0{background:var(--m1-bg);color:var(--m1-fg)}.hr.has.tl1{background:var(--m0-bg);color:var(--m0-fg)}.hr.has.tl2{background:var(--mn2-bg);color:var(--mn2-fg)}
+.scale.ten button.on{background:var(--ten);border-color:var(--ten);color:var(--ten-ink)}
+/* Essen */
+.meals{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.5rem}
+.meal{width:100%;display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.25rem .8rem;padding:.8rem 1rem;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);text-align:left;color:var(--ink)}
+.meal:hover{border-color:var(--eat)}
+.meal .mt{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
+.meal .mf{overflow-wrap:anywhere;white-space:pre-wrap}
+.meal .mm{grid-column:2;display:flex;flex-wrap:wrap;gap:.3rem .6rem;font-size:.82rem;color:var(--muted);overflow-wrap:anywhere}
+.mtag{display:inline-block;padding:.05rem .55rem;border-radius:999px;background:var(--neg-soft);color:var(--ink);font-weight:700;font-size:.75rem}
+.checkrow{display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);font-size:.92rem;cursor:pointer;margin-bottom:.5rem}
+.checkrow input{width:20px;height:20px;accent-color:var(--eat);flex:none}
+/* Zeitraum */
+.range{display:flex;flex-wrap:wrap;gap:.4rem}
+.range button{padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:.88rem}
+.range button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dates{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+.dates label{display:grid;gap:.3rem;font-size:.84rem;font-weight:700}
+input[type="date"]{font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:.55rem .8rem}
 /* Sheet */
 #sheet .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:var(--scrim);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);animation:fade .18s ease-out}
 #sheet .panel{width:100%;max-width:500px;max-height:92vh;overflow-y:auto;background:var(--surface);color:var(--ink);border-radius:28px 28px 0 0;padding:1.4rem 1.3rem calc(1.4rem + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:rise .24s cubic-bezier(.2,.8,.2,1)}
@@ -409,9 +473,26 @@ const NEG=['Angst','Panik','Schmerz','Traurigkeit','Einsamkeit','Hoffnungslosigk
 const SUGG=['Arbeit','Pause','Essen','Sport','Weg','Freunde','Erholung','Haushalt'];
 const LEVELS=['leicht','mittel','stark'];
 const WC={ja:'Kann ich angehen',nein:'Kann ich nicht ändern',unklar:'Weiss nicht'};
+const MODS=[
+  {id:'plan',hash:'wochenplan',cls:'t-plan',k:'Verhaltensaktivierung',t:'Wochenplan',d:'Aktivitäten eintragen oder planen und festhalten, wie es dir dabei ging.',ic:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/>'},
+  {id:'emo',hash:'emotionen',cls:'t-emo',k:'Am Abend, 5 bis 10 Minuten',t:'Emotionstagebuch',d:'Die Gefühle des Tages auswählen und auf Wunsch ihre Stärke angeben.',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>'},
+  {id:'ten',hash:'spannung',cls:'t-ten',k:'Nach der DBT, etwa stündlich',t:'Spannungskurve',d:'Die innere Anspannung von 0 bis 100 einschätzen und notieren, welcher Skill geholfen hat.',ic:'<path d="M3 17l4-5 4 3 4-9 6 10"/><path d="M3 21h18"/>'},
+  {id:'sleep',hash:'schlaf',cls:'t-sleep',k:'Am Morgen',t:'Schlaftagebuch',d:'Wie du geschlafen hast, kurz oder mit genauen Zeiten.',ic:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.2 6.2 0 0 0 9.5 9.5z"/>'},
+  {id:'eat',hash:'essen',cls:'t-eat',k:'Direkt nach dem Essen',t:'Esstagebuch',d:'Was, wann und wo du gegessen hast, und wie es dir dabei ging.',ic:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 3c-2 0-3 3-3 6.5S15 13 17 13v8"/>'},
+  {id:'worry',hash:'gedanken',cls:'t-worry',k:'Grübel-Journal',t:'Gedanken ablegen',d:'Wenn die Gedanken kreisen: aufschreiben, sortieren und für heute ablegen.',ic:'<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>'}
+];
+const INFO={
+  plan:['Wer niedergeschlagen ist, zieht sich oft zurück und erlebt weniger Schönes und weniger Erfolg. Das drückt die Stimmung weiter. Das Protokoll zeigt, welche Aktivitäten dir guttun, damit du sie gezielt einplanen kannst. Diese Verhaltensaktivierung wirkt bei Depression gut. Freude und Erfolg getrennt zu bewerten hilft, auch kleine Fortschritte zu sehen.','Martell, Dimidjian &amp; Herman-Dunn (2010); Dimidjian et al. (2006); Cuijpers et al. (2007); Beck et al. (1979).'],
+  emo:['Gefühle bewusst wahrzunehmen und zu benennen ist ein erster Schritt, um sie zu verstehen und mit ihnen umzugehen. Wer Gefühle feiner unterscheiden kann, kommt mit Belastungen im Schnitt besser zurecht. Über mehrere Tage werden auch Muster sichtbar.','Greenberg (2006), Emotionsfokussierte Therapie; Kashdan, Barrett &amp; McKnight (2015).'],
+  ten:['Anspannung steigt oft, ohne dass man es früh bemerkt. Wer sie regelmässig einschätzt, erkennt Auslöser und Warnzeichen und kann rechtzeitig gegensteuern. In der DBT gilt als Faustregel: Bei tiefer Spannung helfen Achtsamkeitsübungen, bei mittlerer Skills zur Gefühlsregulation. Ab etwa 70 fällt klares Denken schwer, dann helfen am ehesten Stresstoleranz-Skills mit starken Sinnesreizen.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining für Borderline-Patienten.'],
+  sleep:['Die Erinnerung an den Schlaf ist oft ungenau. Ein Tagebuch über mehrere Nächte zeigt Muster, zum Beispiel wie lange das Einschlafen dauert oder wie lange du wach im Bett liegst. Es ist die Grundlage der kognitiven Verhaltenstherapie bei Insomnie (KVT-I), der empfohlenen Erstbehandlung.','Carney et al. (2012), Consensus Sleep Diary; Riemann et al. (2017), Europäische Leitlinie Insomnie.'],
+  eat:['Das Protokoll ist ein zentraler Teil der kognitiven Verhaltenstherapie bei Essstörungen. Es zeigt, wann und in welchen Situationen schwierige Momente entstehen, und hilft, ein regelmässiges Essmuster aufzubauen. Trage möglichst direkt nach dem Essen ein, ohne Kalorien oder Gewicht. Am Anfang kann das ungewohnt oder unangenehm sein, das ist normal.','Fairburn (2008), Kognitive Verhaltenstherapie bei Essstörungen (CBT-E).'],
+  worry:['Aufschreiben entlastet: Sorgen, die notiert sind und wenn möglich einen nächsten Schritt haben, kreisen abends weniger. In Studien schliefen Menschen nach einem solchen Aufschreiben schneller ein oder grübelten weniger. Am besten schon am frühen Abend, nicht erst im Bett.','Carney &amp; Waters (2006), Constructive Worry; Scullin et al. (2018).']
+};
+function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
 const MORNING_UNTIL=11;
-const VIEWS={'':'home',wochenplan:'plan',emotionen:'emo',schlaf:'sleep',gedanken:'worry',zusammenfassung:'sum'};
-const HASH={home:'',plan:'wochenplan',emo:'emotionen',sleep:'schlaf',worry:'gedanken',sum:'zusammenfassung'};
+const VIEWS={'':'home',wochenplan:'plan',emotionen:'emo',spannung:'ten',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
+const HASH={home:'',plan:'wochenplan',emo:'emotionen',ten:'spannung',sleep:'schlaf',eat:'essen',worry:'gedanken',sum:'zusammenfassung'};
 
 const svg=(p,f,sz)=>'<svg viewBox="0 0 24 24" width="'+(sz||18)+'" height="'+(sz||18)+'" fill="'+(f||'none')+'" stroke="'+(f?'none':'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const ICO={
@@ -450,7 +531,7 @@ function defaultEmoDay(){const i=todayIdx();if(i>0&&new Date().getHours()<MORNIN
 const isCurrentWeek=()=>sameDay(state.weekStart,mondayOf(new Date()));
 
 /* ---------- Zustand ---------- */
-const emptyData=()=>({plan:{},sleep:{},emo:{},inten:{},notes:{},worry:[],review:{}});
+const emptyData=()=>({plan:{},sleep:{},emo:{},inten:{},notes:{},worry:[],review:{},ten:{},eat:{}});
 function normalize(d){
   const o=emptyData();
   if(d&&typeof d==='object'){for(const k in o){if(d[k]&&typeof d[k]==='object')o[k]=d[k]}}
@@ -460,8 +541,8 @@ function normalize(d){
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const state={view:'home',planView:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending',
-  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:''};
-state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();
+  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,tenNight:false};
+state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=defaultDay();
 
 /* ---------- Speicher ---------- */
 const store={mode:'local',db:null,uid:null,err:false};
@@ -486,6 +567,7 @@ async function loadSettings(){
   if(store.mode==='cloud'){try{const sn=await store.db.doc(wpath('settings')).get();if(sn.exists)s=clone(sn.data())}catch(e){store.err=true}}
   if(!s)s=readLocal('settings');
   state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'):[];
+  state.mods=Array.isArray(s&&s.mods)?MODS.map(m=>m.id).filter(id=>s.mods.indexOf(id)>-1):null;
 }
 let loadToken=0;
 async function loadWeek(){
@@ -506,7 +588,7 @@ function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(save
 function flush(){
   clearTimeout(saveTimer);
   if(!dirty&&!dirtySet)return chain;
-  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom)}:null;
+  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null}:null;
   dirty=false;dirtySet=false;
   chain=chain.then(async()=>{
     let ok=true;
@@ -533,15 +615,17 @@ function setStatus(k){state.st=k;const el=$('#status');if(el){el.dataset.k=k;el.
 /* ---------- Auswertung ---------- */
 function moodAvg(day){let s=0,n=0;for(const k in state.data.plan){if(day!=null&&k.split('_')[0]!==String(day))continue;const m=state.data.plan[k].m;if(num(m)){s+=m;n++}}return n?s/n:null}
 function moodOf(a){if(a==null)return null;return a>=1.5?MOODS[0]:a>=.5?MOODS[1]:a>-.5?MOODS[2]:a>-1.5?MOODS[3]:MOODS[4]}
-function feAvg(){let f=0,fn=0,e=0,en=0;for(const k in state.data.plan){const x=state.data.plan[k];if(num(x.f)){f+=x.f;fn++}if(num(x.e)){e+=x.e;en++}}return{f:fn?f/fn:null,e:en?e/en:null}}
-function planCounts(){let t=0,dn=0;for(const k in state.data.plan){const x=state.data.plan[k];if(x.pl){t++;if(x.dn)dn++}}return{t:t,dn:dn}}
-function actGroups(){
-  const g={};
-  for(const k in state.data.plan){
-    const e=state.data.plan[k],t=(e.t||'').trim();if(!t||(e.pl&&!e.dn))continue;
+const planList=()=>Object.keys(state.data.plan).map(k=>state.data.plan[k]);
+function moodAvgL(list){let s=0,n=0;list.forEach(e=>{if(num(e.m)){s+=e.m;n++}});return n?s/n:null}
+function feAvg(list){list=list||planList();let f=0,fn=0,e=0,en=0;list.forEach(x=>{if(num(x.f)){f+=x.f;fn++}if(num(x.e)){e+=x.e;en++}});return{f:fn?f/fn:null,e:en?e/en:null}}
+function planCounts(list){list=list||planList();let t=0,dn=0;list.forEach(x=>{if(x.pl){t++;if(x.dn)dn++}});return{t:t,dn:dn}}
+function actGroups(list){
+  list=list||planList();const g={};
+  list.forEach(e=>{
+    const t=(e.t||'').trim();if(!t||(e.pl&&!e.dn))return;
     const key=t.toLowerCase(),o=g[key]||(g[key]={name:t,ms:0,mn:0,fs:0,fn:0,es:0,en:0});
     if(num(e.m)){o.ms+=e.m;o.mn++}if(num(e.f)){o.fs+=e.f;o.fn++}if(num(e.e)){o.es+=e.e;o.en++}
-  }
+  });
   return Object.keys(g).map(k=>{const o=g[k];return{name:o.name,m:o.mn?o.ms/o.mn:null,mn:o.mn,f:o.fn?o.fs/o.fn:null,fn:o.fn,e:o.en?o.es/o.en:null,en:o.en}});
 }
 function topBy(list,key,n,min,desc){return list.filter(g=>g[key]!=null&&(desc?g[key]>=min:g[key]<=min)).sort((a,b)=>desc?b[key]-a[key]:a[key]-b[key]).slice(0,n)}
@@ -555,16 +639,18 @@ function sleepCalc(e){
   return{tst:tst,tib:tib,se:tib&&tib>0?Math.min(100,tst/tib*100):null};
 }
 function sleepMin(e){const c=sleepCalc(e);if(c)return c.tst;return e&&num(e.h)?e.h*60:null}
-function sleepStats(){
-  let h=0,hn=0,q=0,qn=0,se=0,sen=0,sol=0,soln=0,n=0;
-  for(const k in state.data.sleep){const e=state.data.sleep[k];n++;const mn=sleepMin(e);if(mn!=null){h+=mn;hn++}if(num(e.q)){q+=e.q;qn++}const c=sleepCalc(e);if(c&&c.se!=null){se+=c.se;sen++}if(num(e.sol)){sol+=e.sol;soln++}}
-  return{n:n,min:hn?h/hn:null,q:qn?q/qn:null,se:sen?se/sen:null,sol:soln?sol/soln:null};
+function sleepStats(nights){
+  nights=nights||Object.keys(state.data.sleep).map(k=>state.data.sleep[k]);
+  let h=0,hn=0,q=0,qn=0,se=0,sen=0,sol=0,soln=0;
+  nights.forEach(e=>{const mn=sleepMin(e);if(mn!=null){h+=mn;hn++}if(num(e.q)){q+=e.q;qn++}const c=sleepCalc(e);if(c&&c.se!=null){se+=c.se;sen++}if(num(e.sol)){sol+=e.sol;soln++}});
+  return{n:nights.length,min:hn?h/hn:null,q:qn?q/qn:null,se:sen?se/sen:null,sol:soln?sol/soln:null};
 }
 const emoOf=d=>state.data.emo[d]||[];
 const levelOf=(d,n)=>(state.data.inten[d]||{})[n]||0;
-function emoCounts(){
+function emoCounts(days){
+  days=days||[0,1,2,3,4,5,6].map(i=>({names:emoOf(i),inten:state.data.inten[i]||{}}));
   const c={},lv={};
-  for(let i=0;i<7;i++)emoOf(i).forEach(n=>{c[n]=(c[n]||0)+1;const l=levelOf(i,n);if(l){lv[n]=lv[n]||[];lv[n].push(l)}});
+  days.forEach(x=>(x.names||[]).forEach(n=>{c[n]=(c[n]||0)+1;const l=(x.inten||{})[n];if(l){lv[n]=lv[n]||[];lv[n].push(l)}}));
   const all=POS.concat(NEG,state.custom);
   return Object.keys(c).sort((a,b)=>c[b]-c[a]||all.indexOf(a)-all.indexOf(b)).map(n=>({name:n,n:c[n],lv:lv[n]?lv[n].reduce((a,b)=>a+b,0)/lv[n].length:null}));
 }
@@ -583,27 +669,28 @@ function render(){
   const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;
   app.classList.toggle('is-loading',state.loading);
   app.setAttribute('aria-busy',state.loading?'true':'false');
-  const body={home:homeHTML,plan:planHTML,emo:emoHTML,sleep:sleepHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
+  const body={home:homeHTML,plan:planHTML,emo:emoHTML,ten:tenHTML,sleep:sleepHTML,eat:eatHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
   app.innerHTML=headerHTML()+body();
   const sc2=$('.gridscroll');if(sc2)sc2.scrollLeft=sl;
   if(fk)focusFk(fk);
 }
 function focusFk(fk){const n=app.querySelector('[data-fk="'+(window.CSS&&CSS.escape?CSS.escape(fk):fk)+'"]');if(n)n.focus({preventScroll:true})}
 const statusHTML=()=>'<span class="status" id="status" data-k="'+state.st+'" role="status"><i></i><span>'+STAT[state.st]+'</span></span>';
-const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],sleep:['Schlaftagebuch','Schlaf'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Für die Therapie','Wochenzusammenfassung']};
+const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Für die Therapie','Rückblick für die Sitzung']};
 
 function headerHTML(){
   const t=new Date();
   if(state.view==='home'){
     return '<header class="top"><div class="toprow"><p class="eyebrow">'+greeting()+' · '+DAYS[(t.getDay()+6)%7]+', '+t.getDate()+'. '+ML[t.getMonth()]+'</p>'
       +(state.app==='available'?'<button class="chipbtn" data-act="app">Als App installieren</button>':'')+'</div>'
-      +'<h1>Mein Wochenbuch</h1><p class="lede">Beobachte, wie es dir geht, plane Aktivitäten, die dir guttun, und bring deine Notizen in die Therapie mit.</p>'
+      +'<h1>Mein Wochenbuch</h1><p class="lede">Beobachte, wie es dir geht, plane, was dir guttut, und bring deine Notizen in die Therapie mit.</p>'
       +'<div>'+statusHTML()+'</div></header>';
   }
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
-  return '<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
-    +'<p class="eyebrow" style="margin-top:.6rem">'+ti[0]+'</p><h1>'+ti[1]+'</h1></header>'
-    +'<div class="weekbar"><div class="weeknav">'
+  const top='<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
+    +'<p class="eyebrow" style="margin-top:.6rem">'+ti[0]+'</p><h1>'+ti[1]+'</h1></header>';
+  if(state.view==='sum')return top+'<div class="weekbar">'+statusHTML()+'</div>';
+  return top+'<div class="weekbar"><div class="weeknav">'
     +'<button class="iconbtn" data-act="week" data-n="-1" aria-label="Vorherige Woche">'+ICO.l+'</button>'
     +'<div class="weeklabel"><b>'+wl.main+'</b><span>'+wl.sub+(state.weekStart>mondayOf(t)?' · Planung':'')+'</span></div>'
     +'<button class="iconbtn" data-act="week" data-n="1" aria-label="Nächste Woche">'+ICO.r+'</button></div>'
@@ -612,21 +699,24 @@ function headerHTML(){
 }
 
 /* Startseite */
-function toolCard(v,cls,icon,kicker,title,text){
-  return '<a class="tool '+cls+'" href="#'+HASH[v]+'" data-act="go" data-v="'+v+'"><span class="ti">'+icon+'</span><p class="tk">'+kicker+'</p><h2>'+title+'</h2><p>'+text+'</p><span class="go">Öffnen →</span></a>';
+function toolCard(m){
+  return '<a class="tool '+m.cls+'" href="#'+m.hash+'" data-act="go" data-v="'+m.id+'"><span class="ti">'+svg(m.ic,'',26)+'</span><p class="tk">'+m.k+'</p><h2>'+m.t+'</h2><p>'+m.d+'</p><span class="go">Öffnen →</span></a>';
+}
+function modsHTML(){
+  const sel=state.mods||[];
+  return '<section class="card stack"><div><h2 style="font-size:1.35rem">Welche Bereiche nutzt du?</h2><p class="pnote" style="margin-top:.35rem">Du musst nicht alles nutzen. Wähle, was dir gerade hilft, am besten zusammen mit deiner Therapeutin oder deinem Therapeuten. Du kannst das jederzeit ändern.</p></div><div class="modpick">'
+    +MODS.map(m=>'<button class="mp2 '+m.cls+'" data-act="mod" data-v="'+m.id+'" data-fk="mod:'+m.id+'" aria-pressed="'+(sel.indexOf(m.id)>-1)+'"><span class="ti">'+svg(m.ic,'',22)+'</span><b>'+m.t+'</b><small>'+m.k+'</small><i class="sw" aria-hidden="true"></i></button>').join('')
+    +'</div><div class="actions"><button class="btn primary" data-act="mods-done"'+(sel.length?'':' disabled')+'>Fertig</button></div></section>';
 }
 function homeHTML(){
+  if(state.loading)return '';
+  const sel=MODS.filter(m=>(state.mods||[]).indexOf(m.id)>-1);
   let h='<div class="stack">';
-  if(!state.introSeen&&!state.loading){
-    h+='<div class="banner"><p><b>Willkommen</b>Wähle einen Bereich. Du musst nicht alles nutzen: Nimm das, was dir oder deiner Therapie gerade hilft. Alles bleibt nur für dich sichtbar.</p><button class="btn primary" data-act="intro-close">Verstanden</button></div>';
+  if(!sel.length||state.modsEdit)h+=modsHTML();
+  else{
+    h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div><div class="homegrid">'+sel.map(toolCard).join('')
+     +'<a class="tool wide" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',26)+'</span><h2>Rückblick für die Sitzung</h2><p>Die wichtigsten Punkte für einen Zeitraum, den du wählst, zum Beispiel seit der letzten Sitzung. Du entscheidest, was du teilst.</p><span class="go">Öffnen →</span></a></div>';
   }
-  h+='<div class="homegrid">'
-   +toolCard('plan','t-plan',svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/>','',26),'Verhaltensaktivierung','Wochenplan','Aktivitäten eintragen oder planen und festhalten, wie es dir dabei ging.')
-   +toolCard('emo','t-emo',svg('<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>','',26),'Am Abend, 5 bis 10 Minuten','Emotionstagebuch','Die Gefühle des Tages auswählen und auf Wunsch ihre Stärke angeben.')
-   +toolCard('sleep','t-sleep',svg('<path d="M20 13.5A8 8 0 1 1 10.5 4a6.2 6.2 0 0 0 9.5 9.5z"/>','',26),'Am Morgen','Schlaftagebuch','Wie du geschlafen hast, kurz oder mit genauen Zeiten.')
-   +toolCard('worry','t-worry',svg('<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>','',26),'Grübel-Journal','Gedanken ablegen','Wenn die Gedanken kreisen: aufschreiben, sortieren und für heute ablegen.')
-   +'<a class="tool wide" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',26)+'</span><h2>Wochenzusammenfassung</h2><p>Die wichtigsten Punkte der Woche auf einen Blick, zum Mitnehmen in die Therapie. Du entscheidest, was du teilst.</p><span class="go">Öffnen →</span></a>'
-   +'</div>';
   h+=backupHTML();
   return h+'</div>';
 }
@@ -658,7 +748,7 @@ function planHTML(){
    +'<div class="seg" role="group" aria-label="Ansicht"><button data-act="pview" data-v="week" aria-pressed="'+(state.planView==='week')+'">Woche</button><button data-act="pview" data-v="day" aria-pressed="'+(state.planView==='day')+'">Tag</button></div></div>'
    +'<ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul>';
   h+=state.planView==='week'?weekGrid():dayView();
-  h+='</section>'+patternsHTML()+reviewHTML();
+  h+=infoHTML('plan')+'</section>'+patternsHTML()+reviewHTML();
   return h+'</div>';
 }
 function weekGrid(){
@@ -738,7 +828,7 @@ function emoHTML(){
   const grp=(title,list,cls)=>{if(!list.length)return;h+='<tr class="gh"><th colspan="8">'+title+'</th></tr>';
     list.forEach(n=>{h+='<tr><th class="rn" scope="row">'+esc(n)+'</th>';for(let i=0;i<7;i++){const on=emoOf(i).indexOf(n)>-1;h+='<td><button class="dot '+cls+'" data-act="emodot" data-name="'+esc(n)+'" data-d="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(n)+', '+DAYS[i]+'" data-fk="m:'+esc(n)+':'+i+'"></button></td>'}h+='</tr>'})};
   grp('Angenehme Gefühle',POS,'pos');grp('Unangenehme Gefühle',NEG,'neg');grp('Andere',state.custom,'oth');
-  h+='</tbody></table></div><p class="source">Nach dem Emotionstagebuch von Greenberg (2006).</p></section></div>';
+  h+='</tbody></table></div>'+infoHTML('emo')+'</section></div>';
   return h;
 }
 
@@ -761,7 +851,7 @@ function sleepHTML(){
     const meta=e&&(e.bed||e.wake)?'<span class="nm">'+(e.bed?'Im Bett '+esc(e.bed):'')+(e.wake?' · Aufgewacht '+esc(e.wake):'')+(num(e.sol)?' · Einschlafen '+e.sol+' Min.':'')+(num(e.aw)?' · '+e.aw+'× wach':'')+'</span>':'';
     h+='<li><button class="night'+(e?' has':'')+'" data-act="sleep" data-d="'+d+'" data-fk="s:'+d+'"><span class="nl"><b>Nacht auf '+DS[d]+', '+shortDate(d)+'</b>'+(isToday(d)?'<small>letzte Nacht</small>':'')+'</span><span class="nr">'+r+'</span>'+meta+'</button></li>';
   }
-  h+='</ul><p class="source">Die Detailfragen folgen dem Consensus Sleep Diary (Carney et al., 2012).</p></section></div>';
+  h+='</ul>'+infoHTML('sleep')+'</section></div>';
   return h;
 }
 
@@ -782,7 +872,7 @@ function worryHTML(){
      +(dr.c==='nein'?'<p class="pnote">Dann kannst du es hier lassen. Manchmal hilft es, den Gedanken zu bemerken, ohne ihn lösen zu müssen.</p>':'')
      +'<div class="actions" style="margin-top:.6rem"><button class="btn worry" data-act="w-save">Ablegen</button></div></div>';
   }
-  h+='<p class="source">Angelehnt an «Constructive Worry» (Carney &amp; Waters, 2006) und an Studien zum Aufschreiben vor dem Schlafen (Scullin et al., 2018).</p></section>';
+  h+=infoHTML('worry')+'</section>';
   const list=W.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
   h+='<section class="card"><div class="planhead"><div><h2>Abgelegt diese Woche</h2><p>'+(list.length?list.length+' Einträge':'Noch nichts abgelegt.')+'</p></div></div>';
   if(list.length){
@@ -797,58 +887,174 @@ function worryHTML(){
   return h+'</section></div>';
 }
 
+/* Gemeinsame Bausteine */
+function daypickHTML(act,sel,countFn){
+  let h='<div class="daypick" role="group" aria-label="Tag wählen">';
+  for(let i=0;i<7;i++){const c=countFn(i);h+='<button class="dp'+(isToday(i)?' today':'')+'" data-act="'+act+'" data-d="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DAYS[i]+(c?', '+c+' Einträge':'')+'"><span>'+DS[i]+'</span><b>'+dayDate(i).getDate()+'</b>'+(c?'<span class="badge">'+c+'</span>':'')+'</button>'}
+  return h+'</div>';
+}
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const dayTitle=d=>(isToday(d)?'Heute, ':isYesterday(d)?'Gestern, ':'')+DAYS[d]+', '+dayDate(d).getDate()+'. '+MS[dayDate(d).getMonth()];
+
+/* Spannungskurve */
+const tlv=v=>v>=70?2:v>=30?1:0;
+const tenOf=d=>state.data.ten[d]||{};
+function tenHours(){const night=state.tenNight||Object.keys(tenOf(state.tenDay)).some(h=>+h<6),a=[];for(let h=night?0:6;h<24;h++)a.push(h);return a}
+function tenChart(d){
+  const sm=window.innerWidth<560,t=tenOf(d),hs=tenHours(),W=sm?340:480,H=sm?190:210,L=34,R=10,T=12,B=28,wd=W-L-R;
+  const x=i=>L+i*wd/(hs.length-1),y=v=>T+(100-v)/100*(H-T-B);
+  let s='<svg class="tchart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Spannungskurve für '+DAYS[d]+'">'
+   +'<rect class="zh" x="'+L+'" y="'+y(100)+'" width="'+wd+'" height="'+(y(70)-y(100))+'"/>'
+   +'<rect class="zm" x="'+L+'" y="'+y(70)+'" width="'+wd+'" height="'+(y(30)-y(70))+'"/>'
+   +'<rect class="zl" x="'+L+'" y="'+y(30)+'" width="'+wd+'" height="'+(y(0)-y(30))+'"/>';
+  [0,30,70,100].forEach(v=>{s+='<text x="'+(L-7)+'" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>'});
+  hs.forEach((h,i)=>{if(h%3===0)s+='<text x="'+x(i).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle">'+h+'</text>'});
+  const pts=[];hs.forEach((h,i)=>{const e=t[h];if(e&&num(e.v))pts.push([x(i),y(e.v)])});
+  if(pts.length>1)s+='<polyline class="ln" points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';
+  pts.forEach(p=>{s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5.5"/>'});
+  return s+'</svg>';
+}
+function tenHTML(){
+  const d=state.tenDay,t=tenOf(d),all=[];let hi=0;
+  for(let i=0;i<7;i++){const x=tenOf(i);for(const h in x)if(num(x[h].v)){all.push(x[h].v);if(x[h].v>=70)hi++}}
+  const avg=all.length?all.reduce((a,b)=>a+b,0)/all.length:null;
+  let h='<div class="stack"><div class="tiles">'
+   +'<div class="tile"><span class="tl">Spannung Ø</span><span class="tv">'+(avg!=null?Math.round(avg):'–')+'</span><span class="ts">'+(all.length?pl(all.length,'Eintrag','Einträge')+' diese Woche':'Noch nichts eingetragen')+'</span></div>'
+   +'<div class="tile"><span class="tl">Höchster Wert</span><span class="tv">'+(all.length?Math.max.apply(null,all):'–')+'</span><span class="ts">Skala 0 bis 100</span></div>'
+   +'<div class="tile"><span class="tl">Hohe Spannung</span><span class="tv">'+hi+'×</span><span class="ts">Einträge ab 70</span></div></div>';
+  h+='<section class="card"><p class="intro">Schätze mehrmals am Tag ein, wie hoch deine innere Anspannung gerade ist, am besten etwa stündlich. 0 heisst völlig entspannt, 100 die höchste Anspannung, die du dir vorstellen kannst.</p>';
+  h+=daypickHTML('tenday',d,i=>Object.keys(tenOf(i)).length);
+  h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3>'+(isToday(d)?'<button class="btn ten" data-act="ten-now">Jetzt eintragen</button>':'')+'</div>';
+  h+='<ul class="zones" aria-label="Bereiche"><li><b class="tl0">0–29</b>tief</li><li><b class="tl1">30–69</b>mittel</li><li><b class="tl2">70–100</b>hoch</li></ul>';
+  h+=tenChart(d);
+  const nowH=isToday(d)?new Date().getHours():-1;
+  h+='<ul class="hours">'+tenHours().map(hr=>{const e=t[hr],has=!!(e&&num(e.v));return '<li><button class="hr'+(has?' has tl'+tlv(e.v):'')+(hr===nowH?' now':'')+'" data-act="ten" data-d="'+d+'" data-h="'+hr+'" data-fk="h:'+d+':'+hr+'" aria-label="'+hr+' bis '+(hr+1)+' Uhr: '+(has?'Spannung '+e.v:'leer')+'"><span>'+hr+'–'+(hr+1)+' Uhr</span><b>'+(has?e.v:'–')+'</b></button></li>'}).join('')+'</ul>';
+  if(!Object.keys(t).some(x=>+x<6))h+='<p style="margin:.7rem 0 0"><button class="linkbtn" data-act="ten-night">'+(state.tenNight?'Nachtstunden ausblenden':'Auch 0 bis 6 Uhr zeigen')+'</button></p>';
+  const notes=Object.keys(t).map(Number).sort((a,b)=>a-b).filter(hr=>t[hr].n||t[hr].s);
+  if(notes.length)h+='<div class="group"><h3>Notizen und Skills</h3><ul class="wlist">'+notes.map(hr=>{const e=t[hr];return '<li class="wentry"><div class="wmeta"><span>'+hr+'–'+(hr+1)+' Uhr</span>'+(num(e.v)?'<span class="wtag">Spannung '+e.v+'</span>':'')+'</div>'+(e.n?'<p class="wt">'+esc(e.n)+'</p>':'')+(e.s?'<p class="wt"><b>Skill:</b> '+esc(e.s)+'</p>':'')+'</li>'}).join('')+'</ul></div>';
+  return h+infoHTML('ten')+'</section></div>';
+}
+
+/* Esstagebuch */
+const eatOf=d=>state.data.eat[d]||[];
+function setEat(d,a){if(a.length)state.data.eat[d]=a;else delete state.data.eat[d];scheduleSave()}
+function eatHTML(){
+  const d=state.eatDay,list=eatOf(d).map((x,i)=>({x:x,i:i})).sort((a,b)=>String(a.x.tm||'99:99').localeCompare(String(b.x.tm||'99:99')));
+  let h='<div class="stack"><section class="card"><p class="intro">Trage möglichst direkt nach dem Essen oder Trinken ein, was du zu dir genommen hast, ohne Kalorien oder Gewicht. Notiere auch, wie die Situation war und wie es dir ging.</p>';
+  h+=daypickHTML('eatday',d,i=>eatOf(i).length);
+  h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3><button class="btn eat" data-act="eat-add">Eintrag hinzufügen</button></div>';
+  if(list.length){
+    h+='<ul class="meals">'+list.map(o=>{const x=o.x;return '<li><button class="meal" data-act="eat-edit" data-d="'+d+'" data-i="'+o.i+'" data-fk="f:'+d+':'+o.i+'"><span class="mt">'+esc(x.tm||'–')+'</span><span class="mf">'+esc(x.f||'')+'</span><span class="mm">'+(x.o?'<span>'+esc(x.o)+'</span>':'')+(x.x?'<span class="mtag">*</span>':'')+(x.e?'<span class="mtag">E/A</span>':'')+(x.k?'<span>'+esc(x.k)+'</span>':'')+'</span></button></li>'}).join('')+'</ul>';
+    if(list.some(o=>o.x.x||o.x.e))h+='<p class="pnote" style="margin-top:.7rem">* = Gefühl, zu viel gegessen zu haben · E/A = Erbrechen oder Abführmittel</p>';
+  }else h+='<p class="pnote">Für diesen Tag gibt es noch keinen Eintrag.</p>';
+  return h+infoHTML('eat')+'</section></div>';
+}
+
 /* Zusammenfassung */
-function sumData(){
-  const mo=moodOf(moodAvg()),fe=feAvg(),pc=planCounts(),g=actGroups(),st=sleepStats(),ec=emoCounts();
-  return{mo:mo,fe:fe,pc:pc,up:topBy(g,'m',4,.5,true),down:topBy(g,'m',4,-.5,false),fj:topBy(g,'f',3,5,true),er:topBy(g,'e',3,5,true),st:st,ec:ec.slice(0,8),W:state.data.worry,R:state.data.review||{},N:state.data.notes};
+const isOn=id=>!state.mods||!state.mods.length||state.mods.indexOf(id)>-1;
+const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function parseD(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function today0(){const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+const fmtDate=d=>d.getDate()+'. '+MS[d.getMonth()]+' '+d.getFullYear();
+function sumRange(){
+  const t0=today0();let f,to;
+  if(state.sum.p==='c'){to=parseD(state.sum.to)||t0;f=parseD(state.sum.from)||addDays(to,-6);if(f>to){const x=f;f=to;to=x}}
+  else{to=t0;f=addDays(t0,-(state.sum.p-1))}
+  let n=Math.round((to-f)/864e5)+1;if(n>184){f=addDays(to,-183);n=184}
+  return{from:f,to:to,n:n};
+}
+async function readWeek(key){
+  if(key===state.weekKey)return state.data;
+  let d=null;
+  if(store.mode==='cloud'){try{const sn=await store.db.doc(wpath(key)).get();if(sn.exists)d=clone(sn.data())}catch(e){}}
+  if(!d)d=readLocal(key);
+  return normalize(d);
+}
+let sumTok=0;
+async function buildSum(){
+  const tok=++sumTok;state.sumBusy=true;render();
+  await flush();
+  const r=sumRange(),weeks=[];for(let m=mondayOf(r.from);m<=r.to;m=addDays(m,7))weeks.push(m);
+  const datas=await Promise.all(weeks.map(m=>readWeek(weekKeyOf(m))));
+  if(tok!==sumTok)return;
+  const S={from:r.from,to:r.to,n:r.n,plan:[],nights:[],emo:[],notes:[],worry:[],ten:[],tenHigh:0,tenDays:0,skills:[],eat:[],eatDays:0,reviews:[]};
+  weeks.forEach((m,wi)=>{
+    const D=datas[wi];
+    for(let d=0;d<7;d++){
+      const dt=addDays(m,d);if(dt<r.from||dt>r.to)continue;
+      for(const k in D.plan)if(k.split('_')[0]===String(d))S.plan.push(D.plan[k]);
+      if(D.sleep[d])S.nights.push(D.sleep[d]);
+      if(D.emo[d]&&D.emo[d].length)S.emo.push({names:D.emo[d],inten:D.inten[d]||{}});
+      if(D.notes[d])S.notes.push({dt:dt,t:D.notes[d]});
+      const T=D.ten[d]||{};let any=false;
+      for(const h in T){const e=T[h]||{};if(num(e.v)){S.ten.push(e.v);any=true;if(e.v>=70)S.tenHigh++}if(e.s)S.skills.push(e.s)}
+      if(any)S.tenDays++;
+      const E=D.eat[d]||[];if(E.length){S.eatDays++;E.forEach(x=>S.eat.push(x))}
+    }
+    (D.worry||[]).forEach(x=>{const t=new Date(x.ts);if(isNaN(t))return;const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(t0>=r.from&&t0<=r.to)S.worry.push(x)});
+    const R=D.review||{};if(R.good||R.change)S.reviews.push({wk:isoWeek(m).wk,r:R});
+  });
+  state.sumData=S;state.sumBusy=false;render();
+}
+function sumSections(){
+  const S=state.sumData,out=[];if(!S)return out;
+  const flat=s=>String(s).replace(/\s+/g,' ').trim(),names=a=>a.map(x=>x.name).join(', ');
+  if(isOn('plan')){
+    const mo=moodOf(moodAvgL(S.plan)),fe=feAvg(S.plan),pc=planCounts(S.plan),g=actGroups(S.plan),r=[['Stimmung Ø',mo?mo.short:'keine Angabe']];
+    if(fe.f!=null||fe.e!=null)r.push(['Freude / Erfolg Ø',(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+' (0–10)']);
+    if(pc.t)r.push(['Geplant',pc.dn+' von '+pc.t+' erledigt']);
+    [['Hebt die Stimmung',topBy(g,'m',4,.5,true)],['Drückt die Stimmung',topBy(g,'m',4,-.5,false)],['Viel Freude',topBy(g,'f',3,5,true)],['Viel Erfolg',topBy(g,'e',3,5,true)]].forEach(x=>{if(x[1].length)r.push([x[0],names(x[1])])});
+    S.reviews.forEach(v=>{if(v.r.good)r.push(['Gutgetan (KW '+v.wk+')',flat(v.r.good)]);if(v.r.change)r.push(['Anders machen (KW '+v.wk+')',flat(v.r.change)])});
+    out.push({t:'Aktivitäten und Stimmung',rows:r});
+  }
+  if(isOn('emo')){
+    const ec=emoCounts(S.emo).slice(0,8),r=[['Ausgefüllt',S.emo.length+' von '+S.n+' Tagen']];
+    if(ec.length)r.push(['Häufigste Gefühle',ec.map(x=>x.name+' '+x.n+'×'+(x.lv?' ('+LEVELS[Math.round(x.lv)-1]+')':'')).join(', ')]);
+    out.push({t:'Gefühle',rows:r,q:state.sumNotes?S.notes.map(x=>DS[(x.dt.getDay()+6)%7]+' '+x.dt.getDate()+'.'+(x.dt.getMonth()+1)+'.: '+flat(x.t)):[]});
+  }
+  if(isOn('ten')){
+    const v=S.ten,r=[['Erfasst',pl(v.length,'Eintrag','Einträge')+' an '+S.tenDays+' von '+S.n+' Tagen']];
+    if(v.length){r.push(['Spannung Ø',String(Math.round(v.reduce((a,b)=>a+b,0)/v.length))]);r.push(['Höchster Wert',String(Math.max.apply(null,v))]);r.push(['Hohe Spannung (ab 70)',S.tenHigh+'×'])}
+    if(S.skills.length){const u=[],seen={};S.skills.forEach(x=>{const k=x.trim().toLowerCase();if(k&&!seen[k]){seen[k]=1;u.push(x.trim())}});r.push(['Eingesetzte Skills',u.slice(0,12).join(', ')])}
+    out.push({t:'Spannung',rows:r});
+  }
+  if(isOn('sleep')){
+    const st=sleepStats(S.nights),r=[['Erfasste Nächte',st.n+' von '+S.n]];
+    if(st.min!=null)r.push(['Schlafdauer Ø',fmtHM(st.min)]);
+    if(st.q!=null)r.push(['Qualität Ø',SLEEPQ[Math.round(st.q)-1]]);
+    if(st.se!=null)r.push(['Schlafeffizienz Ø',Math.round(st.se)+' %']);
+    if(st.sol!=null)r.push(['Einschlafdauer Ø',Math.round(st.sol)+' Min.']);
+    out.push({t:'Schlaf',rows:r});
+  }
+  if(isOn('eat')){
+    const r=[['Erfasst',pl(S.eat.length,'Eintrag','Einträge')+' an '+S.eatDays+' von '+S.n+' Tagen']];
+    if(S.eatDays){r.push(['Einträge pro Tag Ø',fmt1(S.eat.length/S.eatDays)]);r.push(['Mit * markiert',S.eat.filter(x=>x.x).length+'×']);r.push(['Erbrechen oder Abführmittel',S.eat.filter(x=>x.e).length+'×'])}
+    out.push({t:'Essen',rows:r});
+  }
+  if(isOn('worry')){
+    const st=S.worry.filter(x=>x.s),r=[['Gedanken abgelegt',String(S.worry.length)]];
+    if(st.length)r.push(['Schritte erledigt',st.filter(x=>x.dn).length+' von '+st.length]);
+    out.push({t:'Gedanken abgelegt',rows:r,q:state.sumWorry?S.worry.map(x=>flat(x.t||'')+(x.s?' → '+x.s+(x.dn?' (erledigt)':''):'')):[]});
+  }
+  return out;
 }
 function sumLines(){
-  const s=sumData(),wl=weekLabel(),L=[];
-  L.push('Wochenzusammenfassung '+wl.main+' ('+wl.sub+')','');
-  L.push('Aktivitäten und Stimmung');
-  L.push('- Stimmung Ø: '+(s.mo?s.mo.short:'keine Angabe'));
-  if(s.fe.f!=null||s.fe.e!=null)L.push('- Freude Ø: '+(s.fe.f!=null?fmt1(s.fe.f):'–')+', Erfolg Ø: '+(s.fe.e!=null?fmt1(s.fe.e):'–')+' (0–10)');
-  if(s.pc.t)L.push('- Geplant: '+s.pc.dn+' von '+s.pc.t+' erledigt');
-  if(s.up.length)L.push('- Hebt die Stimmung: '+s.up.map(x=>x.name).join(', '));
-  if(s.down.length)L.push('- Drückt die Stimmung: '+s.down.map(x=>x.name).join(', '));
-  if(s.fj.length)L.push('- Viel Freude: '+s.fj.map(x=>x.name).join(', '));
-  if(s.er.length)L.push('- Viel Erfolg: '+s.er.map(x=>x.name).join(', '));
-  L.push('','Gefühle');
-  L.push(s.ec.length?'- Häufigste: '+s.ec.map(x=>x.name+' '+x.n+'×'+(x.lv?' (Ø '+LEVELS[Math.round(x.lv)-1]+')':'')).join(', '):'- keine Angabe');
-  if(state.sumNotes){const ns=[];for(let i=0;i<7;i++)if(s.N[i])ns.push('  '+DS[i]+': '+s.N[i]);if(ns.length){L.push('- Tagesnotizen:');L.push.apply(L,ns)}}
-  L.push('','Schlaf');
-  L.push('- Erfasste Nächte: '+s.st.n+' von 7');
-  if(s.st.min!=null)L.push('- Schlafdauer Ø: '+fmtHM(s.st.min));
-  if(s.st.q!=null)L.push('- Qualität Ø: '+SLEEPQ[Math.round(s.st.q)-1]);
-  if(s.st.se!=null)L.push('- Schlafeffizienz Ø: '+Math.round(s.st.se)+' %');
-  if(s.st.sol!=null)L.push('- Einschlafdauer Ø: '+Math.round(s.st.sol)+' Min.');
-  L.push('','Gedanken abgelegt: '+s.W.length);
-  if(state.sumWorry&&s.W.length)s.W.forEach(x=>L.push('- '+(x.t||'').replace(/\s+/g,' ').trim()+(x.s?' → Schritt: '+x.s+(x.dn?' (erledigt)':''):'')));
-  if(s.R.good||s.R.change){L.push('','Wochenrückblick');if(s.R.good)L.push('- Gutgetan: '+s.R.good.replace(/\s+/g,' ').trim());if(s.R.change)L.push('- Nächste Woche anders: '+s.R.change.replace(/\s+/g,' ').trim())}
+  const S=state.sumData;if(!S)return [];
+  const L=['Rückblick '+fmtDate(S.from)+' bis '+fmtDate(S.to)+' ('+S.n+' Tage)'];
+  sumSections().forEach(s=>{L.push('',s.t);s.rows.forEach(r=>L.push('- '+r[0]+': '+r[1]));(s.q||[]).forEach(q=>L.push('- '+q))});
   return L;
 }
 function sumHTML(){
-  const s=sumData();
-  const kv=rows=>'<dl class="kv">'+rows.filter(Boolean).map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>';
-  const names=a=>a.map(x=>esc(x.name)).join(', ');
-  let h='<div class="stack"><section class="card stack"><p class="intro" style="margin:0">Die wichtigsten Punkte dieser Woche, zum Zeigen oder Kopieren für die Therapie. Persönliche Texte sind nur dabei, wenn du sie unten einschliesst.</p>';
-  h+='<div class="sumsec"><h3>Aktivitäten und Stimmung</h3>'+kv([
-    ['Stimmung Ø',s.mo?'<span style="display:inline-flex;align-items:center;gap:.4rem"><i class="mdot '+s.mo.cls+'"></i>'+s.mo.short+'</span>':'keine Angabe'],
-    (s.fe.f!=null||s.fe.e!=null)?['Freude / Erfolg Ø',(s.fe.f!=null?fmt1(s.fe.f):'–')+' / '+(s.fe.e!=null?fmt1(s.fe.e):'–')+' (0–10)']:null,
-    s.pc.t?['Geplant',s.pc.dn+' von '+s.pc.t+' erledigt']:null,
-    s.up.length?['Hebt die Stimmung',names(s.up)]:null,
-    s.down.length?['Drückt die Stimmung',names(s.down)]:null,
-    s.fj.length?['Viel Freude',names(s.fj)]:null,
-    s.er.length?['Viel Erfolg',names(s.er)]:null])+'</div>';
-  h+='<div class="sumsec"><h3>Gefühle</h3>'+(s.ec.length?'<div class="top6" style="margin:0">'+s.ec.map(x=>'<span class="t '+gcls(x.name)+'">'+esc(x.name)+(x.lv?' <small style="color:var(--muted)">Ø '+LEVELS[Math.round(x.lv)-1]+'</small>':'')+'<em>'+x.n+'×</em></span>').join('')+'</div>':'<p class="pnote">Keine Angabe.</p>');
-  if(state.sumNotes){let any=false;for(let i=0;i<7;i++)if(s.N[i]){any=true;h+='<p class="quote"><b>'+DS[i]+':</b> '+esc(s.N[i])+'</p>'}if(!any)h+='<p class="pnote">Keine Tagesnotizen.</p>'}
-  h+='</div>';
-  h+='<div class="sumsec"><h3>Schlaf</h3>'+kv([['Erfasste Nächte',s.st.n+' von 7'],s.st.min!=null?['Schlafdauer Ø',fmtHM(s.st.min)]:null,s.st.q!=null?['Qualität Ø',SLEEPQ[Math.round(s.st.q)-1]]:null,s.st.se!=null?['Schlafeffizienz Ø',Math.round(s.st.se)+' %']:null,s.st.sol!=null?['Einschlafdauer Ø',Math.round(s.st.sol)+' Min.']:null])+'</div>';
-  h+='<div class="sumsec"><h3>Gedanken abgelegt</h3><p style="margin:0">'+s.W.length+' Einträge</p>';
-  if(state.sumWorry)s.W.forEach(x=>{h+='<p class="quote">'+esc(x.t||'')+(x.s?'\n→ '+esc(x.s)+(x.dn?' (erledigt)':''):'')+'</p>'});
-  h+='</div>';
-  if(s.R.good||s.R.change)h+='<div class="sumsec"><h3>Wochenrückblick</h3>'+kv([s.R.good?['Gutgetan',esc(s.R.good)]:null,s.R.change?['Nächste Woche anders',esc(s.R.change)]:null])+'</div>';
-  h+='<div class="sumsec"><div class="opts"><label><input type="checkbox" id="sum-notes"'+(state.sumNotes?' checked':'')+'> Tagesnotizen einschliessen</label><label><input type="checkbox" id="sum-worry"'+(state.sumWorry?' checked':'')+'> Abgelegte Gedanken einschliessen</label></div>'
+  const r=sumRange(),S=state.sumData,t0=today0();
+  let h='<div class="stack"><section class="card stack"><p class="intro" style="margin:0">Die wichtigsten Punkte für die nächste Sitzung. Wähle den Zeitraum, zum Beispiel seit der letzten Sitzung. Es erscheinen nur die Bereiche, die du nutzt.</p>'
+   +'<div><div class="fl" id="rg-lbl">Zeitraum</div><div class="range" role="group" aria-labelledby="rg-lbl">'
+   +[[7,'7 Tage'],[14,'14 Tage'],[21,'3 Wochen'],[28,'4 Wochen'],['c','Eigener Zeitraum']].map(x=>'<button data-act="sum-p" data-v="'+x[0]+'" aria-pressed="'+(String(state.sum.p)===String(x[0]))+'">'+x[1]+'</button>').join('')+'</div>';
+  if(state.sum.p==='c')h+='<div class="dates" style="margin-top:.8rem"><label>Von<input type="date" id="sum-from" value="'+dstr(r.from)+'" max="'+dstr(t0)+'"></label><label>Bis<input type="date" id="sum-to" value="'+dstr(r.to)+'" max="'+dstr(t0)+'"></label></div>';
+  h+='<p class="pnote" style="margin-top:.6rem">'+fmtDate(r.from)+' bis '+fmtDate(r.to)+' · '+r.n+' Tage'+(r.n>=184?' (höchstens 6 Monate)':'')+'</p></div>';
+  if(!S||state.sumBusy)return h+'<p class="pnote">Lädt …</p></section></div>';
+  sumSections().forEach(s=>{h+='<div class="sumsec"><h3>'+s.t+'</h3><dl class="kv">'+s.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>'+(s.q||[]).map(q=>'<p class="quote">'+esc(q)+'</p>').join('')+'</div>'});
+  const opts=(isOn('emo')?'<label><input type="checkbox" id="sum-notes"'+(state.sumNotes?' checked':'')+'> Tagesnotizen einschliessen</label>':'')+(isOn('worry')?'<label><input type="checkbox" id="sum-worry"'+(state.sumWorry?' checked':'')+'> Abgelegte Gedanken einschliessen</label>':'');
+  h+='<div class="sumsec">'+(opts?'<div class="opts">'+opts+'</div>':'')
    +'<div class="actions"><button class="btn primary" data-act="sum-copy">Als Text kopieren</button>'+(!window.claude?'<button class="btn" data-act="sum-file">Als Textdatei speichern</button>':'')+'</div>'
    +'<p class="pnote" role="status" id="sum-msg">'+esc(state.msg)+'</p>'
    +(state.sumText?'<textarea id="sum-text" readonly style="min-height:14rem">'+esc(sumLines().join('\n'))+'</textarea>':'')+'</div>';
@@ -880,7 +1086,7 @@ async function changeWeek(mon){
   state.loading=true;state.weekStart=mon;state.st='pending';state.wSaved=false;state.wDel=null;render();
   const ok=await loadWeek();
   if(!ok)return;
-  state.loading=false;state.day=defaultDay();state.emoDay=defaultEmoDay();state.st=baseStatus();render();
+  state.loading=false;state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=defaultDay();state.st=baseStatus();render();
 }
 function go(v){
   if(!HASH.hasOwnProperty(v))v='home';
@@ -888,7 +1094,7 @@ function go(v){
   if((location.hash||'').replace('#','')!==h){try{location.hash=h}catch(e){}}
   setView(v);
 }
-function setView(v){state.view=v;state.wDel=null;state.sumText=false;state.msg='';closeIfOpen();render();try{window.scrollTo(0,0)}catch(e){}}
+function setView(v){state.view=v;state.wDel=null;state.sumText=false;state.msg='';closeIfOpen();render();if(v==='sum'&&!state.loading)buildSum();try{window.scrollTo(0,0)}catch(e){}}
 window.addEventListener('hashchange',()=>{const v=VIEWS[(location.hash||'').replace('#','')]||'home';if(v!==state.view)setView(v)});
 
 /* ---------- Sheet ---------- */
@@ -987,6 +1193,55 @@ function saveSleep(){
   scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
 }
 
+function openTen(d,hr){
+  const e=tenOf(d)[hr]||{};
+  sh={type:'ten',d:d,h:hr,v:num(e.v)?e.v:null,fk:'h:'+d+':'+hr};
+  showSheet(head(DAYS[d]+', '+shortDate(d),hr+'–'+(hr+1)+' Uhr')
+   +'<div class="fl" id="tv-lbl">Wie hoch ist deine Anspannung?</div>'
+   +'<div class="scale ten" role="radiogroup" aria-labelledby="tv-lbl">'+[0,10,20,30,40,50,60,70,80,90,100].map(v=>'<button type="button" role="radio" aria-checked="false" data-act="sheet-tv" data-v="'+v+'">'+v+'</button>').join('')+'</div>'
+   +'<div class="scale-ends"><span>0 = völlig entspannt</span><span>100 = maximal</span></div>'
+   +'<p class="hint" id="tz" hidden></p>'
+   +'<label class="fl" for="t-n">Was war los? (optional)</label><input type="text" id="t-n" maxlength="160" autocomplete="off" placeholder="z. B. Streit, Termin, allein zu Hause" value="'+esc(e.n||'')+'">'
+   +'<label class="fl" for="t-s" style="margin-top:.9rem">Welchen Skill hast du eingesetzt? (optional)</label><input type="text" id="t-s" maxlength="120" autocomplete="off" placeholder="z. B. Atemübung, Musik, Spaziergang" value="'+esc(e.s||'')+'">'
+   +'<div class="actions" style="margin-top:1.3rem"><button type="button" class="btn danger" data-act="sheet-clear">Löschen</button><span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
+  paintTen();const f=root.querySelector('[data-act="sheet-tv"]');if(f)f.focus();
+}
+function paintTen(){
+  root.querySelectorAll('[data-act="sheet-tv"]').forEach(b=>{const on=+b.dataset.v===sh.v;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  const z=$('#tz');if(!z)return;
+  if(sh.v==null){z.hidden=true;return}
+  z.hidden=false;
+  z.textContent=sh.v>=70?'Hohe Anspannung: Jetzt helfen am ehesten Stresstoleranz-Skills, zum Beispiel aus deinem Notfallkoffer.':sh.v>=30?'Mittlere Anspannung: ein guter Moment, hinzuschauen, was los ist, und gegenzusteuern.':'Tiefe Anspannung: ein guter Moment für Achtsamkeitsübungen.';
+}
+function delTen(d,hr){const T=Object.assign({},tenOf(d));delete T[hr];if(Object.keys(T).length)state.data.ten[d]=T;else delete state.data.ten[d]}
+function saveTen(){
+  const n=$('#t-n').value.trim().slice(0,160),s=$('#t-s').value.trim().slice(0,120);
+  if(sh.v==null&&!n&&!s)delTen(sh.d,sh.h);
+  else{const e={};if(sh.v!=null)e.v=sh.v;if(n)e.n=n;if(s)e.s=s;const T=Object.assign({},tenOf(sh.d));T[sh.h]=e;state.data.ten[sh.d]=T}
+  scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
+}
+function openEat(d,i){
+  const x=i!=null?eatOf(d)[i]:null,nw=new Date();
+  const tm=x?(x.tm||''):(isToday(d)?String(nw.getHours()).padStart(2,'0')+':'+String(nw.getMinutes()).padStart(2,'0'):'');
+  sh={type:'eat',d:d,i:i,fk:x?'f:'+d+':'+i:null};
+  showSheet(head(DAYS[d]+', '+shortDate(d),x?'Eintrag bearbeiten':'Neuer Eintrag')
+   +'<div class="sgrid" style="grid-template-columns:minmax(0,8rem) minmax(0,1fr)"><label>Uhrzeit<input type="time" id="e-tm" value="'+esc(tm)+'"></label><label>Wo?<input type="text" id="e-o" maxlength="60" autocomplete="off" placeholder="z. B. Küche, Arbeit" value="'+esc(x&&x.o||'')+'"></label></div>'
+   +'<label class="fl" for="e-f">Was hast du gegessen und getrunken?</label><textarea id="e-f" maxlength="400" placeholder="Beschreibe, was es war, ohne Kalorien oder Gramm.">'+esc(x&&x.f||'')+'</textarea>'
+   +'<div style="margin:1rem 0 .6rem"><label class="checkrow"><input type="checkbox" id="e-x"'+(x&&x.x?' checked':'')+'> Es hat sich nach zu viel angefühlt (*)</label><label class="checkrow"><input type="checkbox" id="e-e"'+(x&&x.e?' checked':'')+'> Erbrechen oder Abführmittel (E/A)</label></div>'
+   +'<label class="fl" for="e-k">Situation, Gedanken, Gefühle (optional)</label><textarea id="e-k" maxlength="400" placeholder="Was war los? Wie ging es dir vorher und nachher?">'+esc(x&&x.k||'')+'</textarea>'
+   +'<div class="actions" style="margin-top:1.3rem">'+(x?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
+  const f=$('#e-f');if(f)f.focus();
+}
+function saveEat(){
+  const g=id=>$('#'+id).value.trim();
+  const x={tm:g('e-tm'),f:g('e-f').slice(0,400),o:g('e-o').slice(0,60),k:g('e-k').slice(0,400)};
+  if($('#e-x').checked)x.x=1;if($('#e-e').checked)x.e=1;
+  Object.keys(x).forEach(k=>{if(x[k]==='')delete x[k]});
+  const a=eatOf(sh.d).slice(),empty=!x.f&&!x.k&&!x.x&&!x.e;
+  if(sh.i!=null){if(empty)a.splice(sh.i,1);else a[sh.i]=x}else if(!empty)a.push(x);
+  setEat(sh.d,a);const fk=hideSheet();render();if(fk)focusFk(fk);
+}
+
 /* ---------- Events ---------- */
 const H={
   go:(el,e)=>{e.preventDefault();go(el.dataset.v)},
@@ -1023,7 +1278,7 @@ const H={
     const fail=()=>{state.sumText=true;render();const ta=$('#sum-text');if(ta){ta.focus();ta.select()}sumMsg('Kopieren war hier nicht möglich. Der Text ist markiert, du kannst ihn selbst kopieren.')};
     try{navigator.clipboard.writeText(txt).then(()=>sumMsg('Kopiert. Du kannst den Text jetzt z. B. in eine Nachricht einfügen.'),fail)}catch(e){fail()}
   },
-  'sum-file':()=>{download('wochenzusammenfassung-'+state.weekKey+'.txt',sumLines().join('\n'),'text/plain;charset=utf-8');sumMsg('Datei erstellt.')},
+  'sum-file':()=>{download('rueckblick-'+(state.sumData?dstr(state.sumData.from)+'-bis-'+dstr(state.sumData.to):'')+'.txt',sumLines().join('\n'),'text/plain;charset=utf-8');sumMsg('Datei erstellt.')},
   'backup-export':async()=>{
     await flush();
     const out={app:'wochenbuch',v:2,exported:new Date().toISOString(),data:{}};
@@ -1033,6 +1288,18 @@ const H={
     const name='wochenbuch-'+out.exported.slice(0,10)+'.json';download(name,JSON.stringify(out),'application/json');backupMsg('Sicherung erstellt: '+name);
   },
   'backup-import':()=>{const f=$('#backup-file');if(f)f.click()},
+  mod:el=>{const id=el.dataset.v,a=(state.mods||[]).slice(),i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);state.mods=MODS.map(m=>m.id).filter(x=>a.indexOf(x)>-1);state.modsEdit=true;scheduleSettings();render();focusFk('mod:'+id)},
+  'mods-done':()=>{if(!(state.mods||[]).length)return;state.modsEdit=false;introDone();render()},
+  'mods-edit':()=>{state.modsEdit=true;render()},
+  tenday:el=>{state.tenDay=+el.dataset.d;render()},
+  eatday:el=>{state.eatDay=+el.dataset.d;render()},
+  ten:el=>openTen(+el.dataset.d,+el.dataset.h),
+  'ten-now':()=>{const d=todayIdx();if(d>=0)openTen(d,new Date().getHours())},
+  'ten-night':()=>{state.tenNight=!state.tenNight;render()},
+  'eat-add':()=>openEat(state.eatDay,null),
+  'eat-edit':el=>openEat(+el.dataset.d,+el.dataset.i),
+  'sheet-tv':el=>{const v=+el.dataset.v;sh.v=sh.v===v?null:v;paintTen()},
+  'sum-p':el=>{const v=el.dataset.v;if(v==='c'){const r=sumRange();state.sum.from=dstr(r.from);state.sum.to=dstr(r.to);state.sum.p='c'}else state.sum.p=+v;buildSum()},
   scrim:(el,e)=>{if(e.target===el)closeAndFocus()},
   'sheet-close':()=>closeAndFocus(),
   'sheet-sug':el=>{const i=$('#act-input');i.value=el.dataset.v;i.focus()},
@@ -1042,10 +1309,10 @@ const H={
   'sheet-fe':()=>{sh.fe=!sh.fe;state.feOpen=sh.fe;lsSet('wb1-fe',sh.fe?'1':'0');paintFE()},
   'sheet-f':el=>{const v=+el.dataset.v;sh.f=sh.f===v?null:v;paintFE()},
   'sheet-e':el=>{const v=+el.dataset.v;sh.e=sh.e===v?null:v;paintFE()},
-  'sheet-save':()=>sh.type==='cell'?saveCell(false):saveSleep(),
+  'sheet-save':()=>{({cell:()=>saveCell(false),sleep:saveSleep,ten:saveTen,eat:saveEat})[sh.type]()},
   'sheet-savenext':()=>saveCell(true),
   'sheet-clear':()=>{
-    if(sh.type==='cell')delete state.data.plan[sh.d+'_'+sh.s];else delete state.data.sleep[sh.d];
+    if(sh.type==='cell')delete state.data.plan[sh.d+'_'+sh.s];else if(sh.type==='sleep')delete state.data.sleep[sh.d];else if(sh.type==='ten')delTen(sh.d,sh.h);else if(sh.type==='eat'&&sh.i!=null){const a=eatOf(sh.d).slice();a.splice(sh.i,1);setEat(sh.d,a)}
     scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
   },
   'sheet-q':el=>{const v=+el.dataset.v;sh.q=sh.q===v?null:v;paintSleep()},
@@ -1074,6 +1341,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   const id=e.target.id;
+  if(id==='sum-from'||id==='sum-to'){if(e.target.value){state.sum[id==='sum-from'?'from':'to']=e.target.value;buildSum()}return}
   if(id==='sum-notes'){state.sumNotes=e.target.checked;state.sumText=false;render();focusFk('')}
   else if(id==='sum-worry'){state.sumWorry=e.target.checked;state.sumText=false;render()}
   else if(id==='backup-file'){
@@ -1096,8 +1364,9 @@ document.addEventListener('keydown',e=>{
   if(!sh)return;
   if(e.key==='Escape'){e.preventDefault();closeAndFocus();return}
   if(e.key==='Enter'&&e.target.id==='act-input'){e.preventDefault();saveCell(false);return}
+  if(e.key==='Enter'&&/^(t-n|t-s|e-o)$/.test(e.target.id)){e.preventDefault();H['sheet-save']();return}
   if(e.key==='Tab'){
-    const f=[].slice.call(root.querySelectorAll('button,input')).filter(x=>x.offsetParent!==null);if(!f.length)return;
+    const f=[].slice.call(root.querySelectorAll('button,input,textarea')).filter(x=>x.offsetParent!==null);if(!f.length)return;
     const a=f[0],b=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}
     else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}
@@ -1111,8 +1380,10 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.s
 (async function boot(){
   await initStore();
   await loadSettings();
+  try{const q=new URLSearchParams(location.search).get('bereiche');if(q){const mp={};MODS.forEach(m=>{mp[m.id]=m.id;mp[m.hash]=m.id});const a=q.split(',').map(x=>mp[x.trim().toLowerCase()]).filter(Boolean);if(a.length){state.mods=MODS.map(m=>m.id).filter(id=>a.indexOf(id)>-1);scheduleSettings()}}}catch(e){}
   await loadWeek();
   state.loading=false;state.st=baseStatus();render();
+  if(state.view==='sum')buildSum();
   try{
     if(window.claude&&window.claude.use){
       desk=await withTimeout(window.claude.use('desktop'),3000);
