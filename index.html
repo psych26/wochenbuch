@@ -362,6 +362,7 @@ function defaultDay(){const t=new Date(),i=Math.round((new Date(t.getFullYear(),
 const emptyData=()=>({plan:{},sleep:{},emo:{},notes:{}});
 function normalize(d){const o=emptyData();if(d&&typeof d==='object'){for(const k in o){if(d[k]&&typeof d[k]==='object')o[k]=d[k]}}return o}
 const state={tab:'plan',view:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending'};
+try{state.introSeen=localStorage.getItem('wb1-intro')==='1'}catch(e){}
 state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultDay();
 
 /* ---------- Speicher ---------- */
@@ -402,7 +403,8 @@ async function loadWeek(){
 }
 
 let saveTimer=null,dirty=false,dirtySet=false,chain=Promise.resolve();
-function scheduleSave(){dirty=true;setStatus('pending');clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
+function introDone(){if(state.introSeen)return;state.introSeen=true;try{localStorage.setItem('wb1-intro','1')}catch(e){}}
+function scheduleSave(){introDone();dirty=true;setStatus('pending');clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
 function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
 function flush(){
   clearTimeout(saveTimer);
@@ -498,8 +500,8 @@ function sleepLabel(d){const e=state.data.sleep[d];return 'Schlaf letzte Nacht, 
 function planHTML(){
   const mo=moodOf(moodAvg()),sa=sleepAvg(),n=entryCount();
   let h='<div class="stack" style="margin-top:.2rem">';
-  if(isEmptyData()&&!state.loading){
-    h+='<div class="banner"><p><b>Willkommen in deiner Woche</b>Tippe auf ein Zeitfenster, trage ein, was du gemacht hast, und wähle deine Stimmung. Du kannst auch vorausplanen und später abhaken. Oben in der Tabelle hältst du fest, wie du geschlafen hast.</p></div>';
+  if(!state.introSeen&&isEmptyData()&&!state.loading){
+    h+='<div class="banner"><p><b>Willkommen in deiner Woche</b>Tippe auf ein Zeitfenster, trage ein, was du gemacht hast, und wähle deine Stimmung. Du kannst auch vorausplanen und später abhaken. Oben in der Tabelle hältst du fest, wie du geschlafen hast.</p><button class="btn primary" data-act="intro-close">Verstanden</button></div>';
   }
   h+='<div class="tiles">'
    +'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'Durchschnitt aller Einträge':'Noch keine Stimmung erfasst')+'</span></div>'
@@ -705,6 +707,7 @@ function saveSleep(){
 const H={
   app:()=>{if(!desk)return;desk.install.request().then(async()=>{state.app=await desk.install.state();render()}).catch(()=>{})},
   tick:el=>{const e=state.data.plan[el.dataset.d+'_'+el.dataset.s];if(!e)return;e.dn=e.dn?0:1;if(!e.dn)e.m=null;scheduleSave();render()},
+  'intro-close':()=>{introDone();render()},
   'backup-export':async()=>{
     await flush();
     const out={app:'wochenbuch',v:1,exported:new Date().toISOString(),data:{}};
