@@ -1728,22 +1728,29 @@ function buildPdf(){
     table({head:[['Nacht auf','Ins Bett','Einschl.','Wach nachts','Aufgew.','Aufgest.','Schlaf','SE','Qualität','Sonstiges']],
       body:nights.map(d=>{const e=d.sleep,c=sleepCalc(e),mn=sleepMin(e);return [dl(d.dt),e.bed||'',num(e.sol)?e.sol+' Min.':'',(num(e.waso)?e.waso+' Min.':'')+(num(e.aw)?' ('+e.aw+'×)':''),e.wake||'',e.up||'',mn!=null?hShort(mn):'',c&&c.se!=null?Math.round(c.se)+' %':'',num(e.q)?SLEEPQ[e.q-1]:'',pt([num(e.nap)&&e.nap?'Nickerchen '+e.nap+' Min.':'',e.caf?'Koffein':'',num(e.alc)&&e.alc?'Alkohol '+e.alc:'',e.med?'Schlafmittel':''].filter(Boolean).join(', '))]}),
       styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:17}}})}
+  }
+  // Essen: Raster immer, auch in der Übersicht
   if(S.eatL.length){head('Essen',S.eatDays+' von '+S.n+' Tagen ausgefüllt');
-    const marks=list=>{const x=list.filter(e=>e.x).length,lc=list.filter(e=>e.lc).length,cps=[];list.forEach(e=>cpOf(e).forEach(c=>cps.push(cpName(c))));return [x?'* '+x+'×':'',lc?'Kontrollverlust '+lc+'×':''].concat(cps).filter(Boolean).join(', ')};
+    const CPS={v:'E',l:'A',s:'S',f:'F'};
+    const mk=e=>[e.x?'*':'',e.lc?'KV':''].concat(cpOf(e).map(c=>CPS[c]||c)).filter(Boolean).join(' ');
+    const withMk=(t,e)=>{const m=mk(e);return t+(m?(t?' · ':'')+m:'')};
+    const hot=e=>e&&(e.lc||cpOf(e).length);
     const edays=S.days.filter(d=>d.eat.length);
     if(S.eatL.some(x=>x.m)){const ms=mealsOn(),lab={ok:'wie geplant',diff:'anders',skip:'ausgelassen'};
-      table({head:[['Datum'].concat(ms.map(m=>m.n),['Weitere','Markierungen'])],
-        body:edays.map(d=>[dl(d.dt)].concat(ms.map(m=>{const x=d.eat.find(z=>z.m===m.id);return x&&x.st?lab[x.st]:''}),[d.eat.filter(z=>!z.m).map(z=>z.tm||'?').join(', '),pt(marks(d.eat))])),
+      const cellE=[];
+      table({head:[['Datum'].concat(ms.map(m=>m.n+' '+m.t),['Weitere'])],
+        body:edays.map((d,ri)=>{cellE[ri]=[];return [dl(d.dt)].concat(ms.map((m,ci)=>{const x=d.eat.find(z=>z.m===m.id);cellE[ri][ci+1]=x;return x?pt(withMk(x.st?lab[x.st]:(x.tm||''),x)):''}),[pt(d.eat.filter(z=>!z.m).sort((p,q)=>String(p.tm||'').localeCompare(String(q.tm||''))).map(z=>withMk(z.tm||'?',z)).join(', '))])}),
         styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:17}},
-        didParseCell:h=>{if(h.section!=='body')return;const v=h.cell.raw;if(v==='ausgelassen')h.cell.styles.fillColor=C.bad;else if(v==='wie geplant')h.cell.styles.fillColor=C.good}})}
-    else table({head:[['Datum','Einträge','Uhrzeiten','Längste Pause','Markierungen']],
-      body:edays.map(d=>{const t=d.eat.map(z=>z.tm).filter(Boolean).sort(),mm=t.map(tmin).filter(v=>v!=null);let gp=0;for(let i=1;i<mm.length;i++)gp=Math.max(gp,mm[i]-mm[i-1]);return [dl(d.dt),String(d.eat.length),t.join(', '),gp?hShort(gp):'',pt(marks(d.eat))]}),
-      columnStyles:{0:{cellWidth:18},1:{cellWidth:16,halign:'center'},3:{cellWidth:22}},
-      didParseCell:h=>{if(h.section==='body'&&h.column.index===3&&h.cell.raw&&parseInt(h.cell.raw)>=4)h.cell.styles.fillColor=C.bad}});
+        didParseCell:h=>{if(h.section!=='body'||h.column.index===0)return;const x=(cellE[h.row.index]||[])[h.column.index];if(!x)return;if(hot(x))h.cell.styles.fillColor=[244,190,204];else if(x.st==='skip')h.cell.styles.fillColor=C.bad;else if(x.st==='ok')h.cell.styles.fillColor=C.good}});
+    }else table({head:[['Datum','Einträge (Uhrzeit)','Längste Pause']],
+      body:edays.map(d=>{const es=d.eat.slice().sort((p,q)=>String(p.tm||'').localeCompare(String(q.tm||''))),mm=es.map(z=>tmin(z.tm)).filter(v=>v!=null);let gp=0;for(let i=1;i<mm.length;i++)gp=Math.max(gp,mm[i]-mm[i-1]);return [dl(d.dt),pt(es.map(z=>withMk(z.tm||'?',z)).join(', ')),gp?hShort(gp):'']}),
+      columnStyles:{0:{cellWidth:18},2:{cellWidth:24}},
+      didParseCell:h=>{if(h.section==='body'&&h.column.index===2&&h.cell.raw&&parseInt(h.cell.raw)>=4)h.cell.styles.fillColor=C.bad}});
+    y-=4;doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mut);
+    doc.text(pt('* = Gefühl, zu viel gegessen · KV = Kontrollverlust · Ausgleich: E = Erbrechen, A = Abführ- oder Entwässerungsmittel, S = Sport, F = Fasten oder Auslassen'),M,y);y+=7;
     if(T){sub('Einträge im Detail');table({head:[['Datum','Zeit','Mahlzeit','Gegessen und getrunken','Gefühl vorher / nachher','Markierungen','Situation, vermieden']],
       body:S.eatL.slice().sort((a,b)=>a.dt-b.dt||String(a.tm||'').localeCompare(String(b.tm||''))).map(x=>{const ml=x.m?((meals().find(m=>m.id===x.m)||{}).n||''):'';return [dl(x.dt),x.tm||'',pt(ml+(x.st?' ('+EST[x.st]+')':'')),pt(x.f||''),pt([x.fb,x.fa].filter(Boolean).join(' / ')),pt([x.x?'*':'',x.lc?'Kontrollverlust':''].concat(cpOf(x).map(cpName)).filter(Boolean).join(', ')),pt([x.k,x.av?'vermieden: '+x.av:''].filter(Boolean).join(' · '))]}),
       styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:16},1:{cellWidth:10},2:{cellWidth:20}}})}
-  }
   }
   if(T&&S.thought.length){head('Gedankenprotokolle');table({head:[['Datum','Situation','Gedanke','Dafür / dagegen','Ausgewogener Gedanke','Glaube','Gefühl']],
     body:S.thought.map(x=>{const t=tsDt(x);return [t?dl(t):'',pt(x.s||''),pt((x.g||'')+(x.d&&x.d.length?' (Denkfallen: '+x.d.map(distName).join(', ')+')':'')),pt([x.p?'Dafür: '+x.p:'',x.c?'Dagegen: '+x.c:''].filter(Boolean).join(' · ')),pt(x.a||''),num(x.b1)?x.b1+' %'+(num(x.b2)?' -> '+x.b2+' %':''):'',pt((x.e||'')+(num(x.f1)?' '+x.f1+(num(x.f2)?' -> '+x.f2:''):''))]}),
