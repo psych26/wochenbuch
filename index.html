@@ -409,7 +409,9 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .zb{display:inline-grid;place-items:center;min-width:3.4rem;height:1.45rem;padding:0 .45rem;border-radius:999px;font-size:.72rem;font-family:var(--font-body)}
 .kitl{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
 .kitl li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .4rem .4rem .8rem;border-radius:12px;background:var(--surface);border:1px solid var(--line);overflow-wrap:anywhere}
-.kitg .customform{margin-top:0}
+.kitg .customform{margin-top:0;flex-wrap:nowrap}
+.kitg .customform input{flex:1 1 auto}
+.btn.addbtn{flex:none;width:46px;height:46px;padding:0;font-size:1.4rem;line-height:1}
 .kitg .sugg{margin:0}
 .crisis h2{font-size:1.2rem}
 .crl{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.5rem}
@@ -476,6 +478,13 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .concern h2{font-size:1.2rem}
 .concern p{margin:.4rem 0 .9rem}
 .foot{text-align:center;margin:0}
+details.card.more{padding:1rem clamp(16px,3vw,28px);box-shadow:none;background:transparent}
+details.card.more>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-weight:700;color:var(--muted)}
+details.card.more>summary::-webkit-details-marker{display:none}
+details.card.more>summary small{font-weight:700;font-size:.78rem;color:var(--worry);white-space:nowrap}
+details.card.more>summary::after{content:'›';font-size:1.3rem;line-height:1;transition:transform .15s}
+details.card.more[open]>summary::after{transform:rotate(90deg)}
+details.card.more[open]{background:var(--surface)}
 .hint.warn{background:var(--worry-soft)}
 /* Diverses */
 .lvkey{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.84rem;color:var(--muted);margin:.5rem 0 0}
@@ -906,7 +915,7 @@ function homeHTML(){
     GROUPS.forEach(g=>{const ms=sel.filter(m=>g[1].indexOf(m.id)>-1);if(ms.length)h+='<div class="ghd">'+g[0]+'</div><div class="homegrid rows">'+ms.map(toolCard).join('')+'</div>'});
     h+='<div class="ghd">Zusammenfassung</div><div class="homegrid rows"><a class="tool row" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',24)+'</span><span class="tx"><b>Rückblick</b><small>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder PDF.</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a></div>';
   }
-  h+=backupHTML()+crisisHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p>';
+  h+=crisisHTML()+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p>';
   return h+'</div>';
 }
 
@@ -1088,7 +1097,7 @@ function worryHTML(){
    +(state.wt?'<p class="pnote" style="margin-top:.4rem">Sie erscheint auf der Startseite unter «Heute». Zum Entfernen das Feld leeren.</p>':'')+'</details>';
   h+=infoHTML('worry')+'</section>';
   const list=W.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
-  h+='<section class="card"><div class="planhead"><div><h2>Abgelegt diese Woche</h2><p>'+(list.length?list.length+' Einträge':'Noch nichts abgelegt.')+'</p></div></div>';
+  h+='<section class="card"><div class="planhead"><div><h2>Abgelegt diese Woche</h2><p>'+(list.length?pl(list.length,'Eintrag','Einträge'):'Noch nichts abgelegt.')+'</p></div></div>';
   if(list.length){
     h+='<ul class="wlist">';
     list.forEach(o=>{const x=o.x,dt=new Date(x.ts),ok=!isNaN(dt);
@@ -1208,7 +1217,7 @@ function actHTML(){
   });
   return h+infoHTML('act')+'</section></div>';
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('more'))state.dataOpen=d.open;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open},true);
 
 /* Positives Tagebuch */
 const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
@@ -1261,7 +1270,7 @@ function kitHTML(){
     const list=state.kit[g[0]]||[],sug=g[5].filter(x=>list.indexOf(x)<0);
     h+='<div class="kitg"><h3>'+(g[3]?'<b class="zb '+g[3]+'">'+g[2]+'</b>':'')+g[1]+'</h3><p class="pnote">'+g[4]+'</p>'
      +(list.length?'<ul class="kitl">'+list.map((x,i)=>'<li><span>'+esc(x)+'</span><button class="chipx" data-act="kit-del" data-g="'+g[0]+'" data-i="'+i+'" aria-label="'+esc(x)+' entfernen">'+ICO.x+'</button></li>').join('')+'</ul>':'')
-     +'<form class="customform" id="kit-form-'+g[0]+'"><label class="sr" for="kit-in-'+g[0]+'">Hinzufügen: '+g[1]+'</label><input type="text" id="kit-in-'+g[0]+'" data-fk="kit-in-'+g[0]+'" maxlength="80" autocomplete="off" placeholder="'+(KITPH[g[0]]||'Eigenen Skill hinzufügen')+'"><button class="btn" type="submit">Hinzufügen</button></form>'
+     +'<form class="customform" id="kit-form-'+g[0]+'"><label class="sr" for="kit-in-'+g[0]+'">Hinzufügen: '+g[1]+'</label><input type="text" id="kit-in-'+g[0]+'" data-fk="kit-in-'+g[0]+'" maxlength="80" autocomplete="off" placeholder="'+(KITPH[g[0]]||'Eigenen Skill hinzufügen')+'"><button class="btn addbtn" type="submit" aria-label="Hinzufügen">+</button></form>'
      +(sug.length?'<div class="sugg" aria-label="Vorschläge">'+sug.map(x=>'<button type="button" data-act="kit-sug" data-g="'+g[0]+'" data-v="'+esc(x)+'">+ '+esc(x)+'</button>').join('')+'</div>':'')
      +'</div>';
   });
@@ -1378,11 +1387,11 @@ function seriesFor(S){
 }
 const nn=a=>a.filter(v=>v!=null).length;
 function chartSVG(labs,vals,o){
-  const n=labs.length,W=600,H=180,L=42,R=8,T=12,B=28,wd=W-L-R,hh=H-T-B;
+  const sm=window.innerWidth<560,n=labs.length,W=sm?360:600,H=sm?170:180,L=sm?36:42,R=8,T=12,B=28,wd=W-L-R,hh=H-T-B;
   const x=i=>L+(i+.5)*wd/n,y=v=>T+(o.max-v)/(o.max-o.min)*hh;
   let s='<svg class="schart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.title)+'">';
   o.ticks.forEach(t=>{s+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t[0]).toFixed(1)+'" y2="'+y(t[0]).toFixed(1)+'"/><text x="'+(L-7)+'" y="'+(y(t[0])+5).toFixed(1)+'" text-anchor="end">'+t[1]+'</text>'});
-  const step=Math.ceil(n/9);labs.forEach((l,i)=>{if(i%step===0)s+='<text x="'+x(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(l)+'</text>'});
+  const step=Math.ceil(n/(sm?5:9));labs.forEach((l,i)=>{if(i%step===0)s+='<text x="'+x(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(l)+'</text>'});
   if(o.type==='bar'){const bw=Math.max(3,Math.min(28,wd/n*.6));vals.forEach((v,i)=>{if(v==null)return;s+='<rect x="'+(x(i)-bw/2).toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,y(o.min)-y(v)).toFixed(1)+'" rx="3" style="fill:'+o.color(v)+'"/>'})}
   else{const pts=[];vals.forEach((v,i)=>{if(v!=null)pts.push([x(i),y(v)])});if(pts.length>1)s+='<polyline class="ln" points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';vals.forEach((v,i)=>{if(v!=null)s+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="6" style="fill:'+o.color(v)+'"/>'})}
   return s+'</svg>';
@@ -1422,7 +1431,7 @@ function sumSections(){
   const vk=Object.keys(state.vals||{});if(vk.length)out.push({t:'Was mir wichtig ist',rows:vk.map(v=>[v,state.vals[v]||'ausgewählt'])});
   if(fav.length){const rare=fav.filter(n=>actR(n).f===0),r=[['Sehr angenehm (++)',fav.join(', ')]];if(rare.length)r.push(['Davon zuletzt nicht gemacht',rare.join(', ')]);out.push({t:'Angenehme Aktivitäten (aktuelle Liste)',rows:r})}
   if(S.thought.length){
-    const b=S.thought.filter(x=>num(x.b1)&&num(x.b2)),f=S.thought.filter(x=>num(x.f1)&&num(x.f2)),r=[['Protokolle',String(S.thought.length)]];
+    const b=S.thought.filter(x=>num(x.b1)&&num(x.b2)),f=S.thought.filter(x=>num(x.f1)&&num(x.f2)),r=[['Anzahl',String(S.thought.length)]];
     if(b.length)r.push(['Glaube an den ersten Gedanken Ø',avg(b,'b1')+' % → '+avg(b,'b2')+' %']);
     if(f.length)r.push(['Stärke des Gefühls Ø',avg(f,'f1')+' → '+avg(f,'f2')]);
     const em={};S.thought.forEach(x=>{if(x.e){const k=x.e.trim();em[k]=(em[k]||0)+1}});const ek=Object.keys(em).sort((a,c)=>em[c]-em[a]);
@@ -1431,7 +1440,7 @@ function sumSections(){
     out.push({t:'Gedankenprotokolle',rows:r,q:T?S.thought.map(x=>tsD(x)+': '+[x.s,x.g?'Gedanke: '+x.g:'',x.a?'Ausgewogen: '+x.a:''].filter(Boolean).map(flat).join(' · ')):[]});
   }
   if(S.worry.length){
-    const st=S.worry.filter(x=>x.s),r=[['Sorgen abgelegt',String(S.worry.length)]];
+    const st=S.worry.filter(x=>x.s),r=[['Anzahl',String(S.worry.length)]];
     if(st.length)r.push(['Schritte erledigt',st.filter(x=>x.dn).length+' von '+st.length]);
     out.push({t:'Sorgen abgelegt',rows:r,q:T?S.worry.map(x=>tsD(x)+': '+flat(x.t||'')+(x.s?' → '+x.s+(x.dn?' (erledigt)':''):'')):[]});
   }
@@ -1647,11 +1656,11 @@ function backupDue(){if(window.claude||!hasLocalData())return false;const l=last
 function backupHTML(){
   if(window.claude)return '';
   const l=lastBackup(),due=backupDue(),pin=!!pinData();
-  return '<section class="card backup"><div><h2>Deine Daten</h2><p class="pnote">Alles bleibt auf diesem Gerät in diesem Browser. Es wird nichts an einen Server gesendet, und niemand sonst sieht deine Einträge. Sichere sie gelegentlich als Datei, zum Beispiel vor einem Gerätewechsel oder bevor du Browserdaten löschst.</p></div>'
+  return '<details class="card backup more"'+(state.dataOpen?' open':'')+'><summary><span>Daten sichern und Sperre</span>'+(due?'<small>Sicherung empfohlen</small>':'')+'</summary><div class="stack" style="gap:.9rem;margin-top:.9rem"><div><p class="pnote">Alles bleibt auf diesem Gerät in diesem Browser. Es wird nichts an einen Server gesendet, und niemand sonst sieht deine Einträge. Sichere sie gelegentlich als Datei, zum Beispiel vor einem Gerätewechsel oder bevor du Browserdaten löschst.</p></div>'
    +(due?'<p class="hint warn" style="margin:0">'+(l?'Deine letzte Sicherung ist über einen Monat her.':'Du hast deine Daten noch nie gesichert.')+' Sichere sie am besten jetzt.</p>':(l?'<p class="pnote">Letzte Sicherung: '+fmtDate(new Date(l))+'</p>':''))
    +'<div class="actions"><button class="btn" data-act="backup-export">Daten sichern</button><button class="btn" data-act="backup-import">Daten wiederherstellen</button><input type="file" id="backup-file" accept="application/json,.json" hidden></div>'
    +'<p class="pnote" id="backup-msg" role="status">'+esc(state.backupMsg||'Beim Wiederherstellen werden Einträge der gleichen Wochen ersetzt.')+'</p>'
-   +'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">Sperre mit PIN</h3><p class="pnote">'+(pin?'Die Seite ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die Seite mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div></section>';
+   +'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">Sperre mit PIN</h3><p class="pnote">'+(pin?'Die Seite ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die Seite mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div></div></details>';
 }
 const PINK='wb1-pin';
 function pinData(){try{return JSON.parse(lsGet(PINK)||'null')}catch(e){return null}}
