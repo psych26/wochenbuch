@@ -441,6 +441,10 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .scalekey{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.84rem;color:var(--muted);margin:.2rem 0 1rem}
 .scalekey b{color:var(--ink)}
 .mylist .t em.sel{background:var(--worry);color:var(--worry-ink)}
+.modetabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);max-width:420px;margin:0 0 1rem}
+.modetabs button{border:0;background:transparent;padding:.65rem 1rem;border-radius:999px;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
+.modetabs button:hover{color:var(--ink)}
+.modetabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .info.tipbox{margin:0;padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--accent-soft)}
 .info.tipbox summary{color:var(--ink)}
 .info a{color:var(--accent);font-weight:700}
@@ -773,11 +777,13 @@ function headerHTML(){
   const top='<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
     +'<p class="eyebrow" style="margin-top:.6rem">'+ti[0]+'</p><h1>'+ti[1]+'</h1></header>';
   if(state.view==='sum'||state.view==='kit'||state.view==='act')return top+'<div class="weekbar">'+statusHTML()+'</div>';
-  return top+'<div class="weekbar"><div class="weeknav">'
+  const fut=state.weekStart>mondayOf(t);
+  const tabs=state.view==='plan'?'<div class="modetabs" role="group" aria-label="Aktuell oder planen"><button data-act="week" data-n="0" aria-pressed="'+cur+'">Aktuelle Woche</button><button data-act="plan-next" aria-pressed="'+fut+'">Planen</button></div>':'';
+  return top+tabs+'<div class="weekbar"><div class="weeknav">'
     +'<button class="iconbtn" data-act="week" data-n="-1" aria-label="Vorherige Woche">'+ICO.l+'</button>'
     +'<div class="weeklabel"><b>'+wl.main+'</b><span>'+wl.sub+(state.weekStart>mondayOf(t)?' · Planung':'')+'</span></div>'
     +'<button class="iconbtn" data-act="week" data-n="1" aria-label="Nächste Woche">'+ICO.r+'</button></div>'
-    +(cur?(state.view==='plan'?'<button class="chipbtn" data-act="week" data-n="1">Nächste Woche planen</button>':''):'<button class="chipbtn" data-act="week" data-n="0">Zur aktuellen Woche</button>')
+    +(cur||state.view==='plan'?'':'<button class="chipbtn" data-act="week" data-n="0">Zur aktuellen Woche</button>')
     +statusHTML()+'</div>';
 }
 
@@ -821,7 +827,7 @@ function cellBtn(d,s,row){
   return '<div class="cw'+(row?' row':'')+'">'+(row?tk+btn:btn+tk)+'</div>';
 }
 function planHTML(){
-  const tips='<details class="info tipbox"'+(state.tipsOpen?' open':'')+'><summary>Tipps zum Planen</summary><ul>'
+  const tips=state.weekStart<=mondayOf(new Date())?'':'<details class="info tipbox"'+(state.tipsOpen?' open':'')+'><summary>Tipps zum Planen</summary><ul>'
    +'<li><strong>Nach Plan, nicht nach Lust:</strong> Die Motivation kommt oft erst beim Tun.</li>'
    +'<li><strong>Klein anfangen:</strong> Lieber eine kleine Aktivität als gar keine.</li>'
    +'<li><strong>Schritt für Schritt:</strong> zuerst eine Aktivität planen, dann einen Tag, dann eine Woche.</li>'
@@ -832,7 +838,7 @@ function planHTML(){
    +'<li>Ideen findest du in der <a href="#aktivitaeten" data-act="go" data-v="act">Liste angenehmer Aktivitäten</a>.</li></ul></details>';
   const mo=moodOf(moodAvg()),fe=feAvg(),pc=planCounts();
   let h='<div class="stack">'+tips+'<div class="tiles">'
-   +'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'über alle Einträge mit Stimmung':'Noch keine Stimmung erfasst')+'</span></div>';
+   +(tips&&!mo?'':'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'über alle Einträge mit Stimmung':'Noch keine Stimmung erfasst')+'</span></div>');
   if(fe.f!=null||fe.e!=null)h+='<div class="tile"><span class="tl">Freude / Erfolg Ø</span><span class="tv">'+(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+'</span><span class="ts">Skala 0 bis 10</span></div>';
   if(pc.t)h+='<div class="tile"><span class="tl">Geplant</span><span class="tv">'+pc.dn+' erledigt</span><span class="ts">'+(pc.t-pc.dn?(pc.t-pc.dn)+' noch offen':'alles abgehakt')+'</span></div>';
   h+='</div>';
@@ -1699,6 +1705,7 @@ const H={
   'ten-help':()=>{state.tenHelp=!state.tenHelp;lsSet('wb1-tenhelp',state.tenHelp?'1':'0');render();focusFk('')},
   'kit-del':el=>{const g=el.dataset.g,a=(state.kit[g]||[]).slice();a.splice(+el.dataset.i,1);state.kit[g]=a;scheduleSettings();render()},
   'kit-sug':el=>{const g=el.dataset.g,v=el.dataset.v,a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render()},
+  'plan-next':()=>{const nm=addDays(mondayOf(new Date()),7);if(state.weekStart<nm)changeWeek(nm)},
   'act-p':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.p=r.p===v?null:v;state.act[n]=r;scheduleSettings();render()},
   'act-f':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.f=r.f===v?null:v;state.act[n]=r;scheduleSettings();render()},
   'act-del':el=>{const n=el.dataset.n;state.actOwn=state.actOwn.filter(x=>x!==n);delete state.act[n];scheduleSettings();render()},
