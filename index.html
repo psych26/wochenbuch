@@ -419,6 +419,29 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .goodrow .gn{width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--good-soft);color:var(--good);font-weight:700;font-family:var(--font-display);margin-top:.45rem}
 .goodrow .gi{display:grid;gap:.35rem;min-width:0}
 .goodrow input.sub{font-size:.9rem;padding:.5rem .8rem;background:transparent;height:auto}
+/* Angenehme Aktivitäten */
+.actcat{border:1px solid var(--line);border-radius:18px;background:var(--surface-2);padding:0 .9rem}
+.actcat+.actcat{margin-top:.6rem}
+.actcat>summary{cursor:pointer;padding:.85rem 0;font-family:var(--font-display);font-weight:700;font-size:1.05rem;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;list-style:none}
+.actcat>summary::-webkit-details-marker{display:none}
+.actcat>summary span{font-family:var(--font-body);font-weight:400;font-size:.84rem;color:var(--muted);white-space:nowrap}
+.actcat[open]{padding-bottom:.9rem}
+.acts{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.arow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem;padding:.55rem .6rem .55rem .9rem;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.arow .an{flex:1 1 11rem;min-width:0;overflow-wrap:anywhere}
+.arate{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.pg{display:inline-flex;padding:2px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.pg button{border:0;background:transparent;min-width:2.35rem;padding:.32rem .5rem;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.pg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.pg.p button[aria-pressed="true"][data-v="2"]{background:var(--m2-bg);color:var(--m2-fg)}
+.pg.p button[aria-pressed="true"][data-v="1"]{background:var(--m1-bg);color:var(--m1-fg)}
+.pg.p button[aria-pressed="true"][data-v="0"]{background:var(--m0-bg);color:var(--m0-fg)}
+.pg.p button[aria-pressed="true"][data-v="-1"]{background:var(--mn1-bg);color:var(--mn1-fg)}
+@media (max-width:520px){.actcat{padding:0 .55rem}.arow{padding:.5rem .45rem .5rem .65rem;gap:.35rem}.arate{gap:.3rem}.pg button{min-width:1.95rem;padding:.3rem .32rem;font-size:.76rem}}
+.scalekey{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.84rem;color:var(--muted);margin:.2rem 0 1rem}
+.scalekey b{color:var(--ink)}
+.mylist .t em.sel{background:var(--worry);color:var(--worry-ink)}
+.info ul{margin:.6rem 0 0;padding-left:1.15rem;display:grid;gap:.35rem;font-size:.94rem;max-width:64ch}
 /* Zeitraum */
 .range{display:flex;flex-wrap:wrap;gap:.4rem}
 .range button{padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:.88rem}
@@ -518,6 +541,7 @@ const LEVELS=['leicht','mittel','stark'];
 const WC={ja:'Kann ich angehen',nein:'Kann ich nicht ändern',unklar:'Weiss nicht'};
 const MODS=[
   {id:'plan',hash:'wochenplan',cls:'t-plan',k:'Verhaltensaktivierung',t:'Wochenplan',d:'Aktivitäten eintragen oder planen und festhalten, wie es dir dabei ging.',ic:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/>'},
+  {id:'act',hash:'aktivitaeten',cls:'t-plan',k:'Verhaltensaktivierung',t:'Angenehme Aktivitäten',d:'Herausfinden, was dir Freude macht, und eine persönliche Liste für die Planung erstellen.',ic:'<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.6 12 20 12 20z"/>'},
   {id:'emo',hash:'emotionen',cls:'t-emo',k:'Am Abend, 5 bis 10 Minuten',t:'Emotionstagebuch',d:'Die Gefühle des Tages auswählen und auf Wunsch ihre Stärke angeben.',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>'},
   {id:'ten',hash:'spannung',cls:'t-ten',k:'Nach der DBT, etwa stündlich',t:'Spannungskurve',d:'Die innere Anspannung von 0 bis 100 einschätzen und notieren, welcher Skill geholfen hat.',ic:'<path d="M3 17l4-5 4 3 4-9 6 10"/><path d="M3 21h18"/>'},
   {id:'sleep',hash:'schlaf',cls:'t-sleep',k:'Am Morgen',t:'Schlaftagebuch',d:'Wie du geschlafen hast, kurz oder mit genauen Zeiten.',ic:'<path d="M20 13.5A8 8 0 1 1 10.5 4a6.2 6.2 0 0 0 9.5 9.5z"/>'},
@@ -527,9 +551,10 @@ const MODS=[
   {id:'kit',hash:'skills',cls:'t-ten',k:'Nach der DBT',t:'Meine Skills',d:'Was dir bei hoher, mittlerer und tiefer Anspannung hilft und wen du anrufen kannst.',ic:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5h5"/>'},
   {id:'worry',hash:'gedanken',cls:'t-worry',k:'Grübel-Journal',t:'Gedanken ablegen',d:'Wenn die Gedanken kreisen: aufschreiben, sortieren und für heute ablegen.',ic:'<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>'}
 ];
-const ORDER=['plan','emo','good','thought','worry','ten','kit','sleep','eat'];
+const ORDER=['plan','act','emo','good','thought','worry','ten','kit','sleep','eat'];
 MODS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const INFO={
+  act:['Wenn es einem schlecht geht, macht man oft weniger von dem, was guttut, und dadurch geht es einem noch schlechter. Die Liste hilft dir herauszufinden, was dir Freude macht. Besonders wertvoll sind Aktivitäten, die du sehr angenehm findest, aber selten machst: Diese kannst du im Wochenplan gezielt einplanen. Die Vorschläge sind eine Auswahl, ergänze deine eigenen.','Lewinsohn &amp; Graf (1973); MacPhillamy &amp; Lewinsohn (1982), Pleasant Events Schedule; Hautzinger (2013), Kognitive Verhaltenstherapie bei Depressionen.'],
   good:['Bei gedrückter Stimmung fällt der Blick vor allem auf das, was schiefläuft. Wer abends drei gute Dinge aufschreibt und überlegt, wie es dazu kam, richtet die Aufmerksamkeit bewusst auch auf Positives. In einer bekannten Studie waren Teilnehmende danach über Monate zufriedener und weniger depressiv.','Seligman, Steen, Park &amp; Peterson (2005), «Three Good Things».'],
   thought:['Wie wir uns fühlen, hängt oft weniger von der Situation ab als davon, wie wir sie bewerten. Automatische Gedanken kommen schnell, wirken überzeugend und sind oft zu negativ. Das Protokoll hilft, sie zu erkennen, zu prüfen und durch einen ausgewogeneren Gedanken zu ergänzen. Es ist ein Kernstück der kognitiven Verhaltenstherapie bei Depression und Angst.','Beck et al. (1979); Greenberger &amp; Padesky (2016), Mind over Mood.'],
   kit:['In einer Krise ist es schwer, klar zu denken und sich an hilfreiche Strategien zu erinnern. Deshalb stellt man sie vorher zusammen, allein oder mit einer Fachperson, geordnet nach Höhe der Anspannung. So weisst du im schwierigen Moment, was du tun kannst. Solche persönlichen Pläne mit Strategien und Kontakten haben sich auch in schweren Krisen bewährt.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining; Stanley &amp; Brown (2012), Safety Planning.'],
@@ -542,8 +567,8 @@ const INFO={
 };
 function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
 const MORNING_UNTIL=11;
-const VIEWS={'':'home',wochenplan:'plan',emotionen:'emo',positiv:'good',protokoll:'thought',spannung:'ten',skills:'kit',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
-const HASH={home:'',plan:'wochenplan',emo:'emotionen',good:'positiv',thought:'protokoll',ten:'spannung',kit:'skills',sleep:'schlaf',eat:'essen',worry:'gedanken',sum:'zusammenfassung'};
+const VIEWS={'':'home',wochenplan:'plan',aktivitaeten:'act',emotionen:'emo',positiv:'good',protokoll:'thought',spannung:'ten',skills:'kit',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
+const HASH={home:'',plan:'wochenplan',act:'aktivitaeten',emo:'emotionen',good:'positiv',thought:'protokoll',ten:'spannung',kit:'skills',sleep:'schlaf',eat:'essen',worry:'gedanken',sum:'zusammenfassung'};
 
 const svg=(p,f,sz)=>'<svg viewBox="0 0 24 24" width="'+(sz||18)+'" height="'+(sz||18)+'" fill="'+(f||'none')+'" stroke="'+(f?'none':'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 const ICO={
@@ -593,7 +618,7 @@ function normalize(d){
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const state={view:'home',planView:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending',
-  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')!=='0',sumTexts:false,kit:{h:[],m:[],l:[],p:[]}};
+  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')!=='0',sumTexts:false,kit:{h:[],m:[],l:[],p:[]},act:{},actOwn:[],actOpen:{}};
 state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=state.goodDay=defaultDay();
 
 /* ---------- Speicher ---------- */
@@ -620,6 +645,7 @@ async function loadSettings(){
   if(!s)s=readLocal('settings');
   state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'):[];
   const k=s&&s.kit;state.kit={h:[],m:[],l:[],p:[]};if(k&&typeof k==='object')['h','m','l','p'].forEach(g=>{if(Array.isArray(k[g]))state.kit[g]=k[g].filter(x=>typeof x==='string')});
+  const ac=s&&s.act;state.act={};state.actOwn=[];if(ac&&typeof ac==='object'){(Array.isArray(ac.list)?ac.list:[]).forEach(x=>{if(x&&typeof x.n==='string')state.act[x.n]={p:num(x.p)?x.p:null,f:num(x.f)?x.f:null}});if(Array.isArray(ac.own))state.actOwn=ac.own.filter(x=>typeof x==='string')}
   state.mods=Array.isArray(s&&s.mods)?MODS.map(m=>m.id).filter(id=>s.mods.indexOf(id)>-1):null;
 }
 let loadToken=0;
@@ -641,7 +667,7 @@ function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(save
 function flush(){
   clearTimeout(saveTimer);
   if(!dirty&&!dirtySet)return chain;
-  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null,kit:clone(state.kit)}:null;
+  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null,kit:clone(state.kit),act:{list:Object.keys(state.act).filter(n=>state.act[n]&&(state.act[n].p!=null||state.act[n].f!=null)).map(n=>({n:n,p:state.act[n].p,f:state.act[n].f})),own:clone(state.actOwn)}}:null;
   dirty=false;dirtySet=false;
   chain=chain.then(async()=>{
     let ok=true;
@@ -722,14 +748,14 @@ function render(){
   const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;
   app.classList.toggle('is-loading',state.loading);
   app.setAttribute('aria-busy',state.loading?'true':'false');
-  const body={home:homeHTML,plan:planHTML,emo:emoHTML,good:goodHTML,thought:thoughtHTML,ten:tenHTML,kit:kitHTML,sleep:sleepHTML,eat:eatHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
+  const body={home:homeHTML,plan:planHTML,act:actHTML,emo:emoHTML,good:goodHTML,thought:thoughtHTML,ten:tenHTML,kit:kitHTML,sleep:sleepHTML,eat:eatHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
   app.innerHTML=headerHTML()+body();
   const sc2=$('.gridscroll');if(sc2)sc2.scrollLeft=sl;
   if(fk)focusFk(fk);
 }
 function focusFk(fk){const n=app.querySelector('[data-fk="'+(window.CSS&&CSS.escape?CSS.escape(fk):fk)+'"]');if(n)n.focus({preventScroll:true})}
 const statusHTML=()=>'<span class="status" id="status" data-k="'+state.st+'" role="status"><i></i><span>'+STAT[state.st]+'</span></span>';
-const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Meine Skills'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Zusammenfassung','Rückblick']};
+const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],act:['Verhaltensaktivierung','Angenehme Aktivitäten'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Meine Skills'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Zusammenfassung','Rückblick']};
 
 function headerHTML(){
   const t=new Date();
@@ -742,7 +768,7 @@ function headerHTML(){
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
   const top='<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
     +'<p class="eyebrow" style="margin-top:.6rem">'+ti[0]+'</p><h1>'+ti[1]+'</h1></header>';
-  if(state.view==='sum'||state.view==='kit')return top+'<div class="weekbar">'+statusHTML()+'</div>';
+  if(state.view==='sum'||state.view==='kit'||state.view==='act')return top+'<div class="weekbar">'+statusHTML()+'</div>';
   return top+'<div class="weekbar"><div class="weeknav">'
     +'<button class="iconbtn" data-act="week" data-n="-1" aria-label="Vorherige Woche">'+ICO.l+'</button>'
     +'<div class="weeklabel"><b>'+wl.main+'</b><span>'+wl.sub+(state.weekStart>mondayOf(t)?' · Planung':'')+'</span></div>'
@@ -801,6 +827,15 @@ function planHTML(){
    +'<div class="seg" role="group" aria-label="Ansicht"><button data-act="pview" data-v="week" aria-pressed="'+(state.planView==='week')+'">Woche</button><button data-act="pview" data-v="day" aria-pressed="'+(state.planView==='day')+'">Tag</button></div></div>'
    +'<ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul>';
   h+=state.planView==='week'?weekGrid():dayView();
+  h+='<details class="info"><summary>Tipps zum Planen</summary><ul>'
+   +'<li><strong>Nach Plan, nicht nach Lust:</strong> Die Motivation kommt oft erst beim Tun.</li>'
+   +'<li><strong>Klein anfangen:</strong> Lieber eine kleine Aktivität als gar keine.</li>'
+   +'<li><strong>Schritt für Schritt:</strong> zuerst eine Aktivität planen, dann einen Tag, dann eine Woche.</li>'
+   +'<li>Überleg dir vorher, was dazwischenkommen könnte und was du dann tust.</li>'
+   +'<li>Verabrede dich mit anderen, das macht verbindlicher.</li>'
+   +'<li>Plane auch Pflichten ein und achte auf einen Ausgleich zwischen Aktivem und Erholsamem.</li>'
+   +'<li>Wähle Aktivitäten, die zu dem passen, was dir wichtig ist.</li>'
+   +'<li>Ideen findest du in der <a href="#aktivitaeten" data-act="go" data-v="act">Liste angenehmer Aktivitäten</a>.</li></ul></details>';
   h+=infoHTML('plan')+'</section>'+patternsHTML()+reviewHTML();
   return h+'</div>';
 }
@@ -993,6 +1028,52 @@ function tenHTML(){
   return h+infoHTML('ten')+'</section></div>';
 }
 
+/* Angenehme Aktivitäten */
+const ACTS=[
+  ['Draussen und Bewegung',['Spazieren gehen','In der Natur sein','Velo fahren','Joggen oder Sport treiben','Schwimmen','Wandern','Im Garten arbeiten','Zeit mit Tieren verbringen','Die Sonne geniessen']],
+  ['Mit anderen Menschen',['Freunde treffen','Mit jemandem telefonieren','Familie besuchen','Gemeinsam essen','Jemandem helfen','Neue Leute kennenlernen','Eine Nachricht schreiben','Zusammen lachen','Jemandem ein Kompliment machen']],
+  ['Geniessen und Erholen',['Warm duschen oder baden','Ausschlafen','Lieblingsessen kochen','Kaffee oder Tee in Ruhe trinken','Ein Mittagsschläfchen','Musik hören','Es mir gemütlich machen','Eine Entspannungsübung']],
+  ['Kreativ sein',['Zeichnen oder malen','Musik machen oder singen','Schreiben','Fotografieren','Basteln oder Handarbeit','Ein neues Rezept ausprobieren','Tanzen']],
+  ['Kultur, Lernen und Spiel',['Ein Buch lesen','Einen Film oder eine Serie schauen','Ein Museum oder eine Ausstellung besuchen','Ein Konzert oder Theater besuchen','Etwas Neues lernen','Einen Podcast hören','Rätsel oder Spiele']],
+  ['Erledigen und Erfolg erleben',['Aufräumen und Ordnung schaffen','Etwas Aufgeschobenes erledigen','Einkaufen gehen','Pflanzen pflegen','Etwas reparieren','Eine Aufgabe abschliessen','Den nächsten Tag planen']],
+  ['Für mich sorgen',['Mir etwas Gutes kochen','Früh schlafen gehen','Mich schön anziehen','Zum Coiffeur gehen','Etwas für meine Gesundheit tun','Eine Achtsamkeitsübung']],
+  ['Unterwegs sein und Neues erleben',['Einen Ausflug machen','Einen neuen Ort entdecken','In ein Café gehen','Über den Markt schlendern','Zug fahren und aus dem Fenster schauen','Ferien oder Ausflüge planen','Einen Verein oder eine Gruppe besuchen']]
+];
+const PLV=[[-1,'−','unangenehm'],[0,'0','neutral'],[1,'+','angenehm'],[2,'++','sehr angenehm']];
+const FRV=[[0,'0×','gar nicht'],[1,'1–6×','1 bis 6 Mal'],[2,'7× +','7 Mal oder öfter']];
+const actR=n=>state.act[n]||{};
+function actFav(){const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn);return all.filter(n=>actR(n).p===2).sort((a,b)=>((actR(a).f==null?1:actR(a).f)-(actR(b).f==null?1:actR(b).f)))}
+function suggList(){const f=actFav();return f.length?f.slice(0,10):SUGG}
+function actRow(n,own){
+  const r=actR(n),id=esc(n);
+  return '<li class="arow"><span class="an">'+esc(n)+'</span><span class="arate">'
+   +'<span class="pg p" role="group" aria-label="Wie angenehm: '+id+'">'+PLV.map(x=>'<button type="button" data-act="act-p" data-n="'+id+'" data-v="'+x[0]+'" data-fk="ap:'+id+':'+x[0]+'" aria-pressed="'+(r.p===x[0])+'" aria-label="'+x[2]+'">'+x[1]+'</button>').join('')+'</span>'
+   +'<span class="pg" role="group" aria-label="Wie oft in den letzten 30 Tagen: '+id+'">'+FRV.map(x=>'<button type="button" data-act="act-f" data-n="'+id+'" data-v="'+x[0]+'" data-fk="af:'+id+':'+x[0]+'" aria-pressed="'+(r.f===x[0])+'" aria-label="'+x[2]+'">'+x[1]+'</button>').join('')+'</span>'
+   +(own?'<button class="chipx" data-act="act-del" data-n="'+id+'" aria-label="'+id+' entfernen">'+ICO.x+'</button>':'')+'</span></li>';
+}
+function actHTML(){
+  const fav=actFav();
+  let h='<div class="stack"><section class="card"><div class="planhead" style="margin-bottom:.6rem"><div><h2>Meine angenehmen Aktivitäten</h2><p>Alles, was du mit ++ bewertest, landet hier und erscheint als Vorschlag im Wochenplan.</p></div></div>';
+  if(fav.length){
+    const rare=fav.filter(n=>actR(n).f===0);
+    h+='<div class="top6 mylist" style="margin:0">'+fav.map(n=>'<span class="t pos">'+esc(n)+(actR(n).f===0?'<em class="sel">selten</em>':'')+'</span>').join('')+'</div>';
+    if(rare.length)h+='<p class="pnote" style="margin-top:.8rem">«Selten» heisst: sehr angenehm, aber in den letzten 30 Tagen nicht gemacht. Diese Aktivitäten eignen sich besonders gut zum Einplanen.</p>';
+    h+='<p style="margin:1rem 0 0"><a class="chipbtn" href="#wochenplan" data-act="go" data-v="plan" style="text-decoration:none;color:var(--ink)">Im Wochenplan einplanen →</a></p>';
+  }else h+='<p class="pnote">Noch leer. Bewerte unten, wie angenehm du die Aktivitäten findest.</p>';
+  h+='</section><section class="card"><p class="intro">Geh die Liste durch und gib bei jeder Aktivität an, <b>wie angenehm</b> du sie findest und <b>wie oft</b> du sie in den letzten 30 Tagen gemacht hast. Du musst nicht alles bewerten. Ergänze unten, was dir sonst noch Freude macht.</p>'
+   +'<div class="scalekey"><span><b>Wie angenehm:</b> − unangenehm · 0 neutral · + angenehm · ++ sehr angenehm</span><span><b>Wie oft:</b> gar nicht · 1 bis 6 Mal · 7 Mal oder öfter</span></div>';
+  const cats=ACTS.concat([['Eigene Aktivitäten',state.actOwn,1]]);
+  cats.forEach((c,ci)=>{
+    const done=c[1].filter(n=>actR(n).p!=null).length,open=state.actOpen[ci]!=null?state.actOpen[ci]:(ci===0||(c[2]&&state.actOwn.length>0));
+    h+='<details class="actcat" data-ci="'+ci+'"'+(open?' open':'')+'><summary>'+c[0]+'<span>'+(c[2]?pl(c[1].length,'Eintrag','Einträge'):done+' von '+c[1].length+' bewertet')+'</span></summary>';
+    if(c[1].length)h+='<ul class="acts">'+c[1].map(n=>actRow(n,!!c[2])).join('')+'</ul>';
+    if(c[2])h+='<form class="customform" id="act-form"><label class="sr" for="act-in">Eigene Aktivität</label><input type="text" id="act-in" data-fk="act-in" maxlength="60" autocomplete="off" placeholder="Was macht dir sonst noch Freude?"><button class="btn" type="submit">Hinzufügen</button></form>';
+    h+='</details>';
+  });
+  return h+infoHTML('act')+'</section></div>';
+}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open},true);
+
 /* Positives Tagebuch */
 const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
 function goodHTML(){
@@ -1139,6 +1220,8 @@ function sumSections(){
   if(S.good.length){
     out.push({t:'Positives Tagebuch',rows:[['Ausgefüllt',S.goodDays+' von '+S.n+' Tagen'],['Gute Dinge notiert',String(S.good.length)]],q:T?S.good.map(x=>dl(x.dt)+': '+flat(x.t)+(x.w?' (wie: '+flat(x.w)+')':'')):[]});
   }
+  const fav=actFav();
+  if(fav.length){const rare=fav.filter(n=>actR(n).f===0),r=[['Sehr angenehm (++)',fav.join(', ')]];if(rare.length)r.push(['Davon zuletzt nicht gemacht',rare.join(', ')]);out.push({t:'Angenehme Aktivitäten (aktuelle Liste)',rows:r})}
   if(S.thought.length){
     const b=S.thought.filter(x=>num(x.b1)&&num(x.b2)),f=S.thought.filter(x=>num(x.f1)&&num(x.f2)),r=[['Protokolle',String(S.thought.length)]];
     if(b.length)r.push(['Glaube an den ersten Gedanken Ø',avg(b,'b1')+' % → '+avg(b,'b2')+' %']);
@@ -1283,6 +1366,10 @@ function buildPdf(){
     columnStyles:{1:{halign:'center',cellWidth:18},3:{halign:'center',cellWidth:20},4:{halign:'center',cellWidth:20}},
     didParseCell:h=>{if(h.section==='body'&&h.column.index===2){const m=moodOf(g[h.row.index].m);if(m)h.cell.styles.fillColor=MC[String(m.v)]}}})}
   // Gefühle
+  const al=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn).filter(n=>actR(n).p>=1).sort((a,b)=>actR(b).p-actR(a).p||((actR(a).f==null?3:actR(a).f)-(actR(b).f==null?3:actR(b).f)));
+  if(al.length){head('Liste angenehmer Aktivitäten');table({head:[['Aktivität','Wie angenehm','Wie oft (letzte 30 Tage)']],
+    body:al.map(n=>{const r=actR(n);return [pt(n),r.p===2?'++ sehr angenehm':'+ angenehm',r.f==null?'':pt(FRV[r.f][2])]}),columnStyles:{1:{cellWidth:36},2:{cellWidth:44}},
+    didParseCell:h=>{if(h.section!=='body')return;const r=actR(al[h.row.index]);if(h.column.index===1)h.cell.styles.fillColor=MC[String(r.p)];if(h.column.index===2&&r.p===2&&r.f===0){h.cell.styles.fontStyle='bold'}}})}
   const ec=emoCounts(S.emo);
   if(ec.length){head('Gefühle');table({head:[['Gefühl','Art','Tage','Ø Stärke']],body:ec.map(x=>[pt(x.name),POS.indexOf(x.name)>-1?'angenehm':NEG.indexOf(x.name)>-1?'unangenehm':'eigenes',String(x.n),x.lv?LEVELS[Math.round(x.lv)-1]:'']),columnStyles:{2:{halign:'center',cellWidth:18},3:{cellWidth:24}}})}
   // Persönliche Texte
@@ -1381,7 +1468,7 @@ function openCell(d,s){
    +'<div class="fl" id="kind-lbl">Art des Eintrags</div>'
    +'<div class="seg kind" role="radiogroup" aria-labelledby="kind-lbl"><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="0">Schon passiert</button><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="1">Geplant</button></div>'
    +'<label class="fl" for="act-input" id="act-lbl">Was hast du gemacht?</label><input type="text" id="act-input" maxlength="80" autocomplete="off">'
-   +'<div class="sugg" aria-label="Vorschläge">'+SUGG.map(x=>'<button type="button" data-act="sheet-sug" data-v="'+x+'">'+x+'</button>').join('')+'</div>'
+   +'<div class="sugg" aria-label="Vorschläge">'+suggList().map(x=>'<button type="button" data-act="sheet-sug" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
    +'<div id="plan-box"><button type="button" class="donebtn" data-act="sheet-done" aria-pressed="false"><i class="tick"></i><span></span></button></div>'
    +'<div id="mood-block"><div class="fl" id="mood-lbl">Wie war deine Stimmung?</div>'
    +'<div class="moodpick" role="radiogroup" aria-labelledby="mood-lbl">'+MOODS.map(m=>'<button type="button" class="mp '+m.cls+'" role="radio" aria-checked="false" data-act="sheet-mood" data-v="'+m.v+'"><b>'+m.sym+'</b><span>'+m.short+'</span></button>').join('')+'</div>'
@@ -1608,6 +1695,9 @@ const H={
   'ten-help':()=>{state.tenHelp=!state.tenHelp;lsSet('wb1-tenhelp',state.tenHelp?'1':'0');render();focusFk('')},
   'kit-del':el=>{const g=el.dataset.g,a=(state.kit[g]||[]).slice();a.splice(+el.dataset.i,1);state.kit[g]=a;scheduleSettings();render()},
   'kit-sug':el=>{const g=el.dataset.g,v=el.dataset.v,a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render()},
+  'act-p':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.p=r.p===v?null:v;state.act[n]=r;scheduleSettings();render()},
+  'act-f':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.f=r.f===v?null:v;state.act[n]=r;scheduleSettings();render()},
+  'act-del':el=>{const n=el.dataset.n;state.actOwn=state.actOwn.filter(x=>x!==n);delete state.act[n];scheduleSettings();render()},
   scrim:(el,e)=>{if(e.target===el)closeAndFocus()},
   'sheet-close':()=>closeAndFocus(),
   'sheet-sug':el=>{const i=$('#act-input');i.value=el.dataset.v;i.focus()},
@@ -1632,6 +1722,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
 document.addEventListener('submit',e=>{
   const kf=/^kit-form-([hmlp])$/.exec(e.target.id||'');
   if(kf){e.preventDefault();const g=kf[1],inp=$('#kit-in-'+g),v=(inp&&inp.value||'').trim().slice(0,80);if(!v)return;const a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render();focusFk('kit-in-'+g);return}
+  if(e.target.id==='act-form'){e.preventDefault();const v=($('#act-in').value||'').trim().slice(0,60);if(!v)return;const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn);if(!all.some(x=>x.toLowerCase()===v.toLowerCase()))state.actOwn=state.actOwn.concat([v]);state.actOpen[ACTS.length]=true;scheduleSettings();render();focusFk('act-in');return}
   if(e.target.id!=='custom-form')return;e.preventDefault();
   const v=$('#custom-input').value.trim().slice(0,30);if(!v)return;
   const all=POS.concat(NEG,state.custom),ex=all.find(x=>x.toLowerCase()===v.toLowerCase()),name=ex||v;
