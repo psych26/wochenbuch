@@ -356,6 +356,10 @@ function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b
 const dayDate=d=>addDays(state.weekStart,d);
 const isToday=d=>sameDay(dayDate(d),new Date());
 const shortDate=d=>{const x=dayDate(d);return x.getDate()+'.'+(x.getMonth()+1)+'.'};
+const MORNING_UNTIL=11;
+function todayIdx(){const t=new Date(),i=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-state.weekStart)/864e5);return i>=0&&i<7?i:-1}
+function defaultEmoDay(){const i=todayIdx();if(i>0&&new Date().getHours()<MORNING_UNTIL)return i-1;return defaultDay()}
+const isYesterday=d=>sameDay(dayDate(d),addDays(new Date(),-1));
 function defaultDay(){const t=new Date(),i=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-state.weekStart)/864e5);return i>=0&&i<7?i:0}
 
 /* ---------- Zustand ---------- */
@@ -363,7 +367,7 @@ const emptyData=()=>({plan:{},sleep:{},emo:{},notes:{}});
 function normalize(d){const o=emptyData();if(d&&typeof d==='object'){for(const k in o){if(d[k]&&typeof d[k]==='object')o[k]=d[k]}}return o}
 const state={tab:'plan',view:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending'};
 try{state.introSeen=localStorage.getItem('wb1-intro')==='1'}catch(e){}
-state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultDay();
+state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();
 
 /* ---------- Speicher ---------- */
 const store={mode:'local',db:null,uid:null,err:false};
@@ -592,10 +596,10 @@ function chipHTML(name,cls,d){
 function emoHTML(){
   const d=state.emoDay,D=state.data;
   let h='<div class="stack" style="margin-top:.2rem">';
-  h+='<section class="card"><p class="intro">Nimm dir jeden Abend oder vor dem Zubettgehen 5 bis 10 Minuten Zeit. Wähle die Gefühle aus, die du im Verlauf des Tages gespürt hast.</p><div class="daypick" role="group" aria-label="Tag wählen">';
+  h+='<section class="card"><p class="intro">Am besten am Abend oder vor dem Zubettgehen, solange der Tag noch frisch ist: Nimm dir 5 bis 10 Minuten und wähle die Gefühle aus, die du im Lauf des Tages gespürt hast. Passt dir das abends nicht, geht es auch am nächsten Morgen, rückblickend auf den Vortag.</p><div class="daypick" role="group" aria-label="Tag wählen">';
   for(let i=0;i<7;i++){const c=emoOf(i).length;h+='<button class="dp'+(isToday(i)?' today':'')+'" data-act="emoday" data-d="'+i+'" aria-pressed="'+(i===d)+'" aria-label="'+DAYS[i]+(c?', '+c+' Gefühle':'')+'"><span>'+DS[i]+'</span><b>'+dayDate(i).getDate()+'</b>'+(c?'<span class="badge">'+c+'</span>':'')+'</button>'}
   h+='</div>';
-  h+='<div class="group"><h3>'+(isToday(d)?'Heute':DAYS[d])+': Was hast du gespürt? <span>Mehrfachauswahl</span></h3></div>';
+  h+=(todayIdx()===0&&new Date().getHours()<MORNING_UNTIL&&d===0?'<p class="intro" style="margin:1rem 0 0"><button class="chipbtn" data-act="emo-lastsun">Gestern, Sonntag, nachtragen</button></p>':'')+'<div class="group"><h3>'+(isToday(d)?'Heute':isYesterday(d)?'Gestern, '+DAYS[d]:DAYS[d])+': Was hast du gespürt? <span>Mehrfachauswahl</span></h3></div>';
   h+='<div class="group" style="margin-top:.4rem"><h3>Angenehme Gefühle</h3><div class="chips">'+POS.map(n=>chipHTML(n,'pos',d)).join('')+'</div></div>';
   h+='<div class="group"><h3>Unangenehme Gefühle</h3><div class="chips">'+NEG.map(n=>chipHTML(n,'neg',d)).join('')+'</div></div>';
   h+='<div class="group"><h3>Andere Gefühle</h3><div class="chips">'+state.custom.map(n=>'<span class="chipwrap">'+chipHTML(n,'oth',d)+'<button class="chipx" data-act="custom-del" data-name="'+esc(n)+'" aria-label="'+esc(n)+' aus der Liste entfernen">'+ICO.x+'</button></span>').join('')+'</div>'
@@ -637,7 +641,7 @@ async function changeWeek(mon){
   state.loading=true;state.weekStart=mon;state.st='pending';render();
   const ok=await loadWeek();
   if(!ok)return;
-  state.loading=false;state.day=defaultDay();state.emoDay=defaultDay();state.st=baseStatus();render();
+  state.loading=false;state.day=defaultDay();state.emoDay=defaultEmoDay();state.st=baseStatus();render();
 }
 /* ---------- Sheet ---------- */
 const root=$('#sheet');let sh=null;
@@ -708,6 +712,7 @@ const H={
   app:()=>{if(!desk)return;desk.install.request().then(async()=>{state.app=await desk.install.state();render()}).catch(()=>{})},
   tick:el=>{const e=state.data.plan[el.dataset.d+'_'+el.dataset.s];if(!e)return;e.dn=e.dn?0:1;if(!e.dn)e.m=null;scheduleSave();render()},
   'intro-close':()=>{introDone();render()},
+  'emo-lastsun':async()=>{await changeWeek(addDays(state.weekStart,-7));state.emoDay=6;render()},
   'backup-export':async()=>{
     await flush();
     const out={app:'wochenbuch',v:1,exported:new Date().toISOString(),data:{}};
