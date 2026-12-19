@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#237B76">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Therapie-Journal">
+<meta name="apple-mobile-web-app-title" content="Selbstbeobachtung">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Therapie-Journal</title>
+<title>Selbstbeobachtung</title>
 <style>
 html{color-scheme:light}body{margin:0}
 @font-face{font-family:'DM Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format('woff2')}
@@ -532,7 +532,7 @@ MODS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const INFO={
   good:['Bei gedrückter Stimmung fällt der Blick vor allem auf das, was schiefläuft. Wer abends drei gute Dinge aufschreibt und überlegt, wie es dazu kam, richtet die Aufmerksamkeit bewusst auch auf Positives. In einer bekannten Studie waren Teilnehmende danach über Monate zufriedener und weniger depressiv.','Seligman, Steen, Park &amp; Peterson (2005), «Three Good Things».'],
   thought:['Wie wir uns fühlen, hängt oft weniger von der Situation ab als davon, wie wir sie bewerten. Automatische Gedanken kommen schnell, wirken überzeugend und sind oft zu negativ. Das Protokoll hilft, sie zu erkennen, zu prüfen und durch einen ausgewogeneren Gedanken zu ergänzen. Es ist ein Kernstück der kognitiven Verhaltenstherapie bei Depression und Angst.','Beck et al. (1979); Greenberger &amp; Padesky (2016), Mind over Mood.'],
-  kit:['In einer Krise ist es schwer, klar zu denken und sich an hilfreiche Strategien zu erinnern. Deshalb stellt man sie vorher zusammen, am besten in der Therapie und geordnet nach Höhe der Anspannung. So weisst du im schwierigen Moment, was du tun kannst. Solche persönlichen Pläne mit Strategien und Kontakten haben sich auch in schweren Krisen bewährt.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining; Stanley &amp; Brown (2012), Safety Planning.'],
+  kit:['In einer Krise ist es schwer, klar zu denken und sich an hilfreiche Strategien zu erinnern. Deshalb stellt man sie vorher zusammen, allein oder mit einer Fachperson, geordnet nach Höhe der Anspannung. So weisst du im schwierigen Moment, was du tun kannst. Solche persönlichen Pläne mit Strategien und Kontakten haben sich auch in schweren Krisen bewährt.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining; Stanley &amp; Brown (2012), Safety Planning.'],
   plan:['Wer niedergeschlagen ist, zieht sich oft zurück und erlebt weniger Schönes und weniger Erfolg. Das drückt die Stimmung weiter. Das Protokoll zeigt, welche Aktivitäten dir guttun, damit du sie gezielt einplanen kannst. Diese Verhaltensaktivierung wirkt bei Depression gut. Freude und Erfolg getrennt zu bewerten hilft, auch kleine Fortschritte zu sehen.','Martell, Dimidjian &amp; Herman-Dunn (2010); Dimidjian et al. (2006); Cuijpers et al. (2007); Beck et al. (1979).'],
   emo:['Gefühle bewusst wahrzunehmen und zu benennen ist ein erster Schritt, um sie zu verstehen und mit ihnen umzugehen. Wer Gefühle feiner unterscheiden kann, kommt mit Belastungen im Schnitt besser zurecht. Über mehrere Tage werden auch Muster sichtbar.','Greenberg (2006), Emotionsfokussierte Therapie; Kashdan, Barrett &amp; McKnight (2015).'],
   ten:['Anspannung steigt oft, ohne dass man es früh bemerkt. Wer sie regelmässig einschätzt, erkennt Auslöser und Warnzeichen und kann rechtzeitig gegensteuern. In der DBT gilt als Faustregel: Bei tiefer Spannung helfen Achtsamkeitsübungen, bei mittlerer Skills zur Gefühlsregulation. Ab etwa 70 fällt klares Denken schwer, dann helfen am ehesten Stresstoleranz-Skills mit starken Sinnesreizen.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining für Borderline-Patienten.'],
@@ -729,14 +729,14 @@ function render(){
 }
 function focusFk(fk){const n=app.querySelector('[data-fk="'+(window.CSS&&CSS.escape?CSS.escape(fk):fk)+'"]');if(n)n.focus({preventScroll:true})}
 const statusHTML=()=>'<span class="status" id="status" data-k="'+state.st+'" role="status"><i></i><span>'+STAT[state.st]+'</span></span>';
-const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Meine Skills'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Für die Therapie','Rückblick für die Sitzung']};
+const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Meine Skills'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Zusammenfassung','Rückblick']};
 
 function headerHTML(){
   const t=new Date();
   if(state.view==='home'){
     return '<header class="top"><div class="toprow"><p class="eyebrow">'+greeting()+' · '+DAYS[(t.getDay()+6)%7]+', '+t.getDate()+'. '+ML[t.getMonth()]+'</p>'
       +(state.app==='available'?'<button class="chipbtn" data-act="app">Als App installieren</button>':'')+'</div>'
-      +'<h1>Therapie-Journal</h1><p class="lede">Protokolle zur Selbstbeobachtung und Übungen, begleitend zur Psychotherapie.</p>'
+      +'<h1>Selbstbeobachtung</h1><p class="lede">Protokolle und Übungen, um besser zu verstehen, wie es dir geht. Für dich allein oder begleitend zu einer Therapie oder Beratung.</p>'
       +'<div>'+statusHTML()+'</div></header>';
   }
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
@@ -757,7 +757,7 @@ function toolCard(m){
 }
 function modsHTML(){
   const sel=state.mods||[];
-  return '<section class="card stack"><div><h2 style="font-size:1.35rem">Welche Bereiche nutzt du?</h2><p class="pnote" style="margin-top:.35rem">Du musst nicht alles nutzen. Wähle, was dir gerade hilft, am besten zusammen mit deiner Therapeutin oder deinem Therapeuten. Du kannst das jederzeit ändern.</p></div><div class="modpick">'
+  return '<section class="card stack"><div><h2 style="font-size:1.35rem">Welche Bereiche nutzt du?</h2><p class="pnote" style="margin-top:.35rem">Du musst nicht alles nutzen. Wähle, was dir gerade hilft. Wenn du in Therapie oder Beratung bist, besprecht die Auswahl am besten gemeinsam. Du kannst sie jederzeit ändern.</p></div><div class="modpick">'
     +MODS.map(m=>'<button class="mp2 '+m.cls+'" data-act="mod" data-v="'+m.id+'" data-fk="mod:'+m.id+'" aria-pressed="'+(sel.indexOf(m.id)>-1)+'"><span class="ti">'+svg(m.ic,'',22)+'</span><b>'+m.t+'</b><small>'+m.k+'</small><i class="sw" aria-hidden="true"></i></button>').join('')
     +'</div><div class="actions"><button class="btn primary" data-act="mods-done"'+(sel.length?'':' disabled')+'>Fertig</button></div></section>';
 }
@@ -768,7 +768,7 @@ function homeHTML(){
   if(!sel.length||state.modsEdit)h+=modsHTML();
   else{
     h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div><div class="homegrid">'+sel.map(toolCard).join('')
-     +'<a class="tool wide" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',26)+'</span><h2>Rückblick für die Sitzung</h2><p>Die wichtigsten Punkte für einen Zeitraum, den du wählst, zum Beispiel seit der letzten Sitzung. Du entscheidest, was du teilst.</p><span class="go">Öffnen →</span></a></div>';
+     +'<a class="tool wide" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',26)+'</span><h2>Rückblick</h2><p>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder als PDF mit Tabellen. Zum Beispiel für ein Gespräch in Therapie oder Beratung.</p><span class="go">Öffnen →</span></a></div>';
   }
   h+=backupHTML()+crisisHTML();
   return h+'</div>';
@@ -1032,7 +1032,7 @@ const KITG=[
   ['p','Menschen, die ich erreichen kann','','','Name und Telefonnummer, zum Beispiel aus deinem Umfeld.',[]]
 ];
 function kitHTML(){
-  let h='<div class="stack"><section class="card"><p class="intro">Stell hier zusammen, was dir bei welcher Anspannung hilft, am besten gemeinsam in der Therapie. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.</p><div class="kitgrid">';
+  let h='<div class="stack"><section class="card"><p class="intro">Stell hier zusammen, was dir bei welcher Anspannung hilft, allein oder gemeinsam mit einer Fachperson. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.</p><div class="kitgrid">';
   KITG.forEach(g=>{
     const list=state.kit[g[0]]||[],sug=g[5].filter(x=>list.indexOf(x)<0);
     h+='<div class="kitg"><h3>'+(g[3]?'<b class="zb '+g[3]+'">'+g[2]+'</b>':'')+g[1]+'</h3><p class="pnote">'+g[4]+'</p>'
@@ -1092,11 +1092,14 @@ async function buildSum(){
   const r=sumRange(),weeks=[];for(let m=mondayOf(r.from);m<=r.to;m=addDays(m,7))weeks.push(m);
   const datas=await Promise.all(weeks.map(m=>readWeek(weekKeyOf(m))));
   if(tok!==sumTok)return;
-  const S={from:r.from,to:r.to,n:r.n,plan:[],nights:[],emo:[],notes:[],worry:[],ten:[],tenHigh:0,tenDays:0,skills:[],eat:[],eatDays:0,reviews:[],good:[],goodDays:0,thought:[]};
+  const S={from:r.from,to:r.to,n:r.n,plan:[],nights:[],emo:[],notes:[],worry:[],ten:[],tenHigh:0,tenDays:0,skills:[],eat:[],eatDays:0,reviews:[],good:[],goodDays:0,thought:[],days:[],tenL:[],eatL:[]};
   weeks.forEach((m,wi)=>{
     const D=datas[wi];
     for(let d=0;d<7;d++){
       const dt=addDays(m,d);if(dt<r.from||dt>r.to)continue;
+      const DY={dt:dt,plan:[],emo:D.emo[d]||[],inten:D.inten[d]||{},ten:[],sleep:D.sleep[d]||null,eat:D.eat[d]||[],good:0};S.days.push(DY);
+      for(const k in D.plan)if(k.split('_')[0]===String(d))DY.plan.push(D.plan[k]);
+      {const T0=D.ten[d]||{};Object.keys(T0).map(Number).sort((a,b)=>a-b).forEach(h=>{const e=T0[h]||{};if(num(e.v))DY.ten.push(e.v);if(num(e.v)||e.n||e.s)S.tenL.push({dt:dt,h:h,v:e.v,n:e.n,s:e.s})});(D.eat[d]||[]).forEach(x=>S.eatL.push(Object.assign({dt:dt},x)))}
       for(const k in D.plan)if(k.split('_')[0]===String(d))S.plan.push(D.plan[k]);
       if(D.sleep[d])S.nights.push(D.sleep[d]);
       if(D.emo[d]&&D.emo[d].length)S.emo.push({names:D.emo[d],inten:D.inten[d]||{}});
@@ -1105,7 +1108,7 @@ async function buildSum(){
       for(const h in T){const e=T[h]||{};if(num(e.v)){S.ten.push(e.v);any=true;if(e.v>=70)S.tenHigh++}if(e.s)S.skills.push(e.s)}
       if(any)S.tenDays++;
       const E=D.eat[d]||[];if(E.length){S.eatDays++;E.forEach(x=>S.eat.push(x))}
-      const G=(D.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());if(G.length){S.goodDays++;G.forEach(x=>S.good.push({dt:dt,t:x.t,w:x.w}))}
+      const G=(D.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());DY.good=G.length;if(G.length){S.goodDays++;G.forEach(x=>S.good.push({dt:dt,t:x.t,w:x.w}))}
     }
     (D.worry||[]).forEach(x=>{const t=new Date(x.ts);if(isNaN(t))return;const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(t0>=r.from&&t0<=r.to)S.worry.push(x)});
     (D.thought||[]).forEach(x=>{const t=new Date(x.ts);if(isNaN(t))return;const t0=new Date(t.getFullYear(),t.getMonth(),t.getDate());if(t0>=r.from&&t0<=r.to)S.thought.push(x)});
@@ -1179,7 +1182,7 @@ function sumLines(){
 }
 function sumHTML(){
   const r=sumRange(),S=state.sumData,t0=today0();
-  let h='<div class="stack"><section class="card stack"><p class="intro" style="margin:0">Die wichtigsten Punkte für die nächste Sitzung. Wähle den Zeitraum, zum Beispiel seit der letzten Sitzung. Es erscheint nur, was du in dieser Zeit ausgefüllt hast.</p>'
+  let h='<div class="stack"><section class="card stack"><p class="intro" style="margin:0">Die wichtigsten Punkte für einen Zeitraum, den du wählst, zum Beispiel seit dem letzten Gespräch in Therapie oder Beratung. Es erscheint nur, was du in dieser Zeit ausgefüllt hast.</p>'
    +'<div><div class="fl" id="rg-lbl">Zeitraum</div><div class="range" role="group" aria-labelledby="rg-lbl">'
    +[[7,'7 Tage'],[14,'14 Tage'],[21,'3 Wochen'],[28,'4 Wochen'],['c','Eigener Zeitraum']].map(x=>'<button data-act="sum-p" data-v="'+x[0]+'" aria-pressed="'+(String(state.sum.p)===String(x[0]))+'">'+x[1]+'</button>').join('')+'</div>';
   if(state.sum.p==='c')h+='<div class="dates" style="margin-top:.8rem"><label>Von<input type="date" id="sum-from" value="'+dstr(r.from)+'" max="'+dstr(t0)+'"></label><label>Bis<input type="date" id="sum-to" value="'+dstr(r.to)+'" max="'+dstr(t0)+'"></label></div>';
@@ -1189,10 +1192,139 @@ function sumHTML(){
   if(!secs.length&&!anyT)return h+'<p class="pnote">Für diesen Zeitraum gibt es noch keine Einträge.</p></section></div>';
   secs.forEach(s=>{h+='<div class="sumsec"><h3>'+s.t+'</h3>'+(s.rows.length?'<dl class="kv">'+s.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':'')+(s.q||[]).map(q=>'<p class="quote">'+esc(q)+'</p>').join('')+'</div>'});
   h+='<div class="sumsec">'+(anyT?'<div class="opts"><label><input type="checkbox" id="sum-texts"'+(state.sumTexts?' checked':'')+'> Persönliche Texte einschliessen (Notizen, Gedanken, gute Dinge)</label></div>':'')
-   +'<div class="actions"><button class="btn primary" data-act="sum-copy">Als Text kopieren</button>'+(!window.claude?'<button class="btn" data-act="sum-file">Als Textdatei speichern</button>':'')+'</div>'
+   +'<div class="actions"><button class="btn primary" data-act="sum-pdf">Als PDF exportieren</button><button class="btn" data-act="sum-copy">Als Text kopieren</button>'+(!window.claude?'<button class="btn" data-act="sum-file">Als Textdatei</button>':'')+'</div>'
    +'<p class="pnote" role="status" id="sum-msg">'+esc(state.msg)+'</p>'
    +(state.sumText?'<textarea id="sum-text" readonly style="min-height:14rem">'+esc(sumLines().join('\n'))+'</textarea>':'')+'</div>';
   return h+'</section></div>';
+}
+
+/* PDF-Export */
+const LIBBASE='lib/'||'https://cdn.jsdelivr.net/npm/';
+let pdfLibP=null;
+function loadScript(src){return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+function loadPdfLibs(){
+  if(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API.autoTable)return Promise.resolve();
+  if(!pdfLibP)pdfLibP=loadScript(LIBBASE+'jspdf@2.5.1/dist/jspdf.umd.min.js').then(()=>loadScript(LIBBASE+'jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js')).catch(e=>{pdfLibP=null;throw e});
+  return pdfLibP;
+}
+const CP1252='€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ';
+function pt(x){
+  return String(x==null?'':x).replace(/→/g,'->').replace(/[−‐‑]/g,'-').replace(/\u202F|\u2009/g,' ').replace(/[\s\S]/g,c=>{const k=c.charCodeAt(0);return (k===10||(k>=32&&k<127)||(k>=160&&k<256)||CP1252.indexOf(c)>-1)?c:''});
+}
+function buildPdf(){
+  const S=state.sumData,secs=sumSections(),T=state.sumTexts,J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'});
+  const W=210,M=15,C={ink:[23,40,43],mut:[88,112,115],acc:[35,123,118],soft:[221,240,237],line:[214,226,224],alt:[246,249,248]};
+  const MC={'2':[63,175,134],'1':[169,220,194],'0':[245,227,160],'-1':[247,185,139],'-2':[235,130,148]};
+  const ZC=[[169,220,194],[245,227,160],[235,130,148]];
+  const dl=dt=>DS[(dt.getDay()+6)%7]+' '+dt.getDate()+'.'+(dt.getMonth()+1)+'.';
+  const tsDt=x=>{const t=new Date(x.ts);return isNaN(t)?null:t};
+  const hm=t=>String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  // Kopf
+  doc.setFillColor(...C.acc);doc.rect(0,0,W,5,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(21);doc.setTextColor(...C.ink);doc.text('Rückblick',M,21);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...C.mut);
+  doc.text(pt('Selbstbeobachtung · '+fmtDate(S.from)+' bis '+fmtDate(S.to)+' ('+S.n+' Tage)'),M,28);
+  doc.text(pt('Erstellt am '+fmtDate(new Date())),W-M,28,{align:'right'});
+  doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.line(M,32,W-M,32);
+  let y=38;
+  // Kacheln
+  const tiles=[],mo=moodOf(moodAvgL(S.plan)),fe=feAvg(S.plan),st=sleepStats(S.nights);
+  if(mo)tiles.push(['Stimmung Ø',mo.short,S.plan.filter(e=>num(e.m)).length+' Bewertungen',MC[String(mo.v)]]);
+  if(fe.f!=null)tiles.push(['Freude Ø',fmt1(fe.f)+' / 10',fe.e!=null?'Erfolg Ø '+fmt1(fe.e)+' / 10':'']);
+  if(S.emo.length)tiles.push(['Gefühle',S.emo.length+' von '+S.n,'Tagen ausgefüllt']);
+  if(S.ten.length)tiles.push(['Spannung Ø',String(Math.round(mean(S.ten))),'höchster Wert '+Math.max.apply(null,S.ten),ZC[tlv(Math.max.apply(null,S.ten))]]);
+  if(st.min!=null)tiles.push(['Schlaf Ø',fmtHM(st.min),st.n+' Nächte erfasst']);
+  if(st.se!=null)tiles.push(['Schlafeffizienz Ø',Math.round(st.se)+' %','Schlaf geteilt durch Zeit im Bett']);
+  else if(st.q!=null)tiles.push(['Schlafqualität Ø',SLEEPQ[Math.round(st.q)-1],'']);
+  if(S.good.length)tiles.push(['Gute Dinge',String(S.good.length),'an '+S.goodDays+' Tagen']);
+  if(S.thought.length)tiles.push(['Gedankenprotokolle',String(S.thought.length),'']);
+  if(S.worry.length)tiles.push(['Gedanken abgelegt',String(S.worry.length),'']);
+  if(S.eat.length)tiles.push(['Esstagebuch',S.eatDays+' von '+S.n,'Tagen ausgefüllt']);
+  const tl=tiles.slice(0,8);
+  if(tl.length){
+    const cols=Math.min(4,tl.length),gap=3,tw=(W-2*M-gap*(cols-1))/cols,th=20;
+    tl.forEach((t,i)=>{const x=M+(i%cols)*(tw+gap),yy=y+Math.floor(i/cols)*(th+gap);
+      doc.setFillColor(...C.soft);doc.roundedRect(x,yy,tw,th,2.5,2.5,'F');
+      if(t[3]){doc.setFillColor(...t[3]);doc.circle(x+tw-5,yy+5.5,1.8,'F')}
+      doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...C.mut);doc.text(pt(t[0].toUpperCase()),x+3.5,yy+6);
+      doc.setFontSize(13.5);doc.setTextColor(...C.ink);doc.text(pt(t[1]),x+3.5,yy+13.2);
+      if(t[2]){doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mut);doc.text(pt(t[2]),x+3.5,yy+17.4)}});
+    y+=Math.ceil(tl.length/cols)*(th+gap)+5;
+  }
+  const head=t=>{if(y>255){doc.addPage();y=20}doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(...C.ink);doc.text(pt(t),M,y);y+=2.5};
+  const table=o=>{doc.autoTable(Object.assign({startY:y,theme:'grid',margin:{left:M,right:M,top:16,bottom:16},
+    styles:{font:'helvetica',fontSize:8.3,cellPadding:{top:1.8,bottom:1.8,left:2.2,right:2.2},textColor:C.ink,lineColor:C.line,lineWidth:.15,overflow:'linebreak',valign:'middle'},
+    headStyles:{fillColor:C.acc,textColor:255,fontStyle:'bold',fontSize:8},alternateRowStyles:{fillColor:C.alt}},o));y=doc.lastAutoTable.finalY+9};
+  // Tagesübersicht
+  const has={mood:S.days.some(d=>d.plan.some(e=>num(e.m))),fe:S.days.some(d=>d.plan.some(e=>num(e.f)||num(e.e))),emo:S.days.some(d=>d.emo.length),ten:S.days.some(d=>d.ten.length),sl:S.days.some(d=>d.sleep),eat:S.days.some(d=>d.eat.length),good:S.days.some(d=>d.good)};
+  const colsD=[['Datum',d=>dl(d.dt)]];
+  if(has.mood)colsD.push(['Stimmung',d=>{const m=moodOf(moodAvgL(d.plan));return m?m.sym+' '+m.short:''},d=>{const m=moodOf(moodAvgL(d.plan));return m?MC[String(m.v)]:null}]);
+  if(has.fe)colsD.push(['Freude / Erfolg',d=>{const f=feAvg(d.plan);return f.f==null&&f.e==null?'':(f.f!=null?fmt1(f.f):'-')+' / '+(f.e!=null?fmt1(f.e):'-')}]);
+  if(has.emo)colsD.push(['Gefühle',d=>{const a=d.emo.slice().sort((x,z)=>(d.inten[z]||0)-(d.inten[x]||0));return a.slice(0,4).map(n=>n+(d.inten[n]?' ('+['leicht','mittel','stark'][d.inten[n]-1]+')':'')).join(', ')+(a.length>4?' +'+(a.length-4):'')}]);
+  if(has.ten)colsD.push(['Spannung',d=>d.ten.length?'Ø '+Math.round(mean(d.ten))+' · max '+Math.max.apply(null,d.ten):'',d=>d.ten.length?ZC[tlv(Math.max.apply(null,d.ten))]:null]);
+  if(has.sl)colsD.push(['Schlaf',d=>{const e=d.sleep;if(!e)return '';const mn=sleepMin(e),c=sleepCalc(e);return [mn!=null?fmtHM(mn):'',num(e.q)?SLEEPQ[e.q-1]:'',c&&c.se!=null?'SE '+Math.round(c.se)+' %':''].filter(Boolean).join(' · ')}]);
+  if(has.eat)colsD.push(['Essen',d=>{if(!d.eat.length)return '';const x=d.eat.filter(e=>e.x).length,e2=d.eat.filter(e=>e.e).length;return pl(d.eat.length,'Eintrag','Einträge')+(x?' · '+x+'× *':'')+(e2?' · '+e2+'× E/A':'')}]);
+  if(has.good)colsD.push(['Gutes',d=>d.good?String(d.good):'']);
+  if(colsD.length>1){
+    const rowsD=S.days.filter(d=>colsD.slice(1).some(c=>c[1](d)!==''));
+    if(rowsD.length){
+      head('Tagesübersicht');
+      table({head:[colsD.map(c=>pt(c[0]))],body:rowsD.map(d=>colsD.map(c=>pt(c[1](d)))),columnStyles:{0:{cellWidth:19,fontStyle:'bold'}},
+        didParseCell:h=>{if(h.section!=='body')return;const c=colsD[h.column.index];if(c&&c[2]){const col=c[2](rowsD[h.row.index]);if(col)h.cell.styles.fillColor=col}}});
+    }
+  }
+  // Kennwerte je Bereich
+  secs.forEach(sc=>{if(!sc.rows.length)return;head(sc.t);table({head:[['Kennwert','Wert']],body:sc.rows.map(r=>[pt(r[0]),pt(r[1])]),columnStyles:{0:{cellWidth:62,fontStyle:'bold'}}})});
+  // Aktivitäten
+  const g=actGroups(S.plan).filter(x=>x.mn||x.fn||x.en).sort((a,b)=>Math.max(b.mn,b.fn,b.en)-Math.max(a.mn,a.fn,a.en)).slice(0,25);
+  if(g.length){head('Aktivitäten');table({head:[['Aktivität','Anzahl','Stimmung Ø','Freude Ø','Erfolg Ø']],
+    body:g.map(x=>{const m=moodOf(x.m);return [pt(x.name),String(Math.max(x.mn,x.fn,x.en)),pt(m?m.sym+' '+m.short:''),x.f!=null?fmt1(x.f):'',x.e!=null?fmt1(x.e):'']}),
+    columnStyles:{1:{halign:'center',cellWidth:18},3:{halign:'center',cellWidth:20},4:{halign:'center',cellWidth:20}},
+    didParseCell:h=>{if(h.section==='body'&&h.column.index===2){const m=moodOf(g[h.row.index].m);if(m)h.cell.styles.fillColor=MC[String(m.v)]}}})}
+  // Gefühle
+  const ec=emoCounts(S.emo);
+  if(ec.length){head('Gefühle');table({head:[['Gefühl','Art','Tage','Ø Stärke']],body:ec.map(x=>[pt(x.name),POS.indexOf(x.name)>-1?'angenehm':NEG.indexOf(x.name)>-1?'unangenehm':'eigenes',String(x.n),x.lv?LEVELS[Math.round(x.lv)-1]:'']),columnStyles:{2:{halign:'center',cellWidth:18},3:{cellWidth:24}}})}
+  // Persönliche Texte
+  if(T){
+    if(S.thought.length){head('Gedankenprotokolle');table({head:[['Datum','Situation','Gedanke','Ausgewogener Gedanke','Glaube','Gefühl']],
+      body:S.thought.map(x=>{const t=tsDt(x);return [t?dl(t):'',pt(x.s||''),pt(x.g||''),pt(x.a||''),num(x.b1)?x.b1+' %'+(num(x.b2)?' -> '+x.b2+' %':''):'',pt((x.e||'')+(num(x.f1)?' '+x.f1+(num(x.f2)?' -> '+x.f2:''):''))]}),
+      columnStyles:{0:{cellWidth:17},4:{cellWidth:21},5:{cellWidth:24}}})}
+    if(S.tenL.some(x=>x.n||x.s)){head('Spannung: Situationen und Skills');table({head:[['Datum','Zeit','Wert','Was war los?','Skill']],
+      body:S.tenL.filter(x=>x.n||x.s).map(x=>[dl(x.dt),x.h+'-'+(x.h+1)+' Uhr',num(x.v)?String(x.v):'',pt(x.n||''),pt(x.s||'')]),
+      columnStyles:{0:{cellWidth:17},1:{cellWidth:20},2:{cellWidth:13,halign:'center'}},
+      didParseCell:h=>{if(h.section==='body'&&h.column.index===2){const v=+h.cell.raw;if(h.cell.raw!=='')h.cell.styles.fillColor=ZC[tlv(v)]}}})}
+    if(S.notes.length){head('Tagesnotizen');table({head:[['Datum','Notiz']],body:S.notes.map(x=>[dl(x.dt),pt(x.t)]),columnStyles:{0:{cellWidth:17}}})}
+    if(S.good.length){head('Gute Dinge');table({head:[['Datum','Was war gut?','Wie kam es dazu?']],body:S.good.map(x=>[dl(x.dt),pt(x.t),pt(x.w||'')]),columnStyles:{0:{cellWidth:17}}})}
+    if(S.worry.length){head('Abgelegte Gedanken');table({head:[['Datum','Gedanke','Veränderbar?','Nächster Schritt']],body:S.worry.map(x=>{const t=tsDt(x);return [t?dl(t)+' '+hm(t):'',pt(x.t||''),x.c?pt(WC[x.c]):'',pt((x.s||'')+(x.s&&x.dn?' (erledigt)':''))]}),columnStyles:{0:{cellWidth:22},2:{cellWidth:28}}})}
+    if(S.eatL.length){head('Esstagebuch');table({head:[['Datum','Zeit','Gegessen und getrunken','Wo','*','E/A','Situation, Gedanken, Gefühle']],
+      body:S.eatL.slice().sort((a,b)=>a.dt-b.dt||String(a.tm||'').localeCompare(String(b.tm||''))).map(x=>[dl(x.dt),x.tm||'',pt(x.f||''),pt(x.o||''),x.x?'*':'',x.e?'E/A':'',pt(x.k||'')]),
+      columnStyles:{0:{cellWidth:17},1:{cellWidth:12},4:{cellWidth:7,halign:'center'},5:{cellWidth:10,halign:'center'}}})}
+    if(S.reviews.length){head('Wochenrückblick');table({head:[['Woche','Was hat mir gutgetan?','Was möchte ich anders machen?']],body:S.reviews.map(v=>['KW '+v.wk,pt(v.r.good||''),pt(v.r.change||'')]),columnStyles:{0:{cellWidth:17}}})}
+  }
+  // Fusszeile
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...C.mut);
+    doc.text(pt('Selbstbeobachtung · persönlich und vertraulich'),M,290);doc.text('Seite '+i+' von '+n,W-M,290,{align:'right'})}
+  return doc.output('blob');
+}
+async function exportPdf(){
+  sumMsg('PDF wird erstellt …');
+  try{await loadPdfLibs()}catch(e){sumMsg('Das PDF konnte nicht erstellt werden. Bitte prüfe die Internetverbindung und versuche es nochmals.');return}
+  let blob;try{blob=buildPdf()}catch(e){sumMsg('Beim Erstellen des PDFs ist ein Fehler aufgetreten.');return}
+  const S=state.sumData,name='Rueckblick '+dstr(S.from)+' bis '+dstr(S.to)+'.pdf';
+  if(window.claude&&window.claude.use){
+    let dlc=null;try{dlc=await withTimeout(window.claude.use('downloads'),4000)}catch(e){}
+    if(dlc){try{await dlc.save({filename:name,data:blob});sumMsg('PDF gespeichert.')}catch(e){sumMsg(e&&e.code==='declined'?'Speichern abgebrochen.':'Speichern ist hier nicht möglich. Öffne die Seite im Browser oder am Computer.')}return}
+    sumMsg('Speichern ist in dieser Ansicht nicht möglich.');return;
+  }
+  try{
+    const file=new File([blob],name,{type:'application/pdf'});
+    if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Rückblick'});sumMsg('PDF erstellt.');return;
+    }
+  }catch(e){if(e&&e.name==='AbortError'){sumMsg('Abgebrochen.');return}}
+  download(name,blob,'application/pdf');sumMsg('PDF erstellt: '+name);
 }
 
 /* Daten sichern (nur ausserhalb von Claude) */
@@ -1228,7 +1360,7 @@ function go(v){
   if((location.hash||'').replace('#','')!==h){try{location.hash=h}catch(e){}}
   setView(v);
 }
-function setView(v){state.view=v;state.wDel=null;state.sumText=false;state.msg='';closeIfOpen();render();if(v==='sum'&&!state.loading)buildSum();try{window.scrollTo(0,0)}catch(e){}}
+function setView(v){state.view=v;state.wDel=null;state.sumText=false;state.msg='';closeIfOpen();render();if(v==='sum'){loadPdfLibs().catch(()=>{});if(!state.loading)buildSum()}try{window.scrollTo(0,0)}catch(e){}}
 window.addEventListener('hashchange',()=>{const v=VIEWS[(location.hash||'').replace('#','')]||'home';if(v!==state.view)setView(v)});
 
 /* ---------- Sheet ---------- */
@@ -1444,6 +1576,7 @@ const H={
     const fail=()=>{state.sumText=true;render();const ta=$('#sum-text');if(ta){ta.focus();ta.select()}sumMsg('Kopieren war hier nicht möglich. Der Text ist markiert, du kannst ihn selbst kopieren.')};
     try{navigator.clipboard.writeText(txt).then(()=>sumMsg('Kopiert. Du kannst den Text jetzt z. B. in eine Nachricht einfügen.'),fail)}catch(e){fail()}
   },
+  'sum-pdf':()=>exportPdf(),
   'sum-file':()=>{download('rueckblick-'+(state.sumData?dstr(state.sumData.from)+'-bis-'+dstr(state.sumData.to):'')+'.txt',sumLines().join('\n'),'text/plain;charset=utf-8');sumMsg('Datei erstellt.')},
   'backup-export':async()=>{
     await flush();
@@ -1539,7 +1672,7 @@ document.addEventListener('change',e=>{
         for(const k in o.data){if(k.indexOf('wb1:anon:')!==0||typeof o.data[k]!=='string')continue;JSON.parse(o.data[k]);localStorage.setItem(k,o.data[k]);n++}
         if(!n)throw 0;
         await loadSettings();await loadWeek();state.loading=false;render();backupMsg('Sicherung wiederhergestellt.');
-      }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei vom Therapie-Journal wählen.')}
+      }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei von «Selbstbeobachtung» wählen.')}
     };
     r.readAsText(f);e.target.value='';
   }
@@ -1567,7 +1700,7 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.s
   try{const q=new URLSearchParams(location.search).get('bereiche');if(q){const mp={};MODS.forEach(m=>{mp[m.id]=m.id;mp[m.hash]=m.id});const a=q.split(',').map(x=>mp[x.trim().toLowerCase()]).filter(Boolean);if(a.length){state.mods=MODS.map(m=>m.id).filter(id=>a.indexOf(id)>-1);scheduleSettings()}}}catch(e){}
   await loadWeek();
   state.loading=false;state.st=baseStatus();render();
-  if(state.view==='sum')buildSum();
+  if(state.view==='sum'){buildSum();loadPdfLibs().catch(()=>{})}
   try{
     if(window.claude&&window.claude.use){
       desk=await withTimeout(window.claude.use('desktop'),3000);

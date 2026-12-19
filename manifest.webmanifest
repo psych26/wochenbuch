@@ -1,6 +1,6 @@
 {
-  "name": "Therapie-Journal",
-  "short_name": "Therapie-Journal",
+  "name": "Selbstbeobachtung",
+  "short_name": "Selbstbeobachtung",
   "description": "Wochenplan, Emotionstagebuch, Spannungskurve, Schlaftagebuch, Esstagebuch und Grübel-Journal für die Therapie. Alle Daten bleiben nur auf deinem Gerät.",
   "lang": "de",
   "start_url": "./",
