@@ -239,7 +239,8 @@ button.tick[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink
 .chipx{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:grid;place-items:center}
 .chipx:hover{background:var(--neg-soft);color:var(--neg)}
 .customform{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
-input[type="text"],input[type="time"],input[type="number"],textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:.7rem .9rem;min-width:0}
+[hidden]{display:none!important}
+input[type="text"],input[type="time"],input[type="number"],input[type="password"],textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:.7rem .9rem;min-width:0}
 input[type="text"]:focus,input[type="time"]:focus,input[type="number"]:focus,textarea:focus{border-color:var(--accent)}
 .customform input{flex:1 1 12rem;width:auto}
 textarea{resize:vertical;min-height:5.5rem}
@@ -450,6 +451,54 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .info a{color:var(--accent);font-weight:700}
 .info.tipbox[open]{padding-bottom:1.1rem}
 .info ul{margin:.6rem 0 0;padding-left:1.15rem;display:grid;gap:.35rem;font-size:.94rem;max-width:64ch}
+/* Startseite kompakt */
+.ghd{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.5rem 0 -.5rem}
+.homegrid.rows{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.6rem}
+.tool.row{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.25rem .9rem;padding:.85rem 1rem;border-radius:20px}
+.tool.row .ti{width:44px;height:44px;border-radius:14px;margin:0}
+.tool.row .ti svg{width:23px;height:23px}
+.tool.row .tx b{display:block;font-family:var(--font-display);font-size:1.08rem;line-height:1.25}
+.tool.row .tx small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35;margin-top:.1rem}
+.tool.row .arr{color:var(--muted);display:grid}
+.tdl{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.tdi{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;padding:.6rem .9rem;border-radius:16px;border:1px solid var(--line);background:var(--surface-2);text-align:left;color:var(--ink)}
+.tdi:hover{border-color:var(--accent)}
+.tdi .tck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:transparent}
+.tdi.done .tck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tdi .tck::before{content:"\2713"}
+.tdi .tx b{display:block;font-weight:700}
+.tdi.done .tx b{font-weight:500;color:var(--muted)}
+.tdi .tx small{display:block;color:var(--muted);font-size:.82rem}
+.tdi>svg{color:var(--muted)}
+.concern{border-color:var(--neg);background:var(--neg-soft)}
+.concern .hbh{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.concern h2{font-size:1.2rem}
+.concern p{margin:.4rem 0 .9rem}
+.foot{text-align:center;margin:0}
+.hint.warn{background:var(--worry-soft)}
+/* Diverses */
+.lvkey{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.84rem;color:var(--muted);margin:.5rem 0 0}
+.lvkey>span{display:inline-flex;align-items:center;gap:.4rem}
+.lvkey .lv{color:var(--ink)}
+.sugg.dist button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+select.sel{display:block;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:14px;padding:.55rem .8rem;max-width:12rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.chartf{margin:0;padding:.8rem .9rem .5rem;border-radius:16px;background:var(--surface-2);border:1px solid var(--line)}
+.chartf figcaption{font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+.schart{width:100%;height:auto;display:block}
+.schart text{fill:var(--muted);font-size:14px;font-family:var(--font-body)}
+.schart .gl{stroke:var(--line);stroke-width:1}
+.schart .ln{fill:none;stroke:var(--line-strong);stroke-width:2.5}
+.schart circle{stroke:var(--surface);stroke-width:2}
+.mealcfg{display:grid;gap:.4rem;margin-top:.6rem}
+.mcrow{display:flex;gap:.5rem;align-items:center}
+.mcrow input[type="time"]{width:8.5rem;flex:none}
+.mstat{font-weight:700;color:var(--ink)}
+.meal.st-ok{border-color:var(--eat)}
+.meal.st-skip .mf{opacity:.7}
+.lockscreen{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:24px}
+.lockbox{width:100%;max-width:360px;display:grid;gap:.8rem;text-align:center}
+body.locked .wrap,body.locked #sheet{visibility:hidden}
 /* Zeitraum */
 .range{display:flex;flex-wrap:wrap;gap:.4rem}
 .range button{padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-weight:700;font-size:.88rem}
@@ -462,6 +511,7 @@ input[type="time"],input[type="date"]{-webkit-appearance:none;appearance:none;di
 input[type="time"]::-webkit-date-and-time-value,input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .sgrid>*,.sgrid label>*{min-width:0}
 .sgrid label{grid-template-rows:1fr auto;align-items:end}
+.sgrid input{height:3rem}
 input[type="number"]{height:3rem}
 /* Sheet */
 #sheet .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:var(--scrim);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);animation:fade .18s ease-out}
@@ -523,6 +573,7 @@ input[type="number"]{height:3rem}
   <div id="app"><p style="margin:0;font-family:system-ui,sans-serif;color:#587073">Lädt …</p></div>
 </div>
 <div id="sheet" hidden></div>
+<div id="lock" hidden></div>
 
 <script>window.addEventListener('error',function(e){var a=document.getElementById('app');if(a&&a.children.length<2){a.textContent='Fehler beim Laden: '+(e.message||'unbekannt')}});</script>
 <script>
@@ -556,8 +607,8 @@ const MODS=[
   {id:'eat',hash:'essen',cls:'t-eat',k:'Direkt nach dem Essen',t:'Esstagebuch',d:'Was, wann und wo du gegessen hast, und wie es dir dabei ging.',ic:'<path d="M6 3v7a2 2 0 0 0 4 0V3M8 10v11M17 3c-2 0-3 3-3 6.5S15 13 17 13v8"/>'},
   {id:'good',hash:'positiv',cls:'t-good',k:'Drei gute Dinge, am Abend',t:'Positives Tagebuch',d:'Jeden Abend drei Dinge notieren, die gut waren, auch ganz kleine.',ic:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'},
   {id:'thought',hash:'protokoll',cls:'t-thought',k:'Kognitive Verhaltenstherapie',t:'Gedankenprotokoll',d:'Belastende Gedanken in vier kurzen Schritten prüfen und ausgewogener sehen.',ic:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'},
-  {id:'kit',hash:'skills',cls:'t-ten',k:'Nach der DBT',t:'Meine Skills',d:'Was dir bei hoher, mittlerer und tiefer Anspannung hilft und wen du anrufen kannst.',ic:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5h5"/>'},
-  {id:'worry',hash:'gedanken',cls:'t-worry',k:'Grübel-Journal',t:'Gedanken ablegen',d:'Wenn die Gedanken kreisen: aufschreiben, sortieren und für heute ablegen.',ic:'<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>'}
+  {id:'kit',hash:'skills',cls:'t-ten',k:'Nach der DBT',t:'Skills und Krisenplan',d:'Woran du merkst, dass es schwierig wird, was dir dann hilft und wen du erreichen kannst.',ic:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M12 11v5M9.5 13.5h5"/>'},
+  {id:'worry',hash:'gedanken',cls:'t-worry',k:'Grübel-Journal',t:'Sorgen ablegen',d:'Wenn die Gedanken kreisen: Sorgen aufschreiben, sortieren und für heute ablegen.',ic:'<path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.5a3.75 3.75 0 0 1 .5 7.47"/><path d="M11 18h6M9 21h.01M13 21h.01"/>'}
 ];
 const ORDER=['plan','act','emo','good','thought','worry','ten','kit','sleep','eat'];
 MODS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
@@ -565,12 +616,12 @@ const INFO={
   act:['Wenn es einem schlecht geht, macht man oft weniger von dem, was guttut, und dadurch geht es einem noch schlechter. Die Liste hilft dir herauszufinden, was dir Freude macht. Besonders wertvoll sind Aktivitäten, die du sehr angenehm findest, aber selten machst: Diese kannst du im Wochenplan gezielt einplanen. Die Vorschläge sind eine Auswahl, ergänze deine eigenen.','Lewinsohn &amp; Graf (1973); MacPhillamy &amp; Lewinsohn (1982), Pleasant Events Schedule; Hautzinger (2013), Kognitive Verhaltenstherapie bei Depressionen.'],
   good:['Bei gedrückter Stimmung fällt der Blick vor allem auf das, was schiefläuft. Wer abends drei gute Dinge aufschreibt und überlegt, wie es dazu kam, richtet die Aufmerksamkeit bewusst auch auf Positives. In einer bekannten Studie waren Teilnehmende danach über Monate zufriedener und weniger depressiv.','Seligman, Steen, Park &amp; Peterson (2005), «Three Good Things».'],
   thought:['Wie wir uns fühlen, hängt oft weniger von der Situation ab als davon, wie wir sie bewerten. Automatische Gedanken kommen schnell, wirken überzeugend und sind oft zu negativ. Das Protokoll hilft, sie zu erkennen, zu prüfen und durch einen ausgewogeneren Gedanken zu ergänzen. Es ist ein Kernstück der kognitiven Verhaltenstherapie bei Depression und Angst.','Beck et al. (1979); Greenberger &amp; Padesky (2016), Mind over Mood.'],
-  kit:['In einer Krise ist es schwer, klar zu denken und sich an hilfreiche Strategien zu erinnern. Deshalb stellt man sie vorher zusammen, allein oder mit einer Fachperson, geordnet nach Höhe der Anspannung. So weisst du im schwierigen Moment, was du tun kannst. Solche persönlichen Pläne mit Strategien und Kontakten haben sich auch in schweren Krisen bewährt.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining; Stanley &amp; Brown (2012), Safety Planning.'],
+  kit:['In einer Krise ist es schwer, klar zu denken und sich an hilfreiche Strategien zu erinnern. Deshalb stellt man sie vorher zusammen, allein oder mit einer Fachperson, geordnet nach Höhe der Anspannung. So weisst du im schwierigen Moment, was du tun kannst. Ein solcher persönlicher Krisenplan mit Warnzeichen, Strategien, Kontakten und einer sicheren Umgebung hat sich auch in schweren Krisen bewährt.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining; Stanley &amp; Brown (2012), Safety Planning.'],
   plan:['Wer niedergeschlagen ist, zieht sich oft zurück und erlebt weniger Schönes und weniger Erfolg. Das drückt die Stimmung weiter. Das Protokoll zeigt, welche Aktivitäten dir guttun, damit du sie gezielt einplanen kannst. Diese Verhaltensaktivierung wirkt bei Depression gut. Freude und Erfolg getrennt zu bewerten hilft, auch kleine Fortschritte zu sehen.','Martell, Dimidjian &amp; Herman-Dunn (2010); Dimidjian et al. (2006); Cuijpers et al. (2007); Beck et al. (1979).'],
   emo:['Gefühle bewusst wahrzunehmen und zu benennen ist ein erster Schritt, um sie zu verstehen und mit ihnen umzugehen. Wer Gefühle feiner unterscheiden kann, kommt mit Belastungen im Schnitt besser zurecht. Über mehrere Tage werden auch Muster sichtbar.','Greenberg (2006), Emotionsfokussierte Therapie; Kashdan, Barrett &amp; McKnight (2015).'],
   ten:['Anspannung steigt oft, ohne dass man es früh bemerkt. Wer sie regelmässig einschätzt, erkennt Auslöser und Warnzeichen und kann rechtzeitig gegensteuern. In der DBT gilt als Faustregel: Bei tiefer Spannung helfen Achtsamkeitsübungen, bei mittlerer Skills zur Gefühlsregulation. Ab etwa 70 fällt klares Denken schwer, dann helfen am ehesten Stresstoleranz-Skills mit starken Sinnesreizen.','Linehan (2015), DBT Skills Training Manual; Bohus &amp; Wolf, Interaktives SkillsTraining für Borderline-Patienten.'],
-  sleep:['Die Erinnerung an den Schlaf ist oft ungenau. Ein Tagebuch über mehrere Nächte zeigt Muster, zum Beispiel wie lange das Einschlafen dauert oder wie lange du wach im Bett liegst. Es ist die Grundlage der kognitiven Verhaltenstherapie bei Insomnie (KVT-I), der empfohlenen Erstbehandlung.','Carney et al. (2012), Consensus Sleep Diary; Riemann et al. (2017), Europäische Leitlinie Insomnie.'],
-  eat:['Das Protokoll ist ein zentraler Teil der kognitiven Verhaltenstherapie bei Essstörungen. Es zeigt, wann und in welchen Situationen schwierige Momente entstehen, und hilft, ein regelmässiges Essmuster aufzubauen. Trage möglichst direkt nach dem Essen ein, ohne Kalorien oder Gewicht. Am Anfang kann das ungewohnt oder unangenehm sein, das ist normal.','Fairburn (2008), Kognitive Verhaltenstherapie bei Essstörungen (CBT-E).'],
+  sleep:['Die Erinnerung an den Schlaf ist oft ungenau. Ein Tagebuch über mehrere Nächte zeigt Muster, zum Beispiel wie lange das Einschlafen dauert oder wie lange du wach im Bett liegst. Es ist die Grundlage der kognitiven Verhaltenstherapie bei Insomnie (KVT-I), der empfohlenen Erstbehandlung. Massnahmen wie Schlafrestriktion bitte nur zusammen mit einer Fachperson umsetzen.','Carney et al. (2012), Consensus Sleep Diary; Riemann et al. (2017), Europäische Leitlinie Insomnie.'],
+  eat:['Das Protokoll ist ein zentraler Teil der kognitiven Verhaltenstherapie bei Essstörungen. Es zeigt, wann und in welchen Situationen schwierige Momente entstehen, und hilft, ein regelmässiges Essmuster aufzubauen. Mit dem optionalen Essensplan übst du regelmässiges Essen. Trage möglichst direkt nach dem Essen ein, ohne Kalorien oder Gewicht. Am Anfang kann das ungewohnt oder unangenehm sein, das ist normal.','Fairburn (2008), Kognitive Verhaltenstherapie bei Essstörungen (CBT-E).'],
   worry:['Aufschreiben entlastet: Sorgen, die notiert sind und wenn möglich einen nächsten Schritt haben, kreisen abends weniger. In Studien schliefen Menschen nach einem solchen Aufschreiben schneller ein oder grübelten weniger. Am besten schon am frühen Abend, nicht erst im Bett.','Carney &amp; Waters (2006), Constructive Worry; Scullin et al. (2018).']
 };
 function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
@@ -615,7 +666,7 @@ function defaultEmoDay(){const i=todayIdx();if(i>0&&new Date().getHours()<MORNIN
 const isCurrentWeek=()=>sameDay(state.weekStart,mondayOf(new Date()));
 
 /* ---------- Zustand ---------- */
-const emptyData=()=>({plan:{},sleep:{},emo:{},inten:{},notes:{},worry:[],review:{},ten:{},eat:{},good:{},thought:[]});
+const emptyData=()=>({plan:{},sleep:{},emo:{},inten:{},notes:{},worry:[],review:{},ten:{},eat:{},good:{},thought:[],mplan:{}});
 function normalize(d){
   const o=emptyData();
   if(d&&typeof d==='object'){for(const k in o){if(d[k]&&typeof d[k]==='object')o[k]=d[k]}}
@@ -626,7 +677,7 @@ function normalize(d){
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const state={view:'home',planView:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending',
-  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')!=='0',sumTexts:false,kit:{h:[],m:[],l:[],p:[]},act:{},actOwn:[],actOpen:{}};
+  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')!=='0',sumTexts:false,kit:{h:[],m:[],l:[],p:[],w:[],f:[],s:[],r:[]},act:{},actOwn:[],actOpen:{},grid:{mode:'day',start:6},wt:'',vals:{},eatCfg:{plan:false,meals:null}};
 state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=state.goodDay=defaultDay();
 
 /* ---------- Speicher ---------- */
@@ -652,7 +703,11 @@ async function loadSettings(){
   if(store.mode==='cloud'){try{const sn=await store.db.doc(wpath('settings')).get();if(sn.exists)s=clone(sn.data())}catch(e){store.err=true}}
   if(!s)s=readLocal('settings');
   state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'):[];
-  const k=s&&s.kit;state.kit={h:[],m:[],l:[],p:[]};if(k&&typeof k==='object')['h','m','l','p'].forEach(g=>{if(Array.isArray(k[g]))state.kit[g]=k[g].filter(x=>typeof x==='string')});
+  const k=s&&s.kit;state.kit={h:[],m:[],l:[],p:[],w:[],f:[],s:[],r:[]};if(k&&typeof k==='object')['h','m','l','p','w','f','s','r'].forEach(g=>{if(Array.isArray(k[g]))state.kit[g]=k[g].filter(x=>typeof x==='string')});
+  const gr=s&&s.grid;state.grid={mode:gr&&gr.mode==='24'?'24':'day',start:gr&&num(gr.start)?gr.start:6};
+  state.wt=s&&typeof s.wt==='string'?s.wt:'';
+  state.vals=s&&s.vals&&typeof s.vals==='object'?s.vals:{};
+  const ec=s&&s.eat;state.eatCfg={plan:!!(ec&&ec.plan),meals:ec&&Array.isArray(ec.meals)?ec.meals:null};
   const ac=s&&s.act;state.act={};state.actOwn=[];if(ac&&typeof ac==='object'){(Array.isArray(ac.list)?ac.list:[]).forEach(x=>{if(x&&typeof x.n==='string')state.act[x.n]={p:num(x.p)?x.p:null,f:num(x.f)?x.f:null}});if(Array.isArray(ac.own))state.actOwn=ac.own.filter(x=>typeof x==='string')}
   state.mods=Array.isArray(s&&s.mods)?MODS.map(m=>m.id).filter(id=>s.mods.indexOf(id)>-1):null;
 }
@@ -675,7 +730,7 @@ function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(save
 function flush(){
   clearTimeout(saveTimer);
   if(!dirty&&!dirtySet)return chain;
-  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null,kit:clone(state.kit),act:{list:Object.keys(state.act).filter(n=>state.act[n]&&(state.act[n].p!=null||state.act[n].f!=null)).map(n=>({n:n,p:state.act[n].p,f:state.act[n].f})),own:clone(state.actOwn)}}:null;
+  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null,kit:clone(state.kit),grid:clone(state.grid),wt:state.wt,vals:clone(state.vals),eat:clone(state.eatCfg),act:{list:Object.keys(state.act).filter(n=>state.act[n]&&(state.act[n].p!=null||state.act[n].f!=null)).map(n=>({n:n,p:state.act[n].p,f:state.act[n].f})),own:clone(state.actOwn)}}:null;
   dirty=false;dirtySet=false;
   chain=chain.then(async()=>{
     let ok=true;
@@ -763,7 +818,7 @@ function render(){
 }
 function focusFk(fk){const n=app.querySelector('[data-fk="'+(window.CSS&&CSS.escape?CSS.escape(fk):fk)+'"]');if(n)n.focus({preventScroll:true})}
 const statusHTML=()=>'<span class="status" id="status" data-k="'+state.st+'" role="status"><i></i><span>'+STAT[state.st]+'</span></span>';
-const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],act:['Verhaltensaktivierung','Angenehme Aktivitäten'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Meine Skills'],worry:['Grübel-Journal','Gedanken ablegen'],sum:['Zusammenfassung','Rückblick']};
+const TITLES={plan:['Verhaltensaktivierung','Wochenplan'],emo:['Nach Greenberg (2006)','Emotionstagebuch'],ten:['Nach der DBT','Spannungskurve'],sleep:['Am Morgen','Schlaftagebuch'],eat:['Selbstbeobachtung','Esstagebuch'],act:['Verhaltensaktivierung','Angenehme Aktivitäten'],good:['Drei gute Dinge','Positives Tagebuch'],thought:['Kognitive Verhaltenstherapie','Gedankenprotokoll'],kit:['Nach der DBT','Skills und Krisenplan'],worry:['Grübel-Journal','Sorgen ablegen'],sum:['Zusammenfassung','Rückblick']};
 
 function headerHTML(){
   const t=new Date();
@@ -788,14 +843,58 @@ function headerHTML(){
 }
 
 /* Startseite */
+const GROUPS=[['Aktivität und Stimmung',['plan','act','good']],['Gefühle und Anspannung',['emo','ten','kit']],['Gedanken',['thought','worry']],['Körper',['sleep','eat']]];
 function toolCard(m){
-  return '<a class="tool '+m.cls+'" href="#'+m.hash+'" data-act="go" data-v="'+m.id+'"><span class="ti">'+svg(m.ic,'',26)+'</span><p class="tk">'+m.k+'</p><h2>'+m.t+'</h2><p>'+m.d+'</p><span class="go">Öffnen →</span></a>';
+  return '<a class="tool row '+m.cls+'" href="#'+m.hash+'" data-act="go" data-v="'+m.id+'"><span class="ti">'+svg(m.ic,'',24)+'</span><span class="tx"><b>'+m.t+'</b><small>'+m.d+'</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a>';
 }
 function modsHTML(){
   const sel=state.mods||[];
   return '<section class="card stack"><div><h2 style="font-size:1.35rem">Welche Bereiche nutzt du?</h2><p class="pnote" style="margin-top:.35rem">Du musst nicht alles nutzen. Wähle, was dir gerade hilft. Wenn du in Therapie oder Beratung bist, besprecht die Auswahl am besten gemeinsam. Du kannst sie jederzeit ändern.</p></div><div class="modpick">'
-    +MODS.map(m=>'<button class="mp2 '+m.cls+'" data-act="mod" data-v="'+m.id+'" data-fk="mod:'+m.id+'" aria-pressed="'+(sel.indexOf(m.id)>-1)+'"><span class="ti">'+svg(m.ic,'',22)+'</span><b>'+m.t+'</b><small>'+m.k+'</small><i class="sw" aria-hidden="true"></i></button>').join('')
+    +MODS.map(m=>'<button class="mp2 '+m.cls+'" data-act="mod" data-v="'+m.id+'" data-fk="mod:'+m.id+'" aria-pressed="'+(sel.indexOf(m.id)>-1)+'"><span class="ti">'+svg(m.ic,'',22)+'</span><b>'+m.t+'</b><small>'+m.d+'</small><i class="sw" aria-hidden="true"></i></button>').join('')
     +'</div><div class="actions"><button class="btn primary" data-act="mods-done"'+(sel.length?'':' disabled')+'>Fertig</button></div></section>';
+}
+function weekDaysFilled(){
+  const D=state.data;let n=0;
+  for(let d=0;d<7;d++){
+    const any=Object.keys(D.plan).some(k=>k.split('_')[0]===String(d))||(D.emo[d]&&D.emo[d].length)||D.sleep[d]||Object.keys(D.ten[d]||{}).length||(D.eat[d]||[]).length||(D.good[d]||[]).some(x=>x&&x.t)||D.notes[d]
+      ||D.worry.concat(D.thought).some(x=>{const t=new Date(x.ts);return !isNaN(t)&&sameDay(t,dayDate(d))});
+    if(any)n++;
+  }
+  return n;
+}
+function todayItems(){
+  const d=todayIdx();if(d<0||!isCurrentWeek())return [];
+  const on=id=>(state.mods||[]).indexOf(id)>-1,hr=new Date().getHours(),it=[];
+  if(on('sleep')){const e=state.data.sleep[d],mn=e?sleepMin(e):null;it.push({done:!!e,t:e?'Schlaf eingetragen':'Wie hast du geschlafen?',s:e?(mn!=null?fmtHM(mn):'Schlaftagebuch'):'Schlaftagebuch',a:'today-sleep'})}
+  if(on('plan')){
+    const es=Object.keys(state.data.plan).filter(k=>k.split('_')[0]===String(d)).map(k=>state.data.plan[k]),op=es.filter(e=>e.pl&&!e.dn).length,dn=es.length-op;
+    if(op)it.push({done:false,t:pl(op,'geplante Aktivität','geplante Aktivitäten')+' heute',s:'Im Wochenplan abhaken',a:'today-plan'});
+    else it.push({done:dn>0,t:dn>0?pl(dn,'Aktivität','Aktivitäten')+' eingetragen':'Was hast du heute gemacht?',s:'Wochenplan',a:'today-plan'});
+  }
+  if(on('emo')){
+    if(hr<MORNING_UNTIL&&d>0){const n=emoOf(d-1).length;it.push({done:n>0,t:n?'Gefühle von gestern eingetragen':'Gefühle von gestern nachtragen',s:'Emotionstagebuch',a:'today-emo',v:d-1})}
+    else if(hr>=17){const n=emoOf(d).length;it.push({done:n>0,t:n?'Gefühle von heute eingetragen':'Welche Gefühle hattest du heute?',s:'Emotionstagebuch',a:'today-emo',v:d})}
+  }
+  if(on('good')&&hr>=17){const n=goodOf(d).length;it.push({done:n>=3,t:n?pl(n,'gutes Ding','gute Dinge')+' notiert':'Drei gute Dinge von heute',s:'Positives Tagebuch',a:'today-good'})}
+  if(on('ten')){const n=Object.keys(tenOf(d)).length;it.push({done:false,t:'Anspannung jetzt einschätzen',s:n?pl(n,'Eintrag','Einträge')+' heute':'Spannungskurve',a:'today-ten'})}
+  if(on('eat')){const n=eatOf(d).length,nm=nextMeal(d);it.push({done:false,t:nm?nm.n+' ('+nm.t+') eintragen':'Essen eintragen',s:n?pl(n,'Eintrag','Einträge')+' heute':'Esstagebuch',a:'today-eat',v:nm?nm.id:''})}
+  if(on('worry')&&state.wt)it.push({done:false,t:'Grübelzeit um '+state.wt,s:'Etwa 15 Minuten, danach bewusst abschliessen',a:'today-worry'});
+  if(backupDue())it.push({done:false,t:'Daten sichern',s:lastBackup()?'Die letzte Sicherung ist über einen Monat her':'Noch keine Sicherung vorhanden',a:'today-backup'});
+  return it;
+}
+function todayHTML(){
+  const it=todayItems();if(!it.length)return '';
+  const n=weekDaysFilled();
+  let h='<section class="card"><div class="planhead" style="margin-bottom:.8rem"><div><h2>Heute</h2><p>'+(n?'Diese Woche hast du an '+pl(n,'Tag','Tagen')+' etwas eingetragen. Schön, dass du dranbleibst.':'Was heute ansteht. Alles ist freiwillig.')+'</p></div></div><ul class="tdl">';
+  it.forEach(x=>{h+='<li><button class="tdi'+(x.done?' done':'')+'" data-act="'+x.a+'" data-v="'+esc(x.v==null?'':String(x.v))+'"><span class="tck" aria-hidden="true"></span><span class="tx"><b>'+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span>'+ICO.r+'</button></li>'});
+  return h+'</ul><details class="info"><summary>Tipp: Erinnerungen helfen</summary><p>Am leichtesten bleibst du dran, wenn dich dein Handy erinnert. Stell dir eine tägliche Erinnerung ein, zum Beispiel in der App «Erinnerungen» auf dem iPhone oder in Google Kalender auf Android: morgens fürs Schlaftagebuch, abends für Gefühle oder drei gute Dinge.</p></details></section>';
+}
+function concernHTML(){
+  if(!isCurrentWeek()||lsGet('wb1-concern-'+dstr(today0()))==='1')return '';
+  let hi=0,hl=0;
+  for(let i=0;i<7;i++){const x=tenOf(i);for(const k in x)if(num(x[k].v)&&x[k].v>=90)hi++;if(emoOf(i).indexOf('Hoffnungslosigkeit')>-1)hl++}
+  if(hi<2&&hl<3)return '';
+  return '<section class="card concern" role="note"><div class="hbh"><h2>Eine schwere Woche</h2><button class="iconbtn sm" data-act="concern-close" aria-label="Hinweis für heute schliessen">'+ICO.x+'</button></div><p>Du hast diese Woche '+(hi>=2?'mehrmals sehr hohe Anspannung':'an mehreren Tagen Hoffnungslosigkeit')+' eingetragen. Das klingt nach einer schweren Zeit. Vielleicht hilft dir jetzt dein Krisenplan, oder sprich mit jemandem, dem du vertraust.</p><div class="actions"><button class="btn" data-act="go" data-v="kit">Mein Krisenplan</button><a class="btn" href="tel:143" style="text-decoration:none">Die Dargebotene Hand, 143</a></div></section>';
 }
 function homeHTML(){
   if(state.loading)return '';
@@ -803,10 +902,12 @@ function homeHTML(){
   let h='<div class="stack">';
   if(!sel.length||state.modsEdit)h+=modsHTML();
   else{
-    h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div><div class="homegrid">'+sel.map(toolCard).join('')
-     +'<a class="tool wide" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',26)+'</span><h2>Rückblick</h2><p>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder als PDF mit Tabellen. Zum Beispiel für ein Gespräch in Therapie oder Beratung.</p><span class="go">Öffnen →</span></a></div>';
+    h+=concernHTML()+todayHTML();
+    h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div>';
+    GROUPS.forEach(g=>{const ms=sel.filter(m=>g[1].indexOf(m.id)>-1);if(ms.length)h+='<div class="ghd">'+g[0]+'</div><div class="homegrid rows">'+ms.map(toolCard).join('')+'</div>'});
+    h+='<div class="ghd">Zusammenfassung</div><div class="homegrid rows"><a class="tool row" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',24)+'</span><span class="tx"><b>Rückblick</b><small>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder PDF.</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a></div>';
   }
-  h+=backupHTML()+crisisHTML();
+  h+=backupHTML()+crisisHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p>';
   return h+'</div>';
 }
 
@@ -816,14 +917,23 @@ function cellInner(e){
   const fe=(num(e.f)?'F '+e.f:'')+(num(e.f)&&num(e.e)?' · ':'')+(num(e.e)?'E '+e.e:'');
   return '<span class="cin"><span class="ct">'+esc(e.t||'')+'</span>'+(fe?'<span class="fe">'+fe+'</span>':'')+'</span>'+(m?'<span class="sym">'+m.sym+'</span>':'');
 }
-function cellBtn(d,s,row){
-  const e=state.data.plan[d+'_'+s],m=e&&num(e.m)?MOODS.find(x=>x.v===e.m):null;
+function slotDefs(){
+  if(state.grid.mode!=='24')return SLOTS.map((l,i)=>({k:String(i),l:l,h:i<14?6+i:20}));
+  const a=[];for(let i=0;i<24;i++){const H=(state.grid.start+i)%24;a.push({k:'h'+H,l:H+'–'+(H+1),h:H})}return a;
+}
+function rawHour(part){if(/^h\d+$/.test(part))return +part.slice(1);const s=+part;return s<14?6+s:20}
+function slotKeyFor(hour){if(state.grid.mode==='24')return 'h'+hour;if(hour<6)return null;return String(hour>=20?14:hour-6)}
+function rawKeysFor(d,key){const out=[];for(const k in state.data.plan){const q=k.split('_');if(q[0]!==String(d))continue;if(slotKeyFor(rawHour(q[1]))===key)out.push(k)}return out}
+function cellGet(d,key){const ks=rawKeysFor(d,key);return ks.length?state.data.plan[ks[0]]:null}
+function cellSet(d,key,en){rawKeysFor(d,key).forEach(k=>delete state.data.plan[k]);if(en)state.data.plan[d+'_'+key]=en}
+function cellBtn(d,sl,row){
+  const e=cellGet(d,sl.k),m=e&&num(e.m)?MOODS.find(x=>x.v===e.m):null;
   const open=!!(e&&e.pl&&!e.dn);
   const cls='cell '+(e?(open?'planned':(m?m.cls:'filled')):'empty');
-  const lab=DAYS[d]+', '+SLOTS[s]+' Uhr: '+(e?((e.t||'ohne Text')+(m?', '+m.long:'')+(num(e.f)?', Freude '+e.f:'')+(num(e.e)?', Erfolg '+e.e:'')+(e.pl?(e.dn?', geplant und erledigt':', geplant, noch offen'):'')):'leer');
-  const btn='<button class="'+cls+'" data-act="cell" data-d="'+d+'" data-s="'+s+'" data-fk="c:'+d+':'+s+'" aria-label="'+esc(lab)+'">'+(e?cellInner(e):'')+'</button>';
+  const lab=DAYS[d]+', '+sl.l+' Uhr: '+(e?((e.t||'ohne Text')+(m?', '+m.long:'')+(num(e.f)?', Freude '+e.f:'')+(num(e.e)?', Erfolg '+e.e:'')+(e.pl?(e.dn?', geplant und erledigt':', geplant, noch offen'):'')):'leer');
+  const btn='<button class="'+cls+'" data-act="cell" data-d="'+d+'" data-s="'+sl.k+'" data-fk="c:'+d+':'+sl.k+'" aria-label="'+esc(lab)+'">'+(e?cellInner(e):'')+'</button>';
   if(!(e&&e.pl))return btn;
-  const tk='<button class="tick" data-act="tick" data-d="'+d+'" data-s="'+s+'" data-fk="t:'+d+':'+s+'" aria-pressed="'+(e.dn?'true':'false')+'" aria-label="'+esc((e.dn?'Als offen markieren: ':'Als erledigt markieren: ')+(e.t||''))+'"></button>';
+  const tk='<button class="tick" data-act="tick" data-d="'+d+'" data-s="'+sl.k+'" data-fk="t:'+d+':'+sl.k+'" aria-pressed="'+(e.dn?'true':'false')+'" aria-label="'+esc((e.dn?'Als offen markieren: ':'Als erledigt markieren: ')+(e.t||''))+'"></button>';
   return '<div class="cw'+(row?' row':'')+'">'+(row?tk+btn:btn+tk)+'</div>';
 }
 function planHTML(){
@@ -846,6 +956,10 @@ function planHTML(){
    +'<div class="seg" role="group" aria-label="Ansicht"><button data-act="pview" data-v="week" aria-pressed="'+(state.planView==='week')+'">Woche</button><button data-act="pview" data-v="day" aria-pressed="'+(state.planView==='day')+'">Tag</button></div></div>'
    +'<ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul>';
   h+=state.planView==='week'?weekGrid():dayView();
+  h+='<details class="info gridcfg"'+(state.gridOpen?' open':'')+'><summary>Zeitraster anpassen, z. B. bei Schichtarbeit</summary><p>Standard ist 6 bis 24 Uhr. Mit dem 24-Stunden-Raster kannst du jede Stunde eintragen und wählen, wann dein Tag beginnt.</p>'
+   +'<div class="wseg" role="radiogroup" aria-label="Zeitraster" style="margin-top:.7rem"><button type="button" role="radio" aria-checked="'+(state.grid.mode!=='24')+'" data-act="grid-mode" data-v="day">6 bis 24 Uhr</button><button type="button" role="radio" aria-checked="'+(state.grid.mode==='24')+'" data-act="grid-mode" data-v="24">24 Stunden</button></div>'
+   +(state.grid.mode==='24'?'<label class="fl" for="grid-start" style="margin-top:.6rem">Mein Tag beginnt um</label><select id="grid-start" class="sel">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(i===state.grid.start?' selected':'')+'>'+i+' Uhr</option>').join('')+'</select>':'')
+   +'</details>';
   h+=infoHTML('plan')+'</section>'+patternsHTML()+reviewHTML();
   return h+'</div>';
 }
@@ -853,7 +967,7 @@ function weekGrid(){
   let h='<div class="gridscroll"><table class="grid"><thead><tr><th class="rowh"></th>';
   for(let d=0;d<7;d++)h+='<th class="'+(isToday(d)?'today':'')+'"><span>'+DS[d]+'</span><small>'+shortDate(d)+'</small></th>';
   h+='</tr></thead><tbody>';
-  for(let s=0;s<SLOTS.length;s++){h+='<tr><th class="rowh" scope="row">'+SLOTS[s]+' Uhr</th>';for(let d=0;d<7;d++)h+='<td>'+cellBtn(d,s)+'</td>';h+='</tr>'}
+  slotDefs().forEach(sl=>{h+='<tr><th class="rowh" scope="row">'+sl.l+' Uhr</th>';for(let d=0;d<7;d++)h+='<td>'+cellBtn(d,sl)+'</td>';h+='</tr>'});
   h+='<tr><th class="rowh" scope="row">Ø Stimmung</th>';
   for(let d=0;d<7;d++){const m=moodOf(moodAvg(d));h+='<td>'+(m?'<span class="pill '+m.cls+'">'+m.sym+' '+m.short+'</span>':'<span class="pill none">–</span>')+'</td>'}
   return h+'</tr></tbody></table></div>';
@@ -863,7 +977,7 @@ function dayView(){
   let h='<div class="daytabs">';
   for(let i=0;i<7;i++){const mm=moodOf(moodAvg(i));h+='<button class="dt'+(isToday(i)?' today':'')+'" data-act="day" data-d="'+i+'" aria-pressed="'+(i===d)+'" aria-label="'+DAYS[i]+'"><span>'+DS[i]+'</span><b>'+dayDate(i).getDate()+'</b><i class="mdot '+(mm?mm.cls:'')+'"></i></button>'}
   h+='</div><div class="dayhead"><h3>'+DAYS[d]+', '+dayDate(d).getDate()+'. '+MS[dayDate(d).getMonth()]+'</h3><span class="eyebrow">'+(m?'Ø '+m.short:'Noch keine Stimmung')+'</span></div><ol class="slots">';
-  for(let s=0;s<SLOTS.length;s++)h+='<li><span class="tm">'+SLOTS[s]+' Uhr</span>'+cellBtn(d,s,true)+'</li>';
+  slotDefs().forEach(sl=>{h+='<li><span class="tm">'+sl.l+' Uhr</span>'+cellBtn(d,sl,true)+'</li>'});
   return h+'</ol>';
 }
 function chipsOf(a,c,fmt){return a.length?'<div class="top6" style="margin:0">'+a.map(g=>'<span class="t '+c+'">'+esc(g.name)+'<em>'+fmt(g)+'</em></span>').join('')+'</div>':'<p class="pnote">Noch nichts Eindeutiges.</p>'}
@@ -907,11 +1021,11 @@ function chipHTML(name,cls,d){
 }
 function emoHTML(){
   const d=state.emoDay,D=state.data;
-  let h='<div class="stack"><section class="card"><p class="intro">Am besten am Abend oder vor dem Zubettgehen, solange der Tag noch frisch ist: Nimm dir 5 bis 10 Minuten und wähle die Gefühle aus, die du im Lauf des Tages gespürt hast. Passt dir das abends nicht, geht es auch am nächsten Morgen, rückblickend auf den Vortag.</p><div class="daypick" role="group" aria-label="Tag wählen">';
+  let h='<div class="stack"><section class="card"><p class="intro">Nimm dir am Abend 5 bis 10 Minuten und wähle die Gefühle, die du heute gespürt hast. Passt es abends nicht, geht es auch am nächsten Morgen für den Vortag.</p><div class="daypick" role="group" aria-label="Tag wählen">';
   for(let i=0;i<7;i++){const c=emoOf(i).length;h+='<button class="dp'+(isToday(i)?' today':'')+'" data-act="emoday" data-d="'+i+'" aria-pressed="'+(i===d)+'" aria-label="'+DAYS[i]+(c?', '+c+' Gefühle':'')+'"><span>'+DS[i]+'</span><b>'+dayDate(i).getDate()+'</b>'+(c?'<span class="badge">'+c+'</span>':'')+'</button>'}
   h+='</div>';
   if(todayIdx()===0&&d===0&&new Date().getHours()<MORNING_UNTIL)h+='<p style="margin:1rem 0 0"><button class="chipbtn" data-act="emo-lastsun">Gestern, Sonntag, nachtragen</button></p>';
-  h+='<div class="group"><h3>'+(isToday(d)?'Heute':isYesterday(d)?'Gestern, '+DAYS[d]:DAYS[d])+': Was hast du gespürt? <span>Antippen: leicht, nochmals: mittel, nochmals: stark, ein viertes Mal: entfernen</span></h3></div>';
+  h+='<div class="group"><h3>'+(isToday(d)?'Heute':isYesterday(d)?'Gestern, '+DAYS[d]:DAYS[d])+': Was hast du gespürt?</h3><div class="lvkey" aria-label="So gibst du die Stärke an">'+[1,2,3].map(l=>'<span><span class="lv" aria-hidden="true">'+[1,2,3].map(i=>'<i'+(i<=l?' class="on"':'')+'></i>').join('')+'</span>'+l+'× tippen: '+LEVELS[l-1]+'</span>').join('')+'<span>4× tippen: entfernen</span></div></div>';
   h+='<div class="group" style="margin-top:.4rem"><h3>Angenehme Gefühle</h3><div class="chips">'+POS.map(n=>chipHTML(n,'pos',d)).join('')+'</div></div>';
   h+='<div class="group"><h3>Unangenehme Gefühle</h3><div class="chips">'+NEG.map(n=>chipHTML(n,'neg',d)).join('')+'</div></div>';
   h+='<div class="group"><h3>Andere Gefühle</h3><div class="chips">'+state.custom.map(n=>'<span class="chipwrap">'+chipHTML(n,'oth',d)+'<button class="chipx" data-act="custom-del" data-name="'+esc(n)+'" aria-label="'+esc(n)+' aus der Liste entfernen">'+ICO.x+'</button></span>').join('')+'</div>'
@@ -958,7 +1072,7 @@ function worryHTML(){
   const cur=isCurrentWeek(),W=state.data.worry,dr=state.wDraft;
   let h='<div class="stack"><section class="card">';
   if(!cur){
-    h+='<p class="intro" style="margin:0">Neue Gedanken legst du in der aktuellen Woche ab. Hier siehst du, was du in dieser Woche abgelegt hast.</p>';
+    h+='<p class="intro" style="margin:0">Neue Sorgen legst du in der aktuellen Woche ab. Hier siehst du, was du in dieser Woche abgelegt hast.</p>';
   }else if(state.wSaved){
     h+='<div class="calm" role="status"><b>Abgelegt.</b><p>Der Gedanke ist notiert und wartet hier auf dich. Für heute darfst du ihn loslassen und morgen wieder anschauen.</p><button class="btn" data-act="w-again">Noch etwas ablegen</button></div>';
   }else{
@@ -970,6 +1084,9 @@ function worryHTML(){
      +(dr.c==='nein'?'<p class="pnote">Dann kannst du es hier lassen. Manchmal hilft es, den Gedanken zu bemerken, ohne ihn lösen zu müssen.</p>':'')
      +'<div class="actions" style="margin-top:.6rem"><button class="btn worry" data-act="w-save">Ablegen</button></div></div>';
   }
+  h+='<details class="info"'+(state.wt?' open':'')+'><summary>Meine Grübelzeit (optional)</summary><p>Leg eine feste Zeit am frühen Abend fest, etwa 15 Minuten. Kommen tagsüber Sorgen, notiere sie hier kurz und verschiebe das Nachdenken bewusst auf diese Zeit. Danach schliesst du ab.</p>'
+   +'<label class="fl" for="w-time" style="margin-top:.7rem">Meine Grübelzeit beginnt um</label><input type="time" id="w-time" value="'+esc(state.wt)+'" style="max-width:10rem">'
+   +(state.wt?'<p class="pnote" style="margin-top:.4rem">Sie erscheint auf der Startseite unter «Heute». Zum Entfernen das Feld leeren.</p>':'')+'</details>';
   h+=infoHTML('worry')+'</section>';
   const list=W.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
   h+='<section class="card"><div class="planhead"><div><h2>Abgelegt diese Woche</h2><p>'+(list.length?list.length+' Einträge':'Noch nichts abgelegt.')+'</p></div></div>';
@@ -1027,7 +1144,7 @@ function tenHTML(){
     +'<li><b class="tl0">0–29</b><span><strong>Tief:</strong> Du bist ruhig oder leicht angespannt. Ein guter Moment für Achtsamkeit und für Dinge, die dir guttun.</span></li>'
     +'<li><b class="tl1">30–69</b><span><strong>Mittel:</strong> Die Anspannung ist deutlich spürbar, klar denken geht noch. Schau hin, was los ist, und nutze Skills, die Gefühle regulieren.</span></li>'
     +'<li><b class="tl2">70–100</b><span><strong>Hoch:</strong> Starke Anspannung, klares Denken fällt schwer. Jetzt helfen Stresstoleranz-Skills, die schnell wirken.</span></li></ul>'
-    +'<button class="linkbtn" data-act="go" data-v="kit">Meine Skills ansehen</button></div>';
+    +'<button class="linkbtn" data-act="go" data-v="kit">Meine Skills und mein Krisenplan</button></div>';
   else h+='<div class="zrow"><ul class="zones" aria-label="Stufen"><li><b class="tl0">0–29</b>tief</li><li><b class="tl1">30–69</b>mittel</li><li><b class="tl2">70–100</b>hoch</li></ul><button class="linkbtn" data-act="ten-help">Was bedeuten die Stufen?</button></div>';
   h+=tenChart(d);
   const nowH=isToday(d)?new Date().getHours():-1;
@@ -1049,11 +1166,18 @@ const ACTS=[
   ['Für mich sorgen',['Mir etwas Gutes kochen','Früh schlafen gehen','Mich schön anziehen','Zum Coiffeur gehen','Etwas für meine Gesundheit tun','Eine Achtsamkeitsübung']],
   ['Unterwegs sein und Neues erleben',['Einen Ausflug machen','Einen neuen Ort entdecken','In ein Café gehen','Über den Markt schlendern','Zug fahren und aus dem Fenster schauen','Ferien oder Ausflüge planen','Einen Verein oder eine Gruppe besuchen']]
 ];
+const VALS=['Beziehungen und Freundschaft','Familie','Arbeit oder Ausbildung','Gesundheit und Körper','Freizeit und Erholung','Lernen und Entwicklung','Gemeinschaft und Engagement','Sinn und Spiritualität'];
 const PLV=[[-1,'−','unangenehm'],[0,'0','neutral'],[1,'+','angenehm'],[2,'++','sehr angenehm']];
 const FRV=[[0,'0×','gar nicht'],[1,'1–6×','1 bis 6 Mal'],[2,'7× +','7 Mal oder öfter']];
 const actR=n=>state.act[n]||{};
 function actFav(){const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn);return all.filter(n=>actR(n).p===2).sort((a,b)=>((actR(a).f==null?1:actR(a).f)-(actR(b).f==null?1:actR(b).f)))}
-function suggList(){const f=actFav();return f.length?f.slice(0,10):SUGG}
+function suggList(){
+  const out=actFav().slice(0,6),cnt={};
+  for(const k in state.data.plan){const t=(state.data.plan[k].t||'').trim();if(t)cnt[t]=(cnt[t]||0)+1}
+  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(t=>{if(out.length<10&&!out.some(x=>x.toLowerCase()===t.toLowerCase()))out.push(t)});
+  SUGG.forEach(t=>{if(out.length<8&&out.indexOf(t)<0)out.push(t)});
+  return out;
+}
 function actRow(n,own){
   const r=actR(n),id=esc(n);
   return '<li class="arow"><span class="an">'+esc(n)+'</span><span class="arate">'
@@ -1070,6 +1194,9 @@ function actHTML(){
     if(rare.length)h+='<p class="pnote" style="margin-top:.8rem">«Selten» heisst: sehr angenehm, aber in den letzten 30 Tagen nicht gemacht. Diese Aktivitäten eignen sich besonders gut zum Einplanen.</p>';
     h+='<p style="margin:1rem 0 0"><a class="chipbtn" href="#wochenplan" data-act="go" data-v="plan" style="text-decoration:none;color:var(--ink)">Im Wochenplan einplanen →</a></p>';
   }else h+='<p class="pnote">Noch leer. Bewerte unten, wie angenehm du die Aktivitäten findest.</p>';
+  h+='</section><section class="card"><div class="planhead" style="margin-bottom:.6rem"><div><h2>Was ist mir wichtig?</h2><p>Aktivitäten wirken länger, wenn sie zu dem passen, was dir wichtig ist. Wähle Lebensbereiche und notiere, was du dort mehr tun möchtest. Optional.</p></div></div>'
+   +'<div class="sugg dist" style="margin:0 0 .8rem">'+VALS.map(v=>'<button type="button" data-act="val" data-v="'+esc(v)+'" aria-pressed="'+(state.vals[v]!=null)+'">'+v+'</button>').join('')+'</div>'
+   +VALS.filter(v=>state.vals[v]!=null).map((v,i)=>'<label class="fl" for="val-'+VALS.indexOf(v)+'" style="margin-top:.6rem">'+v+'</label><input type="text" id="val-'+VALS.indexOf(v)+'" data-val="'+esc(v)+'" maxlength="120" autocomplete="off" placeholder="Was möchtest du hier mehr tun?" value="'+esc(state.vals[v]||'')+'">').join('');
   h+='</section><section class="card"><p class="intro">Geh die Liste durch und gib bei jeder Aktivität an, <b>wie angenehm</b> du sie findest und <b>wie oft</b> du sie in den letzten 30 Tagen gemacht hast. Du musst nicht alles bewerten. Ergänze unten, was dir sonst noch Freude macht.</p>'
    +'<div class="scalekey"><span><b>Wie angenehm:</b> − unangenehm · 0 neutral · + angenehm · ++ sehr angenehm</span><span><b>Wie oft:</b> gar nicht · 1 bis 6 Mal · 7 Mal oder öfter</span></div>';
   const cats=ACTS.concat([['Eigene Aktivitäten',state.actOwn,1]]);
@@ -1082,7 +1209,7 @@ function actHTML(){
   });
   return h+infoHTML('act')+'</section></div>';
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open},true);
 
 /* Positives Tagebuch */
 const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
@@ -1100,6 +1227,8 @@ function goodHTML(){
 
 /* Gedankenprotokoll */
 const TSTEPS=['Situation','Gedanke und Gefühl','Prüfen','Neu einschätzen'];
+const DIST=[['sw','Schwarz-Weiss-Denken','alles oder nichts, ohne Zwischentöne'],['ka','Katastrophisieren','das Schlimmste erwarten'],['gl','Gedankenlesen','zu wissen glauben, was andere denken'],['wa','Wahrsagen','sicher sein, wie es ausgehen wird'],['ue','Verallgemeinern','aus einem Ereignis eine Regel machen, «immer», «nie»'],['ab','Positives abwerten','Gutes zählt nicht oder ist Zufall'],['em','Gefühl als Beweis','«Ich fühle es, also ist es so»'],['mu','Muss-Sätze','strenge Regeln mit «muss» und «sollte»'],['et','Etikettieren','sich oder andere mit einem Wort abstempeln'],['pe','Personalisieren','sich für alles verantwortlich fühlen']];
+const distName=id=>{const x=DIST.find(d=>d[0]===id);return x?x[1]:id};
 function thoughtHTML(){
   const list=state.data.thought.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
   let h='<div class="stack"><section class="card"><p class="intro">Wenn dich etwas stark belastet: Halte die Situation und deinen ersten Gedanken fest und prüfe ihn dann in Ruhe. Du kannst nach jedem Schritt speichern und später weitermachen.</p>';
@@ -1109,7 +1238,7 @@ function thoughtHTML(){
   if(list.length){
     h+='<ul class="wlist">'+list.map(o=>{const x=o.x,dt=new Date(x.ts),ok=!isNaN(dt);
       return '<li><button class="wentry as-btn" data-act="th-edit" data-i="'+o.i+'" data-fk="th:'+o.i+'"><span class="wmeta"><span>'+(ok?DS[(dt.getDay()+6)%7]+', '+dt.getDate()+'.'+(dt.getMonth()+1)+'., '+String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0'):'')+'</span>'+(num(x.b1)&&num(x.b2)?'<span class="wtag">Glaube '+x.b1+' % → '+x.b2+' %</span>':'')+'</span>'
-       +(x.s?'<span class="wt"><b>'+esc(x.s)+'</b></span>':'')+(x.g?'<span class="wt">Gedanke: '+esc(x.g)+'</span>':'')+(x.a?'<span class="wt">Ausgewogen: '+esc(x.a)+'</span>':'')
+       +(x.s?'<span class="wt"><b>'+esc(x.s)+'</b></span>':'')+(x.g?'<span class="wt">Gedanke: '+esc(x.g)+'</span>':'')+(x.a?'<span class="wt">Ausgewogen: '+esc(x.a)+'</span>':'')+(x.d&&x.d.length?'<span class="wt sm">Denkfallen: '+x.d.map(distName).join(', ')+'</span>':'')
        +(x.e?'<span class="wt sm">'+esc(x.e)+(num(x.f1)?' '+x.f1+(num(x.f2)?' → '+x.f2:''):'')+'</span>':'')+'</button></li>'}).join('')+'</ul>';
   }
   return h+'</section></div>';
@@ -1117,18 +1246,23 @@ function thoughtHTML(){
 
 /* Meine Skills */
 const KITG=[
+  ['w','Meine Warnzeichen','','','Woran merke ich, dass eine Krise kommt? Gedanken, Gefühle, Verhalten.',['Ich ziehe mich zurück','Ich schlafe schlecht','Die Gedanken kreisen','Die Anspannung steigt schnell']],
   ['h','Bei hoher Anspannung','70–100','tl2','Skills, die schnell wirken, wenn klares Denken schwerfällt.',['Intensive Bewegung, z. B. Treppen steigen','Rückwärts zählen in 7er-Schritten','Laute Musik hören','Jemanden anrufen']],
   ['m','Bei mittlerer Anspannung','30–69','tl1','Hinschauen, was los ist, und gegensteuern.',['Gefühl benennen','Spazieren gehen','Ruhig und langsam atmen','Das Gegenteil von dem tun, was das Gefühl will']],
   ['l','Bei tiefer Anspannung','0–29','tl0','Achtsam sein, auftanken und vorbeugen.',['Achtsam atmen','5-4-3-2-1-Übung','Etwas Schönes einplanen','Regelmässig essen und schlafen']],
-  ['p','Menschen, die ich erreichen kann','','','Name und Telefonnummer, zum Beispiel aus deinem Umfeld.',[]]
+  ['p','Menschen, die ich erreichen kann','','','Name und Telefonnummer, zum Beispiel aus deinem Umfeld.',[]],
+  ['f','Fachpersonen und Stellen','','','Zum Beispiel deine Therapeutin, dein Hausarzt oder die nächste Notfallstelle, mit Telefonnummer.',[]],
+  ['s','Meine Umgebung sicherer machen','','','Was kann ich tun, damit es in einer Krise sicherer ist? Zum Beispiel Dinge, die gefährlich werden könnten, weggeben oder wegschliessen.',[]],
+  ['r','Was mir wichtig ist','','','Wofür es sich lohnt, durchzuhalten: Menschen, Tiere, Pläne, Werte.',[]]
 ];
+const KITPH={p:'z. B. Anna, 079 123 45 67',f:'z. B. Praxis, Telefonnummer',s:'Was ich tun kann',r:'z. B. meine Schwester, mein Hund, die Reise im Sommer',w:'Eigenes Warnzeichen'};
 function kitHTML(){
-  let h='<div class="stack"><section class="card"><p class="intro">Stell hier zusammen, was dir bei welcher Anspannung hilft, allein oder gemeinsam mit einer Fachperson. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.</p><div class="kitgrid">';
+  let h='<div class="stack"><section class="card"><p class="intro">Stell hier deinen persönlichen Plan zusammen, allein oder gemeinsam mit einer Fachperson: woran du merkst, dass es schwierig wird, was dir bei welcher Anspannung hilft und wen du erreichen kannst. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.</p><div class="kitgrid">';
   KITG.forEach(g=>{
     const list=state.kit[g[0]]||[],sug=g[5].filter(x=>list.indexOf(x)<0);
     h+='<div class="kitg"><h3>'+(g[3]?'<b class="zb '+g[3]+'">'+g[2]+'</b>':'')+g[1]+'</h3><p class="pnote">'+g[4]+'</p>'
      +(list.length?'<ul class="kitl">'+list.map((x,i)=>'<li><span>'+esc(x)+'</span><button class="chipx" data-act="kit-del" data-g="'+g[0]+'" data-i="'+i+'" aria-label="'+esc(x)+' entfernen">'+ICO.x+'</button></li>').join('')+'</ul>':'')
-     +'<form class="customform" id="kit-form-'+g[0]+'"><label class="sr" for="kit-in-'+g[0]+'">Hinzufügen: '+g[1]+'</label><input type="text" id="kit-in-'+g[0]+'" data-fk="kit-in-'+g[0]+'" maxlength="80" autocomplete="off" placeholder="'+(g[0]==='p'?'z. B. Anna, 079 123 45 67':'Eigenen Skill hinzufügen')+'"><button class="btn" type="submit">Hinzufügen</button></form>'
+     +'<form class="customform" id="kit-form-'+g[0]+'"><label class="sr" for="kit-in-'+g[0]+'">Hinzufügen: '+g[1]+'</label><input type="text" id="kit-in-'+g[0]+'" data-fk="kit-in-'+g[0]+'" maxlength="80" autocomplete="off" placeholder="'+(KITPH[g[0]]||'Eigenen Skill hinzufügen')+'"><button class="btn" type="submit">Hinzufügen</button></form>'
      +(sug.length?'<div class="sugg" aria-label="Vorschläge">'+sug.map(x=>'<button type="button" data-act="kit-sug" data-g="'+g[0]+'" data-v="'+esc(x)+'">+ '+esc(x)+'</button>').join('')+'</div>':'')
      +'</div>';
   });
@@ -1142,17 +1276,43 @@ function crisisHTML(){
 }
 
 /* Esstagebuch */
+const MEALS0=[{id:'f',n:'Frühstück',t:'07:30',on:1},{id:'z1',n:'Znüni',t:'10:00',on:1},{id:'m',n:'Mittagessen',t:'12:30',on:1},{id:'z2',n:'Zvieri',t:'15:30',on:1},{id:'a',n:'Abendessen',t:'18:30',on:1},{id:'s',n:'Spätmahlzeit',t:'21:00',on:0}];
+const meals=()=>state.eatCfg.meals||MEALS0;
+const mealsOn=()=>meals().filter(m=>m.on).slice().sort((a,b)=>String(a.t).localeCompare(String(b.t)));
+const CP=[['v','Erbrechen'],['l','Abführ- oder Entwässerungsmittel'],['s','Sport zum Ausgleich'],['f','Fasten oder Auslassen']];
+const cpOf=x=>Array.isArray(x.cp)?x.cp:(x.e?['v']:[]);
+const cpName=c=>{const z=CP.find(q=>q[0]===c);return z?z[1]:c};
+const EST={ok:'wie geplant',diff:'anders',skip:'ausgelassen'};
 const eatOf=d=>state.data.eat[d]||[];
 function setEat(d,a){if(a.length)state.data.eat[d]=a;else delete state.data.eat[d];scheduleSave()}
+function nextMeal(d){
+  if(!state.eatCfg.plan)return null;
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),done=eatOf(d).map(x=>x.m).filter(Boolean);
+  return mealsOn().find(m=>done.indexOf(m.id)<0&&tmin(m.t)!=null&&tmin(m.t)<=nm+30)||null;
+}
+function eatTags(x){return (x.x?'<span class="mtag">*</span>':'')+(x.lc?'<span class="mtag">Kontrollverlust</span>':'')+cpOf(x).map(c=>'<span class="mtag">'+esc(cpName(c))+'</span>').join('')}
 function eatHTML(){
-  const d=state.eatDay,list=eatOf(d).map((x,i)=>({x:x,i:i})).sort((a,b)=>String(a.x.tm||'99:99').localeCompare(String(b.x.tm||'99:99')));
-  let h='<div class="stack"><section class="card"><p class="intro">Trage möglichst direkt nach dem Essen oder Trinken ein, was du zu dir genommen hast, ohne Kalorien oder Gewicht. Notiere auch, wie die Situation war und wie es dir ging.</p>';
+  const d=state.eatDay,P=state.eatCfg.plan,all=eatOf(d).map((x,i)=>({x:x,i:i}));
+  const byT=(a,b)=>String(a.x.tm||'99:99').localeCompare(String(b.x.tm||'99:99'));
+  const free=all.filter(o=>!o.x.m||!P).sort(byT);
+  let h='<div class="stack"><section class="card"><p class="intro">Trage möglichst direkt nach dem Essen oder Trinken ein, was du zu dir genommen hast, ohne Kalorien oder Gewicht. Notiere auch, wie es dir dabei ging.</p>';
   h+=daypickHTML('eatday',d,i=>eatOf(i).length);
   h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3><button class="btn eat" data-act="eat-add">Eintrag hinzufügen</button></div>';
-  if(list.length){
-    h+='<ul class="meals">'+list.map(o=>{const x=o.x;return '<li><button class="meal" data-act="eat-edit" data-d="'+d+'" data-i="'+o.i+'" data-fk="f:'+d+':'+o.i+'"><span class="mt">'+esc(x.tm||'–')+'</span><span class="mf">'+esc(x.f||'')+'</span><span class="mm">'+(x.o?'<span>'+esc(x.o)+'</span>':'')+(x.x?'<span class="mtag">*</span>':'')+(x.e?'<span class="mtag">E/A</span>':'')+(x.k?'<span>'+esc(x.k)+'</span>':'')+'</span></button></li>'}).join('')+'</ul>';
-    if(list.some(o=>o.x.x||o.x.e))h+='<p class="pnote" style="margin-top:.7rem">* = Gefühl, zu viel gegessen zu haben · E/A = Erbrechen oder Abführmittel</p>';
-  }else h+='<p class="pnote">Für diesen Tag gibt es noch keinen Eintrag.</p>';
+  if(P){
+    const mp=state.data.mplan[d]||{};
+    h+='<div class="planhead" style="margin:0 0 .5rem"><h3 style="font-size:1.05rem">Essensplan</h3><button class="chipbtn" data-act="eat-planedit">Plan bearbeiten</button></div><ul class="meals">';
+    mealsOn().forEach(m=>{const o=all.find(z=>z.x.m===m.id),x=o?o.x:null,st=x&&x.st?x.st:null;
+      h+='<li><button class="meal'+(st?' st-'+st:'')+'" data-act="eat-meal" data-d="'+d+'" data-id="'+m.id+'" data-fk="fm:'+d+':'+m.id+'"><span class="mt">'+esc(x&&x.tm||m.t)+'</span><span class="mf"><b>'+esc(m.n)+'</b>'+(mp[m.id]?' · '+esc(mp[m.id]):'')+(x&&x.f&&x.f!==mp[m.id]?'\n'+esc(x.f):'')+'</span><span class="mm"><span class="mstat">'+(st?EST[st]:'offen')+'</span>'+(x?eatTags(x):'')+'</span></button></li>'});
+    h+='</ul>';
+    if(free.length)h+='<h3 style="font-size:1.05rem;margin:1.2rem 0 0">Weitere Einträge</h3>';
+  }
+  if(free.length)h+='<ul class="meals">'+free.map(o=>{const x=o.x;return '<li><button class="meal" data-act="eat-edit" data-d="'+d+'" data-i="'+o.i+'" data-fk="f:'+d+':'+o.i+'"><span class="mt">'+esc(x.tm||'–')+'</span><span class="mf">'+esc(x.f||(x.st==='skip'?'ausgelassen':''))+'</span><span class="mm">'+(x.o?'<span>'+esc(x.o)+'</span>':'')+eatTags(x)+(x.k?'<span>'+esc(x.k)+'</span>':'')+'</span></button></li>'}).join('')+'</ul>';
+  else if(!P)h+='<p class="pnote">Für diesen Tag gibt es noch keinen Eintrag.</p>';
+  if(all.some(o=>o.x.x))h+='<p class="pnote" style="margin-top:.7rem">* = Gefühl, zu viel gegessen zu haben</p>';
+  h+='<details class="info eatcfg"'+(state.eatCfgOpen?' open':'')+'><summary>Essensplan für regelmässiges Essen (optional)</summary><p>Regelmässig essen heisst meist: drei Mahlzeiten und zwei bis drei Zwischenmahlzeiten am Tag, mit nicht mehr als etwa drei bis vier Stunden dazwischen. Plane deine Zeiten am besten gemeinsam mit deiner Fachperson. Mengen und Kalorien werden bewusst nicht erfasst.</p>'
+   +'<label class="checkrow" style="margin-top:.7rem"><input type="checkbox" id="eat-planon"'+(P?' checked':'')+'> Mit Essensplan arbeiten</label>';
+  if(P)h+='<div class="mealcfg">'+meals().map((m,i)=>'<div class="mcrow"><label class="checkrow" style="margin:0;flex:1"><input type="checkbox" data-mc="'+i+'" data-mk="on"'+(m.on?' checked':'')+'> '+esc(m.n)+'</label><label class="sr" for="mct-'+i+'">Uhrzeit '+esc(m.n)+'</label><input type="time" id="mct-'+i+'" data-mc="'+i+'" data-mk="t" value="'+esc(m.t)+'"></div>').join('')+'</div>';
+  h+='</details>';
   return h+infoHTML('eat')+'</section></div>';
 }
 
@@ -1207,6 +1367,35 @@ async function buildSum(){
   });
   state.sumData=S;state.sumBusy=false;render();
 }
+function seriesFor(S){
+  const wk=S.days.length>42,groups=[];
+  if(wk){let cur=null;S.days.forEach(d=>{const m=mondayOf(d.dt),k=weekKeyOf(m);if(!cur||cur.k!==k){cur={k:k,lab:'KW '+isoWeek(m).wk,days:[]};groups.push(cur)}cur.days.push(d)})}
+  else S.days.forEach(d=>groups.push({lab:d.dt.getDate()+'.'+(d.dt.getMonth()+1)+'.',days:[d]}));
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  return{wk:wk,labs:groups.map(g=>g.lab),
+    mood:groups.map(g=>{const v=[];g.days.forEach(d=>d.plan.forEach(e=>{if(num(e.m))v.push(e.m)}));return avg(v)}),
+    ten:groups.map(g=>{const v=[];g.days.forEach(d=>d.ten.forEach(x=>v.push(x)));return v.length?Math.max.apply(null,v):null}),
+    sl:groups.map(g=>{const v=[];g.days.forEach(d=>{const m=d.sleep?sleepMin(d.sleep):null;if(m!=null)v.push(m/60)});return avg(v)})};
+}
+const nn=a=>a.filter(v=>v!=null).length;
+function chartSVG(labs,vals,o){
+  const n=labs.length,W=600,H=180,L=42,R=8,T=12,B=28,wd=W-L-R,hh=H-T-B;
+  const x=i=>L+(i+.5)*wd/n,y=v=>T+(o.max-v)/(o.max-o.min)*hh;
+  let s='<svg class="schart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(o.title)+'">';
+  o.ticks.forEach(t=>{s+='<line class="gl" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(t[0]).toFixed(1)+'" y2="'+y(t[0]).toFixed(1)+'"/><text x="'+(L-7)+'" y="'+(y(t[0])+5).toFixed(1)+'" text-anchor="end">'+t[1]+'</text>'});
+  const step=Math.ceil(n/9);labs.forEach((l,i)=>{if(i%step===0)s+='<text x="'+x(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(l)+'</text>'});
+  if(o.type==='bar'){const bw=Math.max(3,Math.min(28,wd/n*.6));vals.forEach((v,i)=>{if(v==null)return;s+='<rect x="'+(x(i)-bw/2).toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,y(o.min)-y(v)).toFixed(1)+'" rx="3" style="fill:'+o.color(v)+'"/>'})}
+  else{const pts=[];vals.forEach((v,i)=>{if(v!=null)pts.push([x(i),y(v)])});if(pts.length>1)s+='<polyline class="ln" points="'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')+'"/>';vals.forEach((v,i)=>{if(v!=null)s+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(v).toFixed(1)+'" r="6" style="fill:'+o.color(v)+'"/>'})}
+  return s+'</svg>';
+}
+function chartsHTML(S){
+  const r=seriesFor(S),out=[];
+  if(nn(r.mood)>=2)out.push(['Stimmung'+(r.wk?', Wochenmittel':''),chartSVG(r.labs,r.mood,{title:'Verlauf der Stimmung',min:-2,max:2,type:'line',ticks:[[2,'++'],[0,'+/−'],[-2,'−−']],color:v=>'var(--'+['mn2','mn1','m0','m1','m2'][Math.round(v)+2]+'-bg)'})]);
+  if(nn(r.ten)>=2)out.push(['Höchste Anspannung'+(r.wk?' pro Woche':' pro Tag'),chartSVG(r.labs,r.ten,{title:'Verlauf der höchsten Anspannung',min:0,max:100,type:'bar',ticks:[[0,'0'],[30,'30'],[70,'70'],[100,'100']],color:v=>'var(--'+['m1','m0','mn2'][tlv(v)]+'-bg)'})]);
+  if(nn(r.sl)>=2)out.push(['Schlafdauer in Stunden'+(r.wk?', Wochenmittel':''),chartSVG(r.labs,r.sl,{title:'Verlauf der Schlafdauer',min:0,max:12,type:'bar',ticks:[[0,'0'],[4,'4'],[8,'8'],[12,'12']],color:()=>'var(--sleep)'})]);
+  if(!out.length)return '';
+  return '<div class="sumsec"><h3>Verlauf</h3><div class="charts">'+out.map(c=>'<figure class="chartf"><figcaption>'+c[0]+'</figcaption>'+c[1]+'</figure>').join('')+'</div></div>';
+}
 function sumSections(){
   const S=state.sumData,out=[],T=state.sumTexts;if(!S)return out;
   const flat=s=>String(s).replace(/\s+/g,' ').trim(),names=a=>a.map(x=>x.name).join(', ');
@@ -1216,7 +1405,7 @@ function sumSections(){
     const mo=moodOf(moodAvgL(S.plan)),fe=feAvg(S.plan),pc=planCounts(S.plan),g=actGroups(S.plan),r=[];
     if(mo)r.push(['Stimmung Ø',mo.short]);
     if(fe.f!=null||fe.e!=null)r.push(['Freude / Erfolg Ø',(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+' (0–10)']);
-    if(pc.t)r.push(['Geplant',pc.dn+' von '+pc.t+' erledigt']);
+    if(pc.t){const dd=[1,2,3].map(v=>{const a=S.plan.filter(e=>e.pl&&e.dif===v);return a.length?['leicht','mittel','schwierig'][v-1]+' '+a.filter(e=>e.dn).length+'/'+a.length:''}).filter(Boolean);r.push(['Geplant',pc.dn+' von '+pc.t+' erledigt'+(dd.length?' ('+dd.join(', ')+')':'')])}
     [['Hebt die Stimmung',topBy(g,'m',4,.5,true)],['Drückt die Stimmung',topBy(g,'m',4,-.5,false)],['Viel Freude',topBy(g,'f',3,5,true)],['Viel Erfolg',topBy(g,'e',3,5,true)]].forEach(x=>{if(x[1].length)r.push([x[0],names(x[1])])});
     S.reviews.forEach(v=>{if(v.r.good)r.push(['Gutgetan (KW '+v.wk+')',flat(v.r.good)]);if(v.r.change)r.push(['Anders machen (KW '+v.wk+')',flat(v.r.change)])});
     if(r.length)out.push({t:'Aktivitäten und Stimmung',rows:r});
@@ -1231,6 +1420,7 @@ function sumSections(){
     out.push({t:'Positives Tagebuch',rows:[['Ausgefüllt',S.goodDays+' von '+S.n+' Tagen'],['Gute Dinge notiert',String(S.good.length)]],q:T?S.good.map(x=>dl(x.dt)+': '+flat(x.t)+(x.w?' (wie: '+flat(x.w)+')':'')):[]});
   }
   const fav=actFav();
+  const vk=Object.keys(state.vals||{});if(vk.length)out.push({t:'Was mir wichtig ist',rows:vk.map(v=>[v,state.vals[v]||'ausgewählt'])});
   if(fav.length){const rare=fav.filter(n=>actR(n).f===0),r=[['Sehr angenehm (++)',fav.join(', ')]];if(rare.length)r.push(['Davon zuletzt nicht gemacht',rare.join(', ')]);out.push({t:'Angenehme Aktivitäten (aktuelle Liste)',rows:r})}
   if(S.thought.length){
     const b=S.thought.filter(x=>num(x.b1)&&num(x.b2)),f=S.thought.filter(x=>num(x.f1)&&num(x.f2)),r=[['Protokolle',String(S.thought.length)]];
@@ -1238,12 +1428,13 @@ function sumSections(){
     if(f.length)r.push(['Stärke des Gefühls Ø',avg(f,'f1')+' → '+avg(f,'f2')]);
     const em={};S.thought.forEach(x=>{if(x.e){const k=x.e.trim();em[k]=(em[k]||0)+1}});const ek=Object.keys(em).sort((a,c)=>em[c]-em[a]);
     if(ek.length)r.push(['Gefühle',ek.slice(0,6).map(k=>k+' '+em[k]+'×').join(', ')]);
+    const dc={};S.thought.forEach(x=>(x.d||[]).forEach(k=>{dc[k]=(dc[k]||0)+1}));const dk=Object.keys(dc).sort((a,c)=>dc[c]-dc[a]);if(dk.length)r.push(['Häufige Denkfallen',dk.map(k=>distName(k)+' '+dc[k]+'×').join(', ')]);
     out.push({t:'Gedankenprotokolle',rows:r,q:T?S.thought.map(x=>tsD(x)+': '+[x.s,x.g?'Gedanke: '+x.g:'',x.a?'Ausgewogen: '+x.a:''].filter(Boolean).map(flat).join(' · ')):[]});
   }
   if(S.worry.length){
-    const st=S.worry.filter(x=>x.s),r=[['Gedanken abgelegt',String(S.worry.length)]];
+    const st=S.worry.filter(x=>x.s),r=[['Sorgen abgelegt',String(S.worry.length)]];
     if(st.length)r.push(['Schritte erledigt',st.filter(x=>x.dn).length+' von '+st.length]);
-    out.push({t:'Gedanken abgelegt',rows:r,q:T?S.worry.map(x=>tsD(x)+': '+flat(x.t||'')+(x.s?' → '+x.s+(x.dn?' (erledigt)':''):'')):[]});
+    out.push({t:'Sorgen abgelegt',rows:r,q:T?S.worry.map(x=>tsD(x)+': '+flat(x.t||'')+(x.s?' → '+x.s+(x.dn?' (erledigt)':''):'')):[]});
   }
   if(S.ten.length||S.skills.length){
     const v=S.ten,r=[];
@@ -1257,13 +1448,22 @@ function sumSections(){
     if(st.q!=null)r.push(['Qualität Ø',SLEEPQ[Math.round(st.q)-1]]);
     if(st.se!=null)r.push(['Schlafeffizienz Ø',Math.round(st.se)+' %']);
     if(st.sol!=null)r.push(['Einschlafdauer Ø',Math.round(st.sol)+' Min.']);
+    const nn=S.nights,cntF=f=>nn.filter(f).length,naps=nn.filter(e=>num(e.nap)&&e.nap>0);
+    if(naps.length)r.push(['Nickerchen',naps.length+'×, Ø '+Math.round(naps.reduce((a,e)=>a+e.nap,0)/naps.length)+' Min.']);
+    if(cntF(e=>e.caf))r.push(['Koffein nach 14 Uhr',cntF(e=>e.caf)+' Nächte']);
+    if(cntF(e=>num(e.alc)&&e.alc>0))r.push(['Alkohol am Vorabend',cntF(e=>num(e.alc)&&e.alc>0)+' Nächte']);
+    if(cntF(e=>e.med))r.push(['Schlafmittel',cntF(e=>e.med)+' Nächte']);
     out.push({t:'Schlaf',rows:r});
   }
   if(S.eat.length){
-    const r=[['Erfasst',pl(S.eat.length,'Eintrag','Einträge')+' an '+S.eatDays+' von '+S.n+' Tagen'],['Einträge pro Tag Ø',fmt1(S.eat.length/S.eatDays)]];
-    const xs=S.eat.filter(x=>x.x).length,es=S.eat.filter(x=>x.e).length;
-    if(xs)r.push(['Mit * markiert',xs+'×']);if(es)r.push(['Erbrechen oder Abführmittel',es+'×']);
-    out.push({t:'Essen',rows:r});
+    const E=S.eatL,r=[['Erfasst',pl(S.eat.length,'Eintrag','Einträge')+' an '+S.eatDays+' von '+S.n+' Tagen']];
+    const pm=E.filter(x=>x.m&&x.st);if(pm.length){const c=k=>pm.filter(x=>x.st===k).length;r.push(['Geplante Mahlzeiten',c('ok')+' wie geplant, '+c('diff')+' anders, '+c('skip')+' ausgelassen'])}
+    let gaps=0;S.days.forEach(dd=>{const t=dd.eat.filter(x=>x.st!=='skip').map(x=>tmin(x.tm)).filter(v=>v!=null).sort((a,b)=>a-b);for(let i=1;i<t.length;i++)if(t[i]-t[i-1]>240)gaps++});
+    if(gaps)r.push(['Abstände über 4 Stunden',gaps+'×']);
+    const xs=E.filter(x=>x.x).length,lc=E.filter(x=>x.lc).length;if(xs)r.push(['Mit * markiert',xs+'×']);if(lc)r.push(['Kontrollverlust',lc+'×']);
+    CP.forEach(c=>{const k=E.filter(x=>cpOf(x).indexOf(c[0])>-1).length;if(k)r.push([c[1],k+'×'])});
+    const avs=E.filter(x=>x.av);
+    out.push({t:'Essen',rows:r,q:T?avs.map(x=>dl(x.dt)+': vermieden: '+flat(x.av)):[]});
   }
   return out;
 }
@@ -1283,6 +1483,7 @@ function sumHTML(){
   if(!S||state.sumBusy)return h+'<p class="pnote">Lädt …</p></section></div>';
   const secs=sumSections(),anyT=S.notes.length||S.worry.length||S.thought.length||S.good.length;
   if(!secs.length&&!anyT)return h+'<p class="pnote">Für diesen Zeitraum gibt es noch keine Einträge.</p></section></div>';
+  h+=chartsHTML(S);
   secs.forEach(s=>{h+='<div class="sumsec"><h3>'+s.t+'</h3>'+(s.rows.length?'<dl class="kv">'+s.rows.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl>':'')+(s.q||[]).map(q=>'<p class="quote">'+esc(q)+'</p>').join('')+'</div>'});
   h+='<div class="sumsec">'+(anyT?'<div class="opts"><label><input type="checkbox" id="sum-texts"'+(state.sumTexts?' checked':'')+'> Persönliche Texte einschliessen (Notizen, Gedanken, gute Dinge)</label></div>':'')
    +'<div class="actions"><button class="btn primary" data-act="sum-pdf">Als PDF exportieren</button><button class="btn" data-act="sum-copy">Als Text kopieren</button>'+(!window.claude?'<button class="btn" data-act="sum-file">Als Textdatei</button>':'')+'</div>'
@@ -1332,7 +1533,7 @@ function buildPdf(){
   else if(st.q!=null)tiles.push(['Schlafqualität Ø',SLEEPQ[Math.round(st.q)-1],'']);
   if(S.good.length)tiles.push(['Gute Dinge',String(S.good.length),'an '+S.goodDays+' Tagen']);
   if(S.thought.length)tiles.push(['Gedankenprotokolle',String(S.thought.length),'']);
-  if(S.worry.length)tiles.push(['Gedanken abgelegt',String(S.worry.length),'']);
+  if(S.worry.length)tiles.push(['Sorgen abgelegt',String(S.worry.length),'']);
   if(S.eat.length)tiles.push(['Esstagebuch',S.eatDays+' von '+S.n,'Tagen ausgefüllt']);
   const tl=tiles.slice(0,8);
   if(tl.length){
@@ -1349,6 +1550,24 @@ function buildPdf(){
   const table=o=>{doc.autoTable(Object.assign({startY:y,theme:'grid',margin:{left:M,right:M,top:16,bottom:16},
     styles:{font:'helvetica',fontSize:8.3,cellPadding:{top:1.8,bottom:1.8,left:2.2,right:2.2},textColor:C.ink,lineColor:C.line,lineWidth:.15,overflow:'linebreak',valign:'middle'},
     headStyles:{fillColor:C.acc,textColor:255,fontStyle:'bold',fontSize:8},alternateRowStyles:{fillColor:C.alt}},o));y=doc.lastAutoTable.finalY+9};
+  // Verlauf
+  const pchart=(title,labs,vals,o)=>{
+    if(y>235){doc.addPage();y=20}
+    doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...C.mut);doc.text(pt(title),M,y);y+=3;
+    const X=M+10,Wd=W-2*M-10,Hh=28,n=labs.length,xx=i=>X+(i+.5)*Wd/n,yy=v=>y+(o.max-v)/(o.max-o.min)*Hh;
+    doc.setLineWidth(.2);o.ticks.forEach(t=>{doc.setDrawColor(...C.line);doc.line(X,yy(t[0]),X+Wd,yy(t[0]));doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(...C.mut);doc.text(pt(t[1]),X-1.5,yy(t[0])+1,{align:'right'})});
+    const step=Math.ceil(n/12);labs.forEach((l,i)=>{if(i%step===0)doc.text(pt(l),xx(i),y+Hh+4,{align:'center'})});
+    if(o.type==='bar'){const bw=Math.max(1,Math.min(8,Wd/n*.6));vals.forEach((v,i)=>{if(v==null)return;doc.setFillColor(...o.color(v));doc.rect(xx(i)-bw/2,yy(v),bw,Math.max(.3,yy(o.min)-yy(v)),'F')})}
+    else{doc.setDrawColor(170,185,183);doc.setLineWidth(.6);let pv=null;vals.forEach((v,i)=>{if(v==null)return;const q=[xx(i),yy(v)];if(pv)doc.line(pv[0],pv[1],q[0],q[1]);pv=q});vals.forEach((v,i)=>{if(v==null)return;doc.setFillColor(...o.color(v));doc.circle(xx(i),yy(v),1.4,'F')})}
+    y+=Hh+11;
+  };
+  const sr=seriesFor(S);
+  if(nn(sr.mood)>=2||nn(sr.ten)>=2||nn(sr.sl)>=2){
+    head('Verlauf');y+=4;
+    if(nn(sr.mood)>=2)pchart('Stimmung'+(sr.wk?', Wochenmittel':''),sr.labs,sr.mood,{min:-2,max:2,type:'line',ticks:[[2,'++'],[0,'+/-'],[-2,'--']],color:v=>MC[String(Math.round(v))]});
+    if(nn(sr.ten)>=2)pchart('Höchste Anspannung'+(sr.wk?' pro Woche':' pro Tag'),sr.labs,sr.ten,{min:0,max:100,type:'bar',ticks:[[0,'0'],[30,'30'],[70,'70'],[100,'100']],color:v=>ZC[tlv(v)]});
+    if(nn(sr.sl)>=2)pchart('Schlafdauer in Stunden'+(sr.wk?', Wochenmittel':''),sr.labs,sr.sl,{min:0,max:12,type:'bar',ticks:[[0,'0'],[4,'4'],[8,'8'],[12,'12']],color:()=>[83,89,201]});
+  }
   // Tagesübersicht
   const has={mood:S.days.some(d=>d.plan.some(e=>num(e.m))),fe:S.days.some(d=>d.plan.some(e=>num(e.f)||num(e.e))),emo:S.days.some(d=>d.emo.length),ten:S.days.some(d=>d.ten.length),sl:S.days.some(d=>d.sleep),eat:S.days.some(d=>d.eat.length),good:S.days.some(d=>d.good)};
   const colsD=[['Datum',d=>dl(d.dt)]];
@@ -1357,7 +1576,7 @@ function buildPdf(){
   if(has.emo)colsD.push(['Gefühle',d=>{const a=d.emo.slice().sort((x,z)=>(d.inten[z]||0)-(d.inten[x]||0));return a.slice(0,4).map(n=>n+(d.inten[n]?' ('+['leicht','mittel','stark'][d.inten[n]-1]+')':'')).join(', ')+(a.length>4?' +'+(a.length-4):'')}]);
   if(has.ten)colsD.push(['Spannung',d=>d.ten.length?'Ø '+Math.round(mean(d.ten))+' · max '+Math.max.apply(null,d.ten):'',d=>d.ten.length?ZC[tlv(Math.max.apply(null,d.ten))]:null]);
   if(has.sl)colsD.push(['Schlaf',d=>{const e=d.sleep;if(!e)return '';const mn=sleepMin(e),c=sleepCalc(e);return [mn!=null?fmtHM(mn):'',num(e.q)?SLEEPQ[e.q-1]:'',c&&c.se!=null?'SE '+Math.round(c.se)+' %':''].filter(Boolean).join(' · ')}]);
-  if(has.eat)colsD.push(['Essen',d=>{if(!d.eat.length)return '';const x=d.eat.filter(e=>e.x).length,e2=d.eat.filter(e=>e.e).length;return pl(d.eat.length,'Eintrag','Einträge')+(x?' · '+x+'× *':'')+(e2?' · '+e2+'× E/A':'')}]);
+  if(has.eat)colsD.push(['Essen',d=>{if(!d.eat.length)return '';const x=d.eat.filter(e=>e.x).length,lc=d.eat.filter(e=>e.lc).length,cp=d.eat.filter(e=>cpOf(e).length).length,sk=d.eat.filter(e=>e.st==='skip').length;return pl(d.eat.length,'Eintrag','Einträge')+(sk?' · '+sk+'× ausgelassen':'')+(x?' · '+x+'× *':'')+(lc?' · '+lc+'× Kontrollverlust':'')+(cp?' · '+cp+'× Ausgleich':'')}]);
   if(has.good)colsD.push(['Gutes',d=>d.good?String(d.good):'']);
   if(colsD.length>1){
     const rowsD=S.days.filter(d=>colsD.slice(1).some(c=>c[1](d)!==''));
@@ -1385,7 +1604,7 @@ function buildPdf(){
   // Persönliche Texte
   if(T){
     if(S.thought.length){head('Gedankenprotokolle');table({head:[['Datum','Situation','Gedanke','Ausgewogener Gedanke','Glaube','Gefühl']],
-      body:S.thought.map(x=>{const t=tsDt(x);return [t?dl(t):'',pt(x.s||''),pt(x.g||''),pt(x.a||''),num(x.b1)?x.b1+' %'+(num(x.b2)?' -> '+x.b2+' %':''):'',pt((x.e||'')+(num(x.f1)?' '+x.f1+(num(x.f2)?' -> '+x.f2:''):''))]}),
+      body:S.thought.map(x=>{const t=tsDt(x);return [t?dl(t):'',pt(x.s||''),pt((x.g||'')+(x.d&&x.d.length?' (Denkfallen: '+x.d.map(distName).join(', ')+')':'')),pt(x.a||''),num(x.b1)?x.b1+' %'+(num(x.b2)?' -> '+x.b2+' %':''):'',pt((x.e||'')+(num(x.f1)?' '+x.f1+(num(x.f2)?' -> '+x.f2:''):''))]}),
       columnStyles:{0:{cellWidth:17},4:{cellWidth:21},5:{cellWidth:24}}})}
     if(S.tenL.some(x=>x.n||x.s)){head('Spannung: Situationen und Skills');table({head:[['Datum','Zeit','Wert','Was war los?','Skill']],
       body:S.tenL.filter(x=>x.n||x.s).map(x=>[dl(x.dt),x.h+'-'+(x.h+1)+' Uhr',num(x.v)?String(x.v):'',pt(x.n||''),pt(x.s||'')]),
@@ -1393,10 +1612,8 @@ function buildPdf(){
       didParseCell:h=>{if(h.section==='body'&&h.column.index===2){const v=+h.cell.raw;if(h.cell.raw!=='')h.cell.styles.fillColor=ZC[tlv(v)]}}})}
     if(S.notes.length){head('Tagesnotizen');table({head:[['Datum','Notiz']],body:S.notes.map(x=>[dl(x.dt),pt(x.t)]),columnStyles:{0:{cellWidth:17}}})}
     if(S.good.length){head('Gute Dinge');table({head:[['Datum','Was war gut?','Wie kam es dazu?']],body:S.good.map(x=>[dl(x.dt),pt(x.t),pt(x.w||'')]),columnStyles:{0:{cellWidth:17}}})}
-    if(S.worry.length){head('Abgelegte Gedanken');table({head:[['Datum','Gedanke','Veränderbar?','Nächster Schritt']],body:S.worry.map(x=>{const t=tsDt(x);return [t?dl(t)+' '+hm(t):'',pt(x.t||''),x.c?pt(WC[x.c]):'',pt((x.s||'')+(x.s&&x.dn?' (erledigt)':''))]}),columnStyles:{0:{cellWidth:22},2:{cellWidth:28}}})}
-    if(S.eatL.length){head('Esstagebuch');table({head:[['Datum','Zeit','Gegessen und getrunken','Wo','*','E/A','Situation, Gedanken, Gefühle']],
-      body:S.eatL.slice().sort((a,b)=>a.dt-b.dt||String(a.tm||'').localeCompare(String(b.tm||''))).map(x=>[dl(x.dt),x.tm||'',pt(x.f||''),pt(x.o||''),x.x?'*':'',x.e?'E/A':'',pt(x.k||'')]),
-      columnStyles:{0:{cellWidth:17},1:{cellWidth:12},4:{cellWidth:7,halign:'center'},5:{cellWidth:10,halign:'center'}}})}
+    if(S.worry.length){head('Abgelegte Sorgen');table({head:[['Datum','Gedanke','Veränderbar?','Nächster Schritt']],body:S.worry.map(x=>{const t=tsDt(x);return [t?dl(t)+' '+hm(t):'',pt(x.t||''),x.c?pt(WC[x.c]):'',pt((x.s||'')+(x.s&&x.dn?' (erledigt)':''))]}),columnStyles:{0:{cellWidth:22},2:{cellWidth:28}}})}
+    if(S.eatL.length){head('Esstagebuch');table({head:[['Datum','Zeit','Mahlzeit','Gegessen und getrunken','Gefühl vorher / nachher','Markierungen','Situation, vermieden']],body:S.eatL.slice().sort((a,b)=>a.dt-b.dt||String(a.tm||'').localeCompare(String(b.tm||''))).map(x=>{const ml=x.m?((meals().find(m=>m.id===x.m)||{}).n||''):'';return [dl(x.dt),x.tm||'',pt(ml+(x.st?' ('+EST[x.st]+')':'')),pt(x.f||''),pt([x.fb,x.fa].filter(Boolean).join(' / ')),pt([x.x?'*':'',x.lc?'Kontrollverlust':''].concat(cpOf(x).map(cpName)).filter(Boolean).join(', ')),pt([x.k,x.av?'vermieden: '+x.av:''].filter(Boolean).join(' · '))]}),columnStyles:{0:{cellWidth:16},1:{cellWidth:11},2:{cellWidth:22}}})}
     if(S.reviews.length){head('Wochenrückblick');table({head:[['Woche','Was hat mir gutgetan?','Was möchte ich anders machen?']],body:S.reviews.map(v=>['KW '+v.wk,pt(v.r.good||''),pt(v.r.change||'')]),columnStyles:{0:{cellWidth:17}}})}
   }
   // Fusszeile
@@ -1425,11 +1642,50 @@ async function exportPdf(){
 }
 
 /* Daten sichern (nur ausserhalb von Claude) */
+function lastBackup(){const v=+lsGet('wb1-lastbackup');return v>0?v:null}
+function hasLocalData(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('wb1:anon:2')===0)return true}}catch(e){}return false}
+function backupDue(){if(window.claude||!hasLocalData())return false;const l=lastBackup();return !l||Date.now()-l>30*864e5}
 function backupHTML(){
   if(window.claude)return '';
+  const l=lastBackup(),due=backupDue(),pin=!!pinData();
   return '<section class="card backup"><div><h2>Deine Daten</h2><p class="pnote">Alles bleibt auf diesem Gerät in diesem Browser. Es wird nichts an einen Server gesendet, und niemand sonst sieht deine Einträge. Sichere sie gelegentlich als Datei, zum Beispiel vor einem Gerätewechsel oder bevor du Browserdaten löschst.</p></div>'
+   +(due?'<p class="hint warn" style="margin:0">'+(l?'Deine letzte Sicherung ist über einen Monat her.':'Du hast deine Daten noch nie gesichert.')+' Sichere sie am besten jetzt.</p>':(l?'<p class="pnote">Letzte Sicherung: '+fmtDate(new Date(l))+'</p>':''))
    +'<div class="actions"><button class="btn" data-act="backup-export">Daten sichern</button><button class="btn" data-act="backup-import">Daten wiederherstellen</button><input type="file" id="backup-file" accept="application/json,.json" hidden></div>'
-   +'<p class="pnote" id="backup-msg" role="status">'+esc(state.backupMsg||'Beim Wiederherstellen werden Einträge der gleichen Wochen ersetzt.')+'</p></section>';
+   +'<p class="pnote" id="backup-msg" role="status">'+esc(state.backupMsg||'Beim Wiederherstellen werden Einträge der gleichen Wochen ersetzt.')+'</p>'
+   +'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">App-Sperre</h3><p class="pnote">'+(pin?'Die App ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die App mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div></section>';
+}
+const PINK='wb1-pin';
+function pinData(){try{return JSON.parse(lsGet(PINK)||'null')}catch(e){return null}}
+async function pinHash(pin,salt){
+  const str=salt+':'+pin;
+  try{if(window.crypto&&crypto.subtle&&window.TextEncoder){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
+  let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return 'f'+(h>>>0).toString(16);
+}
+function lockOn(){return !window.claude&&!!pinData()}
+function showLock(){
+  const L=$('#lock');if(!L)return;document.body.classList.add('locked');L.hidden=false;
+  L.innerHTML='<div class="lockscreen"><div class="lockbox"><h1 style="font-size:1.8rem">Selbstbeobachtung</h1><p class="pnote">Gib deine PIN ein, um fortzufahren.</p>'
+    +'<form id="lock-form" class="stack" style="gap:.6rem"><label class="sr" for="lock-in">PIN</label><input type="password" id="lock-in" inputmode="numeric" autocomplete="off" maxlength="8" style="text-align:center;font-size:1.4rem;letter-spacing:.3em"><button class="btn primary" type="submit">Entsperren</button></form>'
+    +'<p class="pnote" id="lock-msg" role="status"></p><button class="linkbtn" type="button" data-act="lock-forgot">PIN vergessen?</button>'
+    +'<div id="lock-reset" hidden class="stack" style="gap:.6rem"><p class="pnote">Ohne PIN lässt sich die Sperre nur aufheben, indem alle Einträge auf diesem Gerät gelöscht werden. Wenn du eine Sicherungsdatei hast, kannst du sie danach wiederherstellen.</p><button class="btn danger" type="button" data-act="lock-reset">Alle Daten löschen</button></div></div></div>';
+  setTimeout(()=>{const i=$('#lock-in');if(i)i.focus()},60);
+}
+function hideLock(){const L=$('#lock');if(L){L.hidden=true;L.innerHTML=''}document.body.classList.remove('locked')}
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')hiddenAt=Date.now();else if(lockOn()&&hiddenAt&&Date.now()-hiddenAt>5*60000&&!document.body.classList.contains('locked'))showLock()});
+function openPin(){
+  sh={type:'pin',fk:null};
+  showSheet(head('App-Sperre','PIN festlegen')+'<p class="pnote" style="margin:-.4rem 0 1rem">4 bis 8 Ziffern. Merk sie dir gut: Ohne PIN lässt sich die Sperre nur aufheben, indem alle Einträge auf diesem Gerät gelöscht werden.</p>'
+    +'<label class="fl" for="pin-a">Neue PIN</label><input type="password" id="pin-a" inputmode="numeric" maxlength="8" autocomplete="off">'
+    +'<label class="fl" for="pin-b" style="margin-top:.8rem">PIN wiederholen</label><input type="password" id="pin-b" inputmode="numeric" maxlength="8" autocomplete="off">'
+    +'<p class="pnote" id="pin-msg" role="status" style="margin-top:.6rem"></p><div class="actions" style="margin-top:1rem"><span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
+  $('#pin-a').focus();
+}
+async function savePin(){
+  const a=$('#pin-a').value.trim(),b=$('#pin-b').value.trim(),m=$('#pin-msg');
+  if(!/^\d{4,8}$/.test(a)){m.textContent='Bitte 4 bis 8 Ziffern eingeben.';return}
+  if(a!==b){m.textContent='Die beiden PINs stimmen nicht überein.';return}
+  const salt=Math.random().toString(36).slice(2,10);lsSet(PINK,JSON.stringify({s:salt,h:await pinHash(a,salt)}));hideSheet();render();
 }
 function backupMsg(t){state.backupMsg=t;const el=$('#backup-msg');if(el)el.textContent=t}
 function sumMsg(t){state.msg=t;const el=$('#sum-msg');if(el)el.textContent=t}
@@ -1457,7 +1713,7 @@ function go(v){
   if((location.hash||'').replace('#','')!==h){try{location.hash=h}catch(e){}}
   setView(v);
 }
-function setView(v){state.view=v;state.wDel=null;state.sumText=false;state.msg='';closeIfOpen();render();if(v==='sum'){loadPdfLibs().catch(()=>{});if(!state.loading)buildSum()}try{window.scrollTo(0,0)}catch(e){}}
+function setView(v){if(v==='home'&&!state.loading&&!isCurrentWeek())setTimeout(()=>changeWeek(mondayOf(new Date())),0);state.view=v;state.wDel=null;state.sumText=false;state.msg='';closeIfOpen();render();if(v==='sum'){loadPdfLibs().catch(()=>{});if(!state.loading)buildSum()}try{window.scrollTo(0,0)}catch(e){}}
 window.addEventListener('hashchange',()=>{const v=VIEWS[(location.hash||'').replace('#','')]||'home';if(v!==state.view)setView(v)});
 
 /* ---------- Sheet ---------- */
@@ -1469,24 +1725,26 @@ function closeAndFocus(){const fk=hideSheet();if(fk)focusFk(fk)}
 const head=(eyebrow,title)=>'<div class="phead"><div><p class="eyebrow">'+eyebrow+'</p><h2 id="sheet-title">'+title+'</h2></div><button class="iconbtn" data-act="sheet-close" aria-label="Schliessen">'+ICO.x+'</button></div>';
 const scaleHTML=(act,lbl)=>'<div class="fl" id="'+act+'-lbl">'+lbl+'</div><div class="scale" role="radiogroup" aria-labelledby="'+act+'-lbl">'+[0,1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" role="radio" aria-checked="false" data-act="'+act+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
 
-function openCell(d,s){
-  const e=state.data.plan[d+'_'+s];
+function openCell(d,k){
+  const defs=slotDefs(),idx=defs.findIndex(x=>x.k===String(k)),sl=defs[idx]||defs[0],e=cellGet(d,sl.k);
   let pl=0;
-  if(e){pl=e.pl?1:0}else{const st=new Date(dayDate(d));st.setHours(Math.min(6+s,20),0,0,0);pl=st>new Date()?1:0}
-  sh={type:'cell',d:d,s:s,m:e&&num(e.m)?e.m:null,f:e&&num(e.f)?e.f:null,e:e&&num(e.e)?e.e:null,pl:pl,dn:e&&e.dn?1:0,fk:'c:'+d+':'+s,fe:state.feOpen||!!(e&&(num(e.f)||num(e.e)))};
-  showSheet(head(DAYS[d]+', '+shortDate(d),SLOTS[s]+' Uhr')
+  if(e){pl=e.pl?1:0}else{const st=new Date(dayDate(d));st.setHours(sl.h,0,0,0);pl=st>new Date()?1:0}
+  sh={type:'cell',d:d,k:sl.k,idx:idx,m:e&&num(e.m)?e.m:null,f:e&&num(e.f)?e.f:null,e:e&&num(e.e)?e.e:null,pl:pl,dn:e&&e.dn?1:0,dif:e&&num(e.dif)?e.dif:null,dur:1,fk:'c:'+d+':'+sl.k,fe:state.feOpen||!!(e&&(num(e.f)||num(e.e)))};
+  showSheet(head(DAYS[d]+', '+shortDate(d),sl.l+' Uhr')
    +'<div class="fl" id="kind-lbl">Art des Eintrags</div>'
    +'<div class="seg kind" role="radiogroup" aria-labelledby="kind-lbl"><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="0">Schon passiert</button><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="1">Geplant</button></div>'
    +'<label class="fl" for="act-input" id="act-lbl">Was hast du gemacht?</label><input type="text" id="act-input" maxlength="80" autocomplete="off">'
    +'<div class="sugg" aria-label="Vorschläge">'+suggList().map(x=>'<button type="button" data-act="sheet-sug" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
-   +'<div id="plan-box"><button type="button" class="donebtn" data-act="sheet-done" aria-pressed="false"><i class="tick"></i><span></span></button></div>'
+   +(idx<defs.length-1?'<div class="fl" id="dur-lbl">Wie lange?</div><div class="wseg" role="radiogroup" aria-labelledby="dur-lbl" id="dur-seg">'+[1,2,3,4].filter(n=>idx+n<=defs.length).map(n=>'<button type="button" role="radio" aria-checked="'+(n===1)+'" data-act="sheet-dur" data-v="'+n+'">'+n+' Std.</button>').join('')+'</div><p class="pnote" style="margin:-.1rem 0 1.1rem">Längere Einträge werden in die folgenden leeren Felder übernommen.</p>':'')
+   +'<div id="plan-box"><div class="fl" id="dif-lbl">Wie schwierig wird das? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><div class="wseg" role="radiogroup" aria-labelledby="dif-lbl" style="margin-bottom:1rem">'+['leicht','mittel','schwierig'].map((l,i)=>'<button type="button" role="radio" aria-checked="false" data-act="sheet-dif" data-v="'+(i+1)+'">'+l+'</button>').join('')+'</div>'
+   +'<button type="button" class="donebtn" data-act="sheet-done" aria-pressed="false"><i class="tick"></i><span></span></button></div>'
    +'<div id="mood-block"><div class="fl" id="mood-lbl">Wie war deine Stimmung?</div>'
    +'<div class="moodpick" role="radiogroup" aria-labelledby="mood-lbl">'+MOODS.map(m=>'<button type="button" class="mp '+m.cls+'" role="radio" aria-checked="false" data-act="sheet-mood" data-v="'+m.v+'"><b>'+m.sym+'</b><span>'+m.short+'</span></button>').join('')+'</div>'
    +'<button type="button" class="disc" data-act="sheet-fe" aria-expanded="false" aria-controls="fe-body"><span style="color:var(--ink);font-weight:700;font-size:1rem">Freude und Erfolg bewerten</span><span>optional <i class="chev">'+ICO.r+'</i></span></button>'
    +'<div id="fe-body" hidden>'+scaleHTML('sheet-f','Freude')+'<div class="scale-ends"><span>0 = keine</span><span>10 = sehr viel</span></div>'
    +scaleHTML('sheet-e','Erfolg, etwas geschafft')+'<div class="scale-ends"><span>0 = keiner</span><span>10 = sehr viel</span></div></div></div>'
-   +'<div class="actions"><button type="button" class="btn danger" data-act="sheet-clear">Löschen</button><span class="sp"></span>'
-   +(s<SLOTS.length-1?'<button type="button" class="btn" data-act="sheet-savenext">Speichern, weiter</button>':'')
+   +'<div class="actions">'+(e?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span>'
+   +(idx<defs.length-1?'<button type="button" class="btn" data-act="sheet-savenext">Speichern, weiter</button>':'')
    +'<button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
   const inp=$('#act-input');inp.value=(e&&e.t)||'';paintKind();paintMood();paintFE();inp.focus();
 }
@@ -1495,6 +1753,8 @@ function paintKind(){
   $('#act-lbl').textContent=sh.pl?'Was hast du vor?':'Was hast du gemacht?';
   $('#act-input').placeholder=sh.pl?'z. B. Einkaufen, Sport, Anruf':'z. B. Arbeit, Spaziergang, Mittagessen';
   $('#plan-box').hidden=!sh.pl;
+  root.querySelectorAll('[data-act="sheet-dif"]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===sh.dif));
+  root.querySelectorAll('[data-act="sheet-dur"]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===sh.dur));
   const db=$('.donebtn');db.setAttribute('aria-pressed',sh.dn?'true':'false');db.lastChild.textContent=sh.dn?'Erledigt':'Noch offen, tippe zum Abhaken';
   $('#mood-block').hidden=!!(sh.pl&&!sh.dn);
 }
@@ -1505,15 +1765,18 @@ function paintFE(){
   root.querySelectorAll('[data-act="sheet-e"]').forEach(b=>{const on=+b.dataset.v===sh.e;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
 }
 function saveCell(next){
-  const t=$('#act-input').value.trim().slice(0,80),d=sh.d,s=sh.s,k=d+'_'+s,open=sh.pl&&!sh.dn;
-  if(!t&&(sh.pl||(sh.m==null&&sh.f==null&&sh.e==null)))delete state.data.plan[k];
-  else{const en={t:t,m:open?null:sh.m};if(!open){if(sh.f!=null)en.f=sh.f;if(sh.e!=null)en.e=sh.e}if(sh.pl){en.pl=1;en.dn=sh.dn?1:0}state.data.plan[k]=en}
+  const t=$('#act-input').value.trim().slice(0,80),d=sh.d,k=sh.k,open=sh.pl&&!sh.dn,defs=slotDefs();
+  let en=null;
+  if(!(!t&&(sh.pl||(sh.m==null&&sh.f==null&&sh.e==null)))){en={t:t,m:open?null:sh.m};if(!open){if(sh.f!=null)en.f=sh.f;if(sh.e!=null)en.e=sh.e}if(sh.pl){en.pl=1;en.dn=sh.dn?1:0;if(sh.dif)en.dif=sh.dif}}
+  cellSet(d,k,en);
+  if(en&&t&&sh.dur>1)for(let i=1;i<sh.dur;i++){const nx=defs[sh.idx+i];if(nx&&!cellGet(d,nx.k))cellSet(d,nx.k,clone(en))}
   scheduleSave();
-  if(next&&s<SLOTS.length-1){hideSheet();render();openCell(d,s+1)}else{const fk=hideSheet();render();if(fk)focusFk(fk)}
+  const nextIdx=sh.idx+Math.max(1,en&&t?sh.dur:1);
+  if(next&&nextIdx<defs.length){hideSheet();render();openCell(d,defs[nextIdx].k)}else{const fk=hideSheet();render();if(fk)focusFk(fk)}
 }
 function openSleep(d){
   const e=state.data.sleep[d]||{};
-  sh={type:'sleep',d:d,q:num(e.q)?e.q:null,h:num(e.h)?e.h:null,fk:'s:'+d,det:!!(e.bed||e.wake||e.up||num(e.sol)||num(e.aw)||num(e.waso))};
+  sh={type:'sleep',d:d,q:num(e.q)?e.q:null,h:num(e.h)?e.h:null,fk:'s:'+d,det:!!(e.bed||e.wake||e.up||num(e.sol)||num(e.aw)||num(e.waso)||num(e.nap)||num(e.alc)||e.caf||e.med)};
   const v=x=>x==null?'':esc(String(x));
   showSheet(head('Nacht auf '+DAYS[d]+', '+shortDate(d),'Wie hast du geschlafen?')
    +'<div class="fl" id="q-lbl">Schlafqualität</div>'
@@ -1529,7 +1792,9 @@ function openSleep(d){
    +'<label>Nachts wach, gesamt (Min.)<input type="number" id="s-waso" min="0" max="900" inputmode="numeric" value="'+v(e.waso)+'"></label>'
    +'<label>Endgültig aufgewacht<input type="time" id="s-wake" value="'+v(e.wake)+'"></label>'
    +'<label>Aufgestanden<input type="time" id="s-up" value="'+v(e.up)+'"></label>'
-   +'</div><p class="calc" id="s-calc" aria-live="polite"></p></div>'
+   +'<label>Nickerchen am Vortag (Min.)<input type="number" id="s-nap" min="0" max="600" inputmode="numeric" value="'+v(e.nap)+'"></label>'
+   +'<label>Alkohol am Vorabend (Getränke)<input type="number" id="s-alc" min="0" max="30" inputmode="numeric" value="'+v(e.alc)+'"></label>'
+   +'</div><label class="checkrow"><input type="checkbox" id="s-caf"'+(e.caf?' checked':'')+'> Koffein nach 14 Uhr am Vortag</label><label class="checkrow"><input type="checkbox" id="s-med"'+(e.med?' checked':'')+'> Schlafmittel genommen</label><p class="calc" id="s-calc" aria-live="polite"></p></div>'
    +'<div class="actions"><button type="button" class="btn danger" data-act="sheet-clear">Löschen</button><span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
   paintSleep();
   const first=root.querySelector('.qp');if(first)first.focus();
@@ -1537,7 +1802,8 @@ function openSleep(d){
 function readDet(){
   const g=id=>{const el=$('#'+id);return el?el.value.trim():''};
   const n=id=>{const x=g(id);if(x==='')return null;const v=Math.round(+x);return isNaN(v)||v<0?null:v};
-  return{bed:g('s-bed')||null,wake:g('s-wake')||null,up:g('s-up')||null,sol:n('s-sol'),aw:n('s-aw'),waso:n('s-waso')};
+  const c=id=>{const el=$('#'+id);return el&&el.checked?1:null};
+  return{bed:g('s-bed')||null,wake:g('s-wake')||null,up:g('s-up')||null,sol:n('s-sol'),aw:n('s-aw'),waso:n('s-waso'),nap:n('s-nap'),alc:n('s-alc'),caf:c('s-caf'),med:c('s-med')};
 }
 function paintSleep(){
   root.querySelectorAll('.qp').forEach(b=>{const on=+b.dataset.v===sh.q;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
@@ -1551,7 +1817,7 @@ function saveSleep(){
   const d=sh.d,det=readDet(),c=sleepCalc(det),e={};
   if(sh.q!=null)e.q=sh.q;
   if(c)e.h=Math.round(c.tst/60*100)/100;else if(sh.h!=null)e.h=sh.h;
-  ['bed','wake','up','sol','aw','waso'].forEach(k=>{if(det[k]!=null&&det[k]!=='')e[k]=det[k]});
+  ['bed','wake','up','sol','aw','waso','nap','alc','caf','med'].forEach(k=>{if(det[k]!=null&&det[k]!=='')e[k]=det[k]});
   if(Object.keys(e).length)state.data.sleep[d]=e;else delete state.data.sleep[d];
   scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
 }
@@ -1585,17 +1851,44 @@ function saveTen(){
   else{const e={};if(sh.v!=null)e.v=sh.v;if(n)e.n=n;if(s)e.s=s;const T=Object.assign({},tenOf(sh.d));T[sh.h]=e;state.data.ten[sh.d]=T}
   scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
 }
-function openEat(d,i){
-  const x=i!=null?eatOf(d)[i]:null,nw=new Date();
-  const tm=x?(x.tm||''):(isToday(d)?String(nw.getHours()).padStart(2,'0')+':'+String(nw.getMinutes()).padStart(2,'0'):'');
-  sh={type:'eat',d:d,i:i,fk:x?'f:'+d+':'+i:null};
-  showSheet(head(DAYS[d]+', '+shortDate(d),x?'Eintrag bearbeiten':'Neuer Eintrag')
-   +'<div class="sgrid" style="grid-template-columns:minmax(0,8rem) minmax(0,1fr)"><label>Uhrzeit<input type="time" id="e-tm" value="'+esc(tm)+'"></label><label>Wo?<input type="text" id="e-o" maxlength="60" autocomplete="off" placeholder="z. B. Küche, Arbeit" value="'+esc(x&&x.o||'')+'"></label></div>'
+const pad2=n=>String(n).padStart(2,'0');
+function openEat(d,i,mid){
+  let x=i!=null?eatOf(d)[i]:null;
+  if(mid&&!x){const j=eatOf(d).findIndex(z=>z.m===mid);if(j>-1){i=j;x=eatOf(d)[j]}}
+  const meal=mid?meals().find(m=>m.id===mid):null,planned=mid?((state.data.mplan[d]||{})[mid]||''):'';
+  const nw=new Date(),tm=x?(x.tm||''):(meal?meal.t:(isToday(d)?pad2(nw.getHours())+':'+pad2(nw.getMinutes()):''));
+  sh={type:'eat',d:d,i:i,m:mid||null,st:x&&x.st?x.st:null,cp:x?cpOf(x).slice():[],planned:planned,fk:mid?'fm:'+d+':'+mid:(x?'f:'+d+':'+i:null)};
+  const opt='<span style="font-weight:400;color:var(--muted)">(optional)</span>';
+  showSheet(head(DAYS[d]+', '+shortDate(d),meal?meal.n:(x?'Eintrag bearbeiten':'Neuer Eintrag'))
+   +(meal?(planned?'<p class="hint">Geplant: '+esc(planned)+'</p>':'')+'<div class="fl" id="est-lbl">Wie lief es?</div><div class="wseg" role="radiogroup" aria-labelledby="est-lbl" style="margin-bottom:1rem">'+Object.keys(EST).map(k=>'<button type="button" role="radio" aria-checked="false" data-act="eat-st" data-v="'+k+'">'+EST[k]+'</button>').join('')+'</div>':'')
+   +'<div id="eat-food"><div class="sgrid" style="grid-template-columns:minmax(0,8rem) minmax(0,1fr)"><label>Uhrzeit<input type="time" id="e-tm" value="'+esc(tm)+'"></label><label>Wo?<input type="text" id="e-o" maxlength="60" autocomplete="off" placeholder="z. B. Küche, Arbeit" value="'+esc(x&&x.o||'')+'"></label></div>'
    +'<label class="fl" for="e-f">Was hast du gegessen und getrunken?</label><textarea id="e-f" maxlength="400" placeholder="Beschreibe, was es war, ohne Kalorien oder Gramm.">'+esc(x&&x.f||'')+'</textarea>'
-   +'<div style="margin:1rem 0 .6rem"><label class="checkrow"><input type="checkbox" id="e-x"'+(x&&x.x?' checked':'')+'> Es hat sich nach zu viel angefühlt (*)</label><label class="checkrow"><input type="checkbox" id="e-e"'+(x&&x.e?' checked':'')+'> Erbrechen oder Abführmittel (E/A)</label></div>'
-   +'<label class="fl" for="e-k">Situation, Gedanken, Gefühle (optional)</label><textarea id="e-k" maxlength="400" placeholder="Was war los? Wie ging es dir vorher und nachher?">'+esc(x&&x.k||'')+'</textarea>'
+   +'<div class="sgrid" style="margin-top:1rem"><label>Gefühl vorher<input type="text" id="e-fb" maxlength="60" autocomplete="off" placeholder="z. B. angespannt" value="'+esc(x&&x.fb||'')+'"></label><label>Gefühl nachher<input type="text" id="e-fa" maxlength="60" autocomplete="off" placeholder="z. B. erleichtert" value="'+esc(x&&x.fa||'')+'"></label></div>'
+   +'<label class="checkrow"><input type="checkbox" id="e-x"'+(x&&x.x?' checked':'')+'> Es hat sich nach zu viel angefühlt (*)</label>'
+   +'<label class="checkrow"><input type="checkbox" id="e-lc"'+(x&&x.lc?' checked':'')+'> Ich hatte das Gefühl, die Kontrolle zu verlieren</label></div>'
+   +'<div class="fl" style="margin-top:.8rem">Hast du danach etwas zum Ausgleich gemacht? '+opt+'</div><div class="sugg dist">'+CP.map(c=>'<button type="button" data-act="eat-cp" data-v="'+c[0]+'" aria-pressed="false">'+c[1]+'</button>').join('')+'</div>'
+   +'<label class="fl" for="e-av">Was hast du bewusst nicht gegessen oder vermieden? '+opt+'</label><input type="text" id="e-av" maxlength="160" autocomplete="off" value="'+esc(x&&x.av||'')+'">'
+   +'<label class="fl" for="e-k" style="margin-top:1rem">Situation und Gedanken '+opt+'</label><textarea id="e-k" maxlength="400" placeholder="Was war los? Was ging dir durch den Kopf?">'+esc(x&&x.k||'')+'</textarea>'
    +'<div class="actions" style="margin-top:1.3rem">'+(x?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
-  const f=$('#e-f');if(f)f.focus();
+  paintEat();const f=$('#e-f');if(f&&!meal)f.focus();
+}
+function paintEat(){
+  root.querySelectorAll('[data-act="eat-st"]').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===sh.st));
+  root.querySelectorAll('[data-act="eat-cp"]').forEach(b=>b.setAttribute('aria-pressed',sh.cp.indexOf(b.dataset.v)>-1));
+  const fd=$('#eat-food');if(fd)fd.hidden=sh.st==='skip';
+}
+function openMealPlan(d){
+  const mp=state.data.mplan[d]||{};sh={type:'mplan',d:d,fk:null};
+  showSheet(head(DAYS[d]+', '+shortDate(d),'Essensplan')+'<p class="pnote" style="margin:-.4rem 0 1rem">Was möchtest du essen? Ohne Mengen oder Kalorien, alles optional.</p>'
+   +mealsOn().map(m=>'<label class="fl" for="mp-'+m.id+'">'+esc(m.n)+', '+esc(m.t)+'</label><input type="text" id="mp-'+m.id+'" maxlength="120" autocomplete="off" value="'+esc(mp[m.id]||'')+'" style="margin-bottom:.8rem">').join('')
+   +(d<6?'<label class="checkrow"><input type="checkbox" id="mp-all"> Auch für die folgenden Tage dieser Woche übernehmen</label>':'')
+   +'<div class="actions" style="margin-top:1rem"><span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
+}
+function saveMealPlan(){
+  const o={};mealsOn().forEach(m=>{const el=$('#mp-'+m.id),v=el?el.value.trim().slice(0,120):'';if(v)o[m.id]=v});
+  const all=$('#mp-all'),days=all&&all.checked?[0,1,2,3,4,5,6].filter(i=>i>=sh.d):[sh.d];
+  days.forEach(i=>{if(Object.keys(o).length)state.data.mplan[i]=clone(o);else delete state.data.mplan[i]});
+  scheduleSave();hideSheet();render();
 }
 function openThought(i){
   const x=i!=null?state.data.thought[i]:null;
@@ -1610,7 +1903,9 @@ function paintThought(){
   if(st===1)b+='<label class="fl" for="th-s">Was ist passiert?</label><textarea id="th-s" maxlength="500" placeholder="Wann, wo, mit wem? Beschreibe nur die Situation.">'+esc(x.s||'')+'</textarea>';
   if(st===2)b+='<label class="fl" for="th-g">Was ging dir durch den Kopf?</label><textarea id="th-g" maxlength="500" placeholder="z. B. «Ich mache sowieso alles falsch.»">'+esc(x.g||'')+'</textarea>'+sc('b1','Wie stark glaubst du diesen Gedanken? (in %)')
     +'<label class="fl" for="th-e" style="margin-top:1rem">Welches Gefühl hattest du?</label><input type="text" id="th-e" maxlength="60" autocomplete="off" placeholder="z. B. Traurigkeit, Angst, Ärger" value="'+esc(x.e||'')+'">'+sc('f1','Wie stark war das Gefühl? (0 bis 100)');
-  if(st===3)b+=(x.g?'<p class="hint">Dein Gedanke: «'+esc(x.g)+'»</p>':'')+'<label class="fl" for="th-c">Was spricht gegen den Gedanken?</label><textarea id="th-c" maxlength="600" placeholder="Welche Fakten passen nicht dazu? Was würdest du einer guten Freundin sagen?">'+esc(x.c||'')+'</textarea>'
+  if(st===3)b+=(x.g?'<p class="hint">Dein Gedanke: «'+esc(x.g)+'»</p>':'')+'<label class="fl" for="th-p">Was spricht für den Gedanken?</label><textarea id="th-p" maxlength="600" placeholder="Welche Fakten passen dazu?">'+esc(x.p||'')+'</textarea>'
+    +'<div class="fl" style="margin-top:1rem">Erkennst du eine Denkfalle? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><div class="sugg dist">'+DIST.map(d=>'<button type="button" data-act="th-dist" data-v="'+d[0]+'" aria-pressed="'+((x.d||[]).indexOf(d[0])>-1)+'" title="'+esc(d[2])+'">'+d[1]+'</button>').join('')+'</div><details class="info" style="margin:0 0 1rem;padding-top:.6rem"><summary>Was bedeuten die Denkfallen?</summary><ul>'+DIST.map(d=>'<li><strong>'+d[1]+':</strong> '+d[2]+'</li>').join('')+'</ul></details>'
+    +'<label class="fl" for="th-c">Was spricht gegen den Gedanken?</label><textarea id="th-c" maxlength="600" placeholder="Welche Fakten passen nicht dazu? Was würdest du einer guten Freundin sagen?">'+esc(x.c||'')+'</textarea>'
     +'<label class="fl" for="th-a" style="margin-top:1rem">Wie kannst du es auch sehen?</label><textarea id="th-a" maxlength="500" placeholder="Ein ausgewogener, realistischer Gedanke">'+esc(x.a||'')+'</textarea>';
   if(st===4)b+=(x.g?'<p class="hint">Dein erster Gedanke: «'+esc(x.g)+'»</p>':'')+sc('b2','Wie stark glaubst du ihn jetzt? (in %)')+sc('f2','Wie stark ist das Gefühl'+(x.e?' ('+esc(x.e)+')':'')+' jetzt?');
   $('#th-body').innerHTML=b;
@@ -1621,18 +1916,21 @@ function paintThought(){
 }
 function saveThought(){
   const x={},src=sh.x;
-  ['s','g','e','c','a'].forEach(k=>{const v=String(src[k]||'').trim();if(v)x[k]=v});
+  ['s','g','e','p','c','a'].forEach(k=>{const v=String(src[k]||'').trim();if(v)x[k]=v});
+  if(Array.isArray(src.d)&&src.d.length)x.d=src.d.slice();
   ['b1','f1','b2','f2'].forEach(k=>{if(num(src[k]))x[k]=src[k]});
   const a=state.data.thought.slice(),empty=!x.s&&!x.g&&!x.c&&!x.a;
   if(sh.i!=null){if(empty)a.splice(sh.i,1);else{x.ts=a[sh.i].ts;a[sh.i]=x}}else if(!empty){x.ts=new Date().toISOString();a.push(x)}
   state.data.thought=a;scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
 }
 function saveEat(){
-  const g=id=>$('#'+id).value.trim();
-  const x={tm:g('e-tm'),f:g('e-f').slice(0,400),o:g('e-o').slice(0,60),k:g('e-k').slice(0,400)};
-  if($('#e-x').checked)x.x=1;if($('#e-e').checked)x.e=1;
+  const g=id=>{const el=$('#'+id);return el?el.value.trim():''};
+  const skip=sh.st==='skip',x={tm:g('e-tm'),k:g('e-k').slice(0,400),av:g('e-av').slice(0,160)};
+  if(!skip){x.f=g('e-f').slice(0,400);x.o=g('e-o').slice(0,60);x.fb=g('e-fb').slice(0,60);x.fa=g('e-fa').slice(0,60);if($('#e-x').checked)x.x=1;if($('#e-lc').checked)x.lc=1}
+  if(sh.cp.length)x.cp=sh.cp.slice();
+  if(sh.m){x.m=sh.m;if(sh.st)x.st=sh.st}
   Object.keys(x).forEach(k=>{if(x[k]==='')delete x[k]});
-  const a=eatOf(sh.d).slice(),empty=!x.f&&!x.k&&!x.x&&!x.e;
+  const a=eatOf(sh.d).slice(),empty=!x.f&&!x.k&&!x.x&&!x.lc&&!x.cp&&!x.av&&!x.st;
   if(sh.i!=null){if(empty)a.splice(sh.i,1);else a[sh.i]=x}else if(!empty)a.push(x);
   setEat(sh.d,a);const fk=hideSheet();render();if(fk)focusFk(fk);
 }
@@ -1646,8 +1944,8 @@ const H={
   day:el=>{state.day=+el.dataset.d;render()},
   emoday:el=>{state.emoDay=+el.dataset.d;render()},
   week:el=>{const n=+el.dataset.n;changeWeek(n===0?mondayOf(new Date()):addDays(state.weekStart,7*n))},
-  cell:el=>openCell(+el.dataset.d,+el.dataset.s),
-  tick:el=>{const e=state.data.plan[el.dataset.d+'_'+el.dataset.s];if(!e)return;e.dn=e.dn?0:1;if(!e.dn){e.m=null;delete e.f;delete e.e}scheduleSave();render()},
+  cell:el=>openCell(+el.dataset.d,el.dataset.s),
+  tick:el=>{const e=cellGet(+el.dataset.d,el.dataset.s);if(!e)return;e.dn=e.dn?0:1;if(!e.dn){e.m=null;delete e.f;delete e.e}scheduleSave();render()},
   sleep:el=>openSleep(+el.dataset.d),
   emo:el=>{const d=+el.dataset.d,n=el.dataset.name,on=emoOf(d).indexOf(n)>-1,l=on?(levelOf(d,n)||1):0;setEmo(d,n,on?(l>=3?0:l+1):1)},
   emodot:el=>{const d=+el.dataset.d,n=el.dataset.name,on=emoOf(d).indexOf(n)>-1;if(on)setEmo(d,n,0);else{const a=emoOf(d).slice();a.push(n);state.data.emo[d]=a;scheduleSave();render()}},
@@ -1681,7 +1979,7 @@ const H={
     try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('wb1:anon:')===0)out.data[k]=localStorage.getItem(k)}}
     catch(e){backupMsg('Der Browser erlaubt hier keinen Zugriff auf den Speicher.');return}
     if(!Object.keys(out.data).length){backupMsg('Es gibt noch nichts zu sichern.');return}
-    const name='wochenbuch-'+out.exported.slice(0,10)+'.json';download(name,JSON.stringify(out),'application/json');backupMsg('Sicherung erstellt: '+name);
+    const name='wochenbuch-'+out.exported.slice(0,10)+'.json';download(name,JSON.stringify(out),'application/json');lsSet('wb1-lastbackup',String(Date.now()));backupMsg('Sicherung erstellt: '+name);
   },
   'backup-import':()=>{const f=$('#backup-file');if(f)f.click()},
   mod:el=>{const id=el.dataset.v,a=(state.mods||[]).slice(),i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);state.mods=MODS.map(m=>m.id).filter(x=>a.indexOf(x)>-1);state.modsEdit=true;scheduleSettings();render();focusFk('mod:'+id)},
@@ -1692,7 +1990,11 @@ const H={
   ten:el=>openTen(+el.dataset.d,+el.dataset.h),
   'ten-now':()=>{const d=todayIdx();if(d>=0)openTen(d,new Date().getHours())},
   'ten-night':()=>{state.tenNight=!state.tenNight;render()},
-  'eat-add':()=>openEat(state.eatDay,null),
+  'eat-add':()=>openEat(state.eatDay,null,null),
+  'eat-meal':el=>openEat(+el.dataset.d,null,el.dataset.id),
+  'eat-planedit':()=>openMealPlan(state.eatDay),
+  'eat-st':el=>{const v=el.dataset.v;sh.st=sh.st===v?null:v;const f=$('#e-f');if(sh.st==='ok'&&f&&!f.value.trim()&&sh.planned)f.value=sh.planned;paintEat()},
+  'eat-cp':el=>{const v=el.dataset.v,i=sh.cp.indexOf(v);if(i>-1)sh.cp.splice(i,1);else sh.cp.push(v);paintEat()},
   'eat-edit':el=>openEat(+el.dataset.d,+el.dataset.i),
   'sheet-tv':el=>{const v=+el.dataset.v;sh.v=sh.v===v?null:v;paintTen()},
   'sum-p':el=>{const v=el.dataset.v;if(v==='c'){const r=sumRange();state.sum.from=dstr(r.from);state.sum.to=dstr(r.to);state.sum.p='c'}else state.sum.p=+v;buildSum()},
@@ -1706,6 +2008,24 @@ const H={
   'kit-del':el=>{const g=el.dataset.g,a=(state.kit[g]||[]).slice();a.splice(+el.dataset.i,1);state.kit[g]=a;scheduleSettings();render()},
   'kit-sug':el=>{const g=el.dataset.g,v=el.dataset.v,a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render()},
   'plan-next':()=>{const nm=addDays(mondayOf(new Date()),7);if(state.weekStart<nm)changeWeek(nm)},
+  'sheet-dif':el=>{const v=+el.dataset.v;sh.dif=sh.dif===v?null:v;paintKind()},
+  'sheet-dur':el=>{sh.dur=+el.dataset.v;paintKind()},
+  'grid-mode':el=>{state.grid=Object.assign({},state.grid,{mode:el.dataset.v==='24'?'24':'day'});scheduleSettings();render()},
+  'th-dist':el=>{const v=el.dataset.v,a=(sh.x.d||[]).slice(),i=a.indexOf(v);if(i>-1)a.splice(i,1);else a.push(v);sh.x.d=a;el.setAttribute('aria-pressed',i<0?'true':'false')},
+  val:el=>{const v=el.dataset.v,o=Object.assign({},state.vals);if(o[v]!=null)delete o[v];else o[v]='';state.vals=o;scheduleSettings();render()},
+  'today-sleep':()=>openSleep(todayIdx()),
+  'today-plan':()=>{state.day=todayIdx();state.planView='day';go('plan')},
+  'today-emo':el=>{state.emoDay=+el.dataset.v;go('emo')},
+  'today-good':()=>{state.goodDay=todayIdx();go('good')},
+  'today-ten':()=>openTen(todayIdx(),new Date().getHours()),
+  'today-eat':el=>openEat(todayIdx(),null,el.dataset.v||null),
+  'today-worry':()=>go('worry'),
+  'today-backup':()=>{const b=$('.backup');if(b)b.scrollIntoView({behavior:'smooth'})},
+  'concern-close':()=>{lsSet('wb1-concern-'+dstr(today0()),'1');render()},
+  'pin-set':()=>openPin(),
+  'pin-off':()=>{try{localStorage.removeItem(PINK)}catch(e){}render()},
+  'lock-forgot':()=>{const r=$('#lock-reset');if(r)r.hidden=false},
+  'lock-reset':el=>{if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Wirklich alles löschen?';return}try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('wb1')===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()},
   'act-p':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.p=r.p===v?null:v;state.act[n]=r;scheduleSettings();render()},
   'act-f':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.f=r.f===v?null:v;state.act[n]=r;scheduleSettings();render()},
   'act-del':el=>{const n=el.dataset.n;state.actOwn=state.actOwn.filter(x=>x!==n);delete state.act[n];scheduleSettings();render()},
@@ -1718,10 +2038,10 @@ const H={
   'sheet-fe':()=>{sh.fe=!sh.fe;state.feOpen=sh.fe;lsSet('wb1-fe',sh.fe?'1':'0');paintFE()},
   'sheet-f':el=>{const v=+el.dataset.v;sh.f=sh.f===v?null:v;paintFE()},
   'sheet-e':el=>{const v=+el.dataset.v;sh.e=sh.e===v?null:v;paintFE()},
-  'sheet-save':()=>{({cell:()=>saveCell(false),sleep:saveSleep,ten:saveTen,eat:saveEat,thought:saveThought})[sh.type]()},
+  'sheet-save':()=>{({cell:()=>saveCell(false),sleep:saveSleep,ten:saveTen,eat:saveEat,thought:saveThought,mplan:saveMealPlan,pin:savePin})[sh.type]()},
   'sheet-savenext':()=>saveCell(true),
   'sheet-clear':()=>{
-    if(sh.type==='cell')delete state.data.plan[sh.d+'_'+sh.s];else if(sh.type==='sleep')delete state.data.sleep[sh.d];else if(sh.type==='ten')delTen(sh.d,sh.h);else if(sh.type==='eat'&&sh.i!=null){const a=eatOf(sh.d).slice();a.splice(sh.i,1);setEat(sh.d,a)}else if(sh.type==='thought'&&sh.i!=null){state.data.thought=state.data.thought.filter((_,j)=>j!==sh.i);sh.fk=null}
+    if(sh.type==='cell')cellSet(sh.d,sh.k,null);else if(sh.type==='sleep')delete state.data.sleep[sh.d];else if(sh.type==='ten')delTen(sh.d,sh.h);else if(sh.type==='eat'&&sh.i!=null){const a=eatOf(sh.d).slice();a.splice(sh.i,1);setEat(sh.d,a)}else if(sh.type==='thought'&&sh.i!=null){state.data.thought=state.data.thought.filter((_,j)=>j!==sh.i);sh.fk=null}
     scheduleSave();const fk=hideSheet();render();if(fk)focusFk(fk);
   },
   'sheet-q':el=>{const v=+el.dataset.v;sh.q=sh.q===v?null:v;paintSleep()},
@@ -1731,8 +2051,9 @@ const H={
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=H[el.dataset.act];if(f)f(el,e)});
 document.addEventListener('submit',e=>{
-  const kf=/^kit-form-([hmlp])$/.exec(e.target.id||'');
+  const kf=/^kit-form-([hmlpwfsr])$/.exec(e.target.id||'');
   if(kf){e.preventDefault();const g=kf[1],inp=$('#kit-in-'+g),v=(inp&&inp.value||'').trim().slice(0,80);if(!v)return;const a=(state.kit[g]||[]).slice();if(a.indexOf(v)<0)a.push(v);state.kit[g]=a;scheduleSettings();render();focusFk('kit-in-'+g);return}
+  if(e.target.id==='lock-form'){e.preventDefault();const p=pinData(),v=($('#lock-in').value||'').trim();if(!p){hideLock();return}pinHash(v,p.s).then(h=>{if(h===p.h){hideLock();render()}else{const m=$('#lock-msg');if(m)m.textContent='Diese PIN stimmt nicht.';const i=$('#lock-in');if(i){i.value='';i.focus()}}});return}
   if(e.target.id==='act-form'){e.preventDefault();const v=($('#act-in').value||'').trim().slice(0,60);if(!v)return;const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn);if(!all.some(x=>x.toLowerCase()===v.toLowerCase()))state.actOwn=state.actOwn.concat([v]);state.actOpen[ACTS.length]=true;scheduleSettings();render();focusFk('act-in');return}
   if(e.target.id!=='custom-form')return;e.preventDefault();
   const v=$('#custom-input').value.trim().slice(0,30);if(!v)return;
@@ -1752,7 +2073,8 @@ document.addEventListener('input',e=>{
     while(a.length<3)a.push({});a[i]=Object.assign({},a[i]);if(e.target.value.trim())a[i][k]=e.target.value;else delete a[i][k];
     if(a.some(x=>x&&(x.t||x.w)))state.data.good[d]=a;else delete state.data.good[d];scheduleSave();
   }
-  else if(/^th-[sgeca]$/.test(id)&&sh&&sh.type==='thought')sh.x[id.slice(3)]=e.target.value;
+  else if(/^th-[sgecap]$/.test(id)&&sh&&sh.type==='thought')sh.x[id.slice(3)]=e.target.value;
+  else if(e.target.dataset&&e.target.dataset.val!=null&&id&&id.indexOf('val-')===0){state.vals=Object.assign({},state.vals);state.vals[e.target.dataset.val]=e.target.value;scheduleSettings()}
   else if(id==='w-text')state.wDraft.t=e.target.value;
   else if(id==='w-step')state.wDraft.s=e.target.value;
   else if(sh&&sh.type==='sleep'&&/^s-/.test(id))paintSleep();
@@ -1760,6 +2082,10 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const id=e.target.id;
   if(id==='sum-from'||id==='sum-to'){if(e.target.value){state.sum[id==='sum-from'?'from':'to']=e.target.value;buildSum()}return}
+  if(id==='grid-start'){state.grid=Object.assign({},state.grid,{start:+e.target.value});scheduleSettings();render();return}
+  if(id==='w-time'){state.wt=e.target.value||'';scheduleSettings();render();return}
+  if(id==='eat-planon'){state.eatCfg=Object.assign({},state.eatCfg,{plan:e.target.checked});if(!state.eatCfg.meals)state.eatCfg.meals=clone(MEALS0);state.eatCfgOpen=true;scheduleSettings();render();return}
+  if(e.target.dataset&&e.target.dataset.mc!=null){const ms=clone(meals()),i=+e.target.dataset.mc,k=e.target.dataset.mk;if(k==='on')ms[i].on=e.target.checked?1:0;else if(e.target.value)ms[i].t=e.target.value;state.eatCfg=Object.assign({},state.eatCfg,{meals:ms});scheduleSettings();render();return}
   if(id==='sum-texts'){state.sumTexts=e.target.checked;state.sumText=false;render()}
   else if(id==='sum-notes'){state.sumNotes=e.target.checked;state.sumText=false;render();focusFk('')}
   else if(id==='sum-worry'){state.sumWorry=e.target.checked;state.sumText=false;render()}
@@ -1793,6 +2119,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- Start ---------- */
+if(lockOn())showLock();
 state.view=VIEWS[(location.hash||'').replace('#','')]||'home';
 render();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
