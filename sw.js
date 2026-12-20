@@ -1,5 +1,5 @@
 // Service Worker: macht die Seite offline nutzbar. Es werden nur Dateien dieser Seite zwischengespeichert.
-const CACHE = 'wochenbuch-v36';
+const CACHE = 'wochenbuch-v37';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/dm-sans-latin-400-normal.woff2', 'fonts/dm-sans-latin-500-normal.woff2', 'fonts/dm-sans-latin-700-normal.woff2',
   'fonts/bricolage-grotesque-latin-600-normal.woff2', 'fonts/bricolage-grotesque-latin-700-normal.woff2',

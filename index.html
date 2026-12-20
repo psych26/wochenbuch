@@ -96,6 +96,12 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spaci
 .status[data-k="pending"] i{background:var(--mn1-bg)}
 .status[data-k="error"] i,.status[data-k="none"] i{background:var(--mn2-bg)}
 .status[data-k="local"] i{background:var(--line-strong)}
+.weekbar .status[data-k="local"],.weekbar .status[data-k="saved"]{display:none}
+.psum{margin:.2rem 0 0;color:var(--muted);font-size:.95rem;display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.psum b{color:var(--ink)}
+.legendbox{margin:0 0 1rem;padding-top:0;border-top:0}
+.howto{margin:0 0 1rem;padding-top:0;border-top:0}
+.legendbox .legend{margin:.7rem 0 0}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(16px,3vw,28px);min-width:0}
 .stack{display:grid;gap:1.1rem}
@@ -764,7 +770,7 @@ function normalize(d){
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 const state={view:'home',planView:(window.innerWidth<760?'day':'week'),weekStart:mondayOf(new Date()),weekKey:'',day:0,emoDay:0,data:emptyData(),custom:[],customDraft:'',loading:true,st:'pending',
-  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')!=='0',sumTexts:false,sumEx:(()=>{try{return JSON.parse(lsGet('wb1-sumex')||'{}')||{}}catch(e){return {}}})(),sumDetail:lsGet('wb1-sumdetail')==='1',kit:{h:[],m:[],l:[],p:[],w:[],f:[],s:[],r:[]},act:{},actOwn:[],actOpen:{},grid:{mode:'day',start:6},wt:'',vals:{},eatCfg:{plan:false,meals:null}};
+  introSeen:lsGet('wb1-intro')==='1',feOpen:lsGet('wb1-fe')==='1',wDraft:{t:'',c:null,s:''},wSaved:false,wDel:null,sumWorry:false,sumNotes:false,sumText:false,msg:'',mods:null,modsEdit:false,sum:{p:7,from:'',to:''},sumData:null,sumBusy:false,tenDay:0,eatDay:0,goodDay:0,tenNight:false,tenHelp:lsGet('wb1-tenhelp')==='1'||(lsGet('wb1-tenhelp')!=='0'&&!used('ten')),sumTexts:false,sumEx:(()=>{try{return JSON.parse(lsGet('wb1-sumex')||'{}')||{}}catch(e){return {}}})(),sumDetail:lsGet('wb1-sumdetail')==='1',kit:{h:[],m:[],l:[],p:[],w:[],f:[],s:[],r:[]},act:{},actOwn:[],actOpen:{},grid:{mode:'day',start:6},wt:'',vals:{},eatCfg:{plan:false,meals:null}};
 state.weekKey=weekKeyOf(state.weekStart);state.day=defaultDay();state.emoDay=defaultEmoDay();state.tenDay=state.eatDay=state.goodDay=defaultDay();
 
 /* ---------- Speicher ---------- */
@@ -813,7 +819,17 @@ async function loadWeek(){
 }
 let saveTimer=null,dirty=false,dirtySet=false,chain=Promise.resolve();
 function introDone(){if(state.introSeen)return;state.introSeen=true;lsSet('wb1-intro','1')}
-function scheduleSave(){introDone();dirty=true;setStatus('pending');clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
+function usedGet(){try{return JSON.parse(lsGet('wb1-used')||'[]')}catch(e){return []}}
+function used(id){return usedGet().indexOf(id)>-1}
+function markUsed(){
+  const D=state.data||{},u=usedGet(),add=[],has=o=>o&&Object.keys(o).length>0;
+  if(has(D.plan))add.push('plan');if(D.emo&&Object.keys(D.emo).some(k=>(D.emo[k]||[]).length))add.push('emo');if(has(D.sleep))add.push('sleep');if(has(D.ten))add.push('ten');
+  if(has(D.eat))add.push('eat');if(has(D.good))add.push('good');if((D.thought||[]).length)add.push('thought');if((D.worry||[]).length)add.push('worry');
+  if(state.kit&&Object.keys(state.kit).some(k=>(state.kit[k]||[]).length))add.push('kit');
+  const n=add.filter(x=>u.indexOf(x)<0);if(n.length)lsSet('wb1-used',JSON.stringify(u.concat(n)));
+}
+function intro(id,t){return used(id)?'<details class="info howto"'+((state.howOpen||{})[state.view]?' open':'')+'><summary>So geht es</summary><p>'+t+'</p></details>':'<p class="intro">'+t+'</p>'}
+function scheduleSave(){introDone();setTimeout(markUsed,0);dirty=true;setStatus('pending');clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
 function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(saveTimer);saveTimer=setTimeout(flush,700)}
 function flush(){
   clearTimeout(saveTimer);
@@ -895,6 +911,7 @@ function weekLabel(){
   return{main:m,sub:'Kalenderwoche '+w}
 }
 function render(){
+  try{markUsed()}catch(e){}
   const sc=$('.gridscroll'),sl=sc?sc.scrollLeft:0;
   const ae=document.activeElement,fk=ae&&ae.dataset?ae.dataset.fk:null;
   app.classList.toggle('is-loading',state.loading);
@@ -1057,14 +1074,14 @@ function planHTML(){
    +'<li>Wähle Aktivitäten, die zu dem passen, was dir wichtig ist.</li>'
    +'<li>Ideen findest du oben unter «Ideen» in der Liste angenehmer Aktivitäten.</li></ul></details>';
   const mo=moodOf(moodAvg()),fe=feAvg(),pc=planCounts();
-  let h='<div class="stack">'+tips+'<div class="tiles">'
-   +(tips&&!mo?'':'<div class="tile"><span class="tl">Stimmung Ø</span><span class="tv">'+(mo?'<i class="mdot '+mo.cls+'"></i>'+mo.short:'–')+'</span><span class="ts">'+(mo?'über alle Einträge mit Stimmung':'Noch keine Stimmung erfasst')+'</span></div>');
-  if(fe.f!=null||fe.e!=null)h+='<div class="tile"><span class="tl">Freude / Erfolg Ø</span><span class="tv">'+(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+'</span><span class="ts">Skala 0 bis 10</span></div>';
-  if(pc.t)h+='<div class="tile"><span class="tl">Geplant</span><span class="tv">'+pc.dn+' erledigt</span><span class="ts">'+(pc.t-pc.dn?(pc.t-pc.dn)+' noch offen':'alles abgehakt')+'</span></div>';
-  h+='</div>';
-  h+='<section class="card"><div class="planhead"><div><h2>Aktivitäten</h2><p>Trage ein, was war, oder plane voraus und hake es später ab.</p></div>'
+  const ps=[];
+  if(mo)ps.push('<span><i class="mdot '+mo.cls+'"></i> Stimmung Ø <b>'+mo.short+'</b></span>');
+  if(fe.f!=null||fe.e!=null)ps.push('<span>Freude / Erfolg Ø <b>'+(fe.f!=null?fmt1(fe.f):'–')+' / '+(fe.e!=null?fmt1(fe.e):'–')+'</b></span>');
+  if(pc.t)ps.push('<span>Geplant: <b>'+pc.dn+' erledigt</b>'+(pc.t-pc.dn?', '+(pc.t-pc.dn)+' offen':'')+'</span>');
+  let h='<div class="stack">'+tips;
+  h+='<section class="card"><div class="planhead"><div><h2>Aktivitäten</h2>'+(ps.length?'<p class="psum">'+ps.join('')+'</p>':'')+'</div>'
    +'<div class="seg" role="group" aria-label="Ansicht"><button data-act="pview" data-v="week" aria-pressed="'+(state.planView==='week')+'">Woche</button><button data-act="pview" data-v="day" aria-pressed="'+(state.planView==='day')+'">Tag</button></div></div>'
-   +'<ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul>';
+   +(state.planView==='week'?'<details class="info legendbox"'+((state.legOpen??!used('plan'))?' open':'')+'><summary>Was bedeuten die Farben?</summary><ul class="legend" aria-label="Stimmungsskala">'+MOODS.map(m=>'<li><b class="'+m.cls+'">'+m.sym+'</b>'+m.short+'</li>').join('')+'<li><b class="lgp">○</b>geplant, zum Abhaken</li></ul></details>':'');
   h+=state.planView==='week'?weekGrid():dayView();
   h+='<details class="info gridcfg"'+(state.gridOpen?' open':'')+'><summary>Zeitraster anpassen, z. B. bei Schichtarbeit</summary><p>Standard ist 6 bis 24 Uhr. Mit dem 24-Stunden-Raster kannst du jede Stunde eintragen und wählen, wann dein Tag beginnt.</p>'
    +'<div class="wseg" role="radiogroup" aria-label="Zeitraster" style="margin-top:.7rem"><button type="button" role="radio" aria-checked="'+(state.grid.mode!=='24')+'" data-act="grid-mode" data-v="day">6 bis 24 Uhr</button><button type="button" role="radio" aria-checked="'+(state.grid.mode==='24')+'" data-act="grid-mode" data-v="24">24 Stunden</button></div>'
@@ -1135,11 +1152,12 @@ function chipHTML(name,cls,d){
 }
 function emoHTML(){
   const d=state.emoDay,D=state.data;
-  let h='<div class="stack"><section class="card"><p class="intro">Nimm dir am Abend 5 bis 10 Minuten und wähle die Gefühle, die du heute gespürt hast. Passt es abends nicht, geht es auch am nächsten Morgen für den Vortag.</p><div class="daypick" role="group" aria-label="Tag wählen">';
+  let h='<div class="stack"><section class="card">'+intro('emo','Nimm dir am Abend 5 bis 10 Minuten und wähle die Gefühle, die du heute gespürt hast. Passt es abends nicht, geht es auch am nächsten Morgen für den Vortag.')+'<div class="daypick" role="group" aria-label="Tag wählen">';
   for(let i=0;i<7;i++){const c=emoOf(i).length;h+='<button class="dp'+(isToday(i)?' today':'')+'" data-act="emoday" data-d="'+i+'" aria-pressed="'+(i===d)+'" aria-label="'+DAYS[i]+(c?', '+c+' Gefühle':'')+'"><span>'+DS[i]+'</span><b>'+dayDate(i).getDate()+'</b>'+(c?'<span class="badge">'+c+'</span>':'')+'</button>'}
   h+='</div>';
   if(todayIdx()===0&&d===0&&new Date().getHours()<MORNING_UNTIL)h+='<p style="margin:1rem 0 0"><button class="chipbtn" data-act="emo-lastsun">Gestern, Sonntag, nachtragen</button></p>';
   h+='<div class="group"><h3>'+(isToday(d)?'Heute':isYesterday(d)?'Gestern, '+DAYS[d]:DAYS[d])+': Was hast du gespürt?</h3><div class="lvkey" aria-label="So gibst du die Stärke an">'+[1,2,3].map(l=>'<span><span class="lv" aria-hidden="true">'+[1,2,3].map(i=>'<i'+(i<=l?' class="on"':'')+'></i>').join('')+'</span>'+l+'× tippen: '+LEVELS[l-1]+'</span>').join('')+'<span>4× tippen: entfernen</span></div></div>';
+  if(used('emo'))h=h.replace(/<div class="lvkey"[\s\S]*?<span>4× tippen: entfernen<\/span><\/div>/,'<p class="pnote" style="margin:.2rem 0 0">Mehrmals tippen = stärker, 4× = entfernen</p>');
   h+='<div class="group" style="margin-top:.4rem"><h3>Angenehme Gefühle</h3><div class="chips">'+POS.map(n=>chipHTML(n,'pos',d)).join('')+'</div></div>';
   h+='<div class="group"><h3>Unangenehme Gefühle</h3><div class="chips">'+NEG.map(n=>chipHTML(n,'neg',d)).join('')+'</div></div>';
   h+='<div class="group"><h3>Andere Gefühle</h3><div class="chips">'+state.custom.map(n=>'<span class="chipwrap">'+chipHTML(n,'oth',d)+'<button class="chipx" data-act="custom-del" data-name="'+esc(n)+'" aria-label="'+esc(n)+' aus der Liste entfernen">'+ICO.x+'</button></span>').join('')+'</div>'
@@ -1162,12 +1180,9 @@ function emoHTML(){
 function dotsHTML(q){let s='<span class="dots" aria-hidden="true">';for(let i=1;i<=5;i++)s+='<i'+(i<=q?' class="on"':'')+'></i>';return s+'</span>'}
 function sleepHTML(){
   const st=sleepStats();
-  let h='<div class="stack"><div class="tiles">'
-   +'<div class="tile"><span class="tl">Schlafdauer Ø</span><span class="tv">'+(st.min!=null?fmtHM(st.min):'–')+'</span><span class="ts">'+(st.n?st.n+' von 7 Nächten erfasst':'Noch keine Nacht erfasst')+'</span></div>'
-   +'<div class="tile"><span class="tl">Qualität Ø</span><span class="tv">'+(st.q!=null?SLEEPQ[Math.round(st.q)-1]:'–')+'</span><span class="ts">Skala sehr schlecht bis sehr gut</span></div>';
-  if(st.se!=null)h+='<div class="tile"><span class="tl">Schlafeffizienz Ø</span><span class="tv">'+Math.round(st.se)+' %</span><span class="ts">Schlafzeit geteilt durch Zeit im Bett</span></div>';
-  if(st.sol!=null)h+='<div class="tile"><span class="tl">Einschlafdauer Ø</span><span class="tv">'+Math.round(st.sol)+' Min.</span><span class="ts">bis zum Einschlafen</span></div>';
-  h+='</div><section class="card"><div class="planhead"><div><h2>Nächte</h2><p>Am besten morgens kurz nach dem Aufstehen eintragen. Für genaue Zeiten kannst du die Details aufklappen.</p></div></div><ul class="nights">';
+  const sp=[];if(st.min!=null)sp.push('<span>Schlaf Ø <b>'+fmtHM(st.min)+'</b></span>');if(st.q!=null)sp.push('<span>Qualität Ø <b>'+SLEEPQ[Math.round(st.q)-1]+'</b></span>');
+  if(st.se!=null)sp.push('<span title="Schlafzeit geteilt durch Zeit im Bett">Schlafeffizienz <b>'+Math.round(st.se)+' %</b></span>');if(st.sol!=null)sp.push('<span>Einschlafen Ø <b>'+Math.round(st.sol)+' Min.</b></span>');
+  let h='<div class="stack"><section class="card"><div class="planhead"><div><h2>Nächte</h2>'+(sp.length?'<p class="psum">'+sp.join('')+'</p>':'')+(used('sleep')?'':'<p>Am besten morgens kurz nach dem Aufstehen eintragen. Für genaue Zeiten kannst du die Details aufklappen.</p>')+'</div></div><ul class="nights">';
   for(let d=0;d<7;d++){
     const e=state.data.sleep[d],c=sleepCalc(e),mn=sleepMin(e);
     let r='';
@@ -1190,7 +1205,7 @@ function worryHTML(){
   }else if(state.wSaved){
     h+='<div class="calm" role="status"><b>Abgelegt.</b><p>Der Gedanke ist notiert und wartet hier auf dich. Für heute darfst du ihn loslassen und morgen wieder anschauen.</p><button class="btn" data-act="w-again">Noch etwas ablegen</button></div>';
   }else{
-    h+='<p class="intro">Kreisen die Gedanken? Schreib sie auf und leg sie für heute ab. Wenn du etwas daran ändern kannst, notiere einen kleinen nächsten Schritt für morgen. Viele finden es hilfreicher, das schon am frühen Abend zu machen und nicht erst im Bett.</p>'
+    h+=''+intro('worry','Kreisen die Gedanken? Schreib sie auf und leg sie für heute ab. Wenn du etwas daran ändern kannst, notiere einen kleinen nächsten Schritt für morgen. Viele finden es hilfreicher, das schon am frühen Abend zu machen und nicht erst im Bett.')+''
      +'<div class="wform"><label class="fl" for="w-text">Was geht dir durch den Kopf?</label><textarea id="w-text" maxlength="1200" placeholder="Schreib einfach auf, was da ist.">'+esc(dr.t)+'</textarea>'
      +'<div class="wq"><div class="fl" id="wc-lbl">Kann ich daran etwas ändern? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><div class="wseg" role="radiogroup" aria-labelledby="wc-lbl">'
      +Object.keys(WC).map(k=>'<button type="button" role="radio" aria-checked="'+(dr.c===k)+'" data-act="w-c" data-v="'+k+'">'+WC[k]+'</button>').join('')+'</div></div>'
@@ -1247,11 +1262,8 @@ function tenHTML(){
   const d=state.tenDay,t=tenOf(d),all=[];let hi=0;
   for(let i=0;i<7;i++){const x=tenOf(i);for(const h in x)if(num(x[h].v)){all.push(x[h].v);if(x[h].v>=70)hi++}}
   const avg=all.length?all.reduce((a,b)=>a+b,0)/all.length:null;
-  let h='<div class="stack"><div class="tiles">'
-   +'<div class="tile"><span class="tl">Spannung Ø</span><span class="tv">'+(avg!=null?Math.round(avg):'–')+'</span><span class="ts">'+(all.length?pl(all.length,'Eintrag','Einträge')+' diese Woche':'Noch nichts eingetragen')+'</span></div>'
-   +'<div class="tile"><span class="tl">Höchster Wert</span><span class="tv">'+(all.length?Math.max.apply(null,all):'–')+'</span><span class="ts">Skala 0 bis 100</span></div>'
-   +'<div class="tile"><span class="tl">Hohe Spannung</span><span class="tv">'+hi+'×</span><span class="ts">Einträge ab 70</span></div></div>';
-  h+='<section class="card"><p class="intro">Schätze mehrmals am Tag ein, wie hoch deine innere Anspannung gerade ist, am besten etwa stündlich. 0 heisst völlig entspannt, 100 die höchste Anspannung, die du dir vorstellen kannst.</p>';
+  let h='<div class="stack">';
+  h+='<section class="card">'+(all.length?'<p class="psum" style="margin:0 0 .8rem">'+['<span>Spannung Ø <b>'+Math.round(avg)+'</b></span>','<span>Höchster Wert <b>'+Math.max.apply(null,all)+'</b></span>','<span>Ab 70: <b>'+hi+'×</b></span>'].join('')+'</p>':'')+''+intro('ten','Schätze mehrmals am Tag ein, wie hoch deine innere Anspannung gerade ist, am besten etwa stündlich. 0 heisst völlig entspannt, 100 die höchste Anspannung, die du dir vorstellen kannst.')+'';
   h+=daypickHTML('tenday',d,i=>Object.keys(tenOf(i)).length);
   h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3>'+(isToday(d)?'<button class="btn ten" data-act="ten-now">Jetzt eintragen</button>':'')+'</div>';
   if(state.tenHelp)h+='<div class="helpbox" role="note"><div class="hbh"><b>Was bedeuten die Stufen?</b><button class="iconbtn sm" data-act="ten-help" aria-label="Erklärung schliessen">'+ICO.x+'</button></div><ul>'
@@ -1344,13 +1356,13 @@ function actHTML(){
   });
   return h+infoHTML('act')+'</section></div>';
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('thcfg'))state.thcfgOpen=d.open;if(d&&d.classList&&d.classList.contains('more'))state.dataOpen=d.open;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open;if(d&&d.classList&&d.classList.contains('distinfo'))state.distOpen=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('thcfg'))state.thcfgOpen=d.open;if(d&&d.classList&&d.classList.contains('more'))state.dataOpen=d.open;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open;if(d&&d.classList&&d.classList.contains('distinfo'))state.distOpen=d.open;if(d&&d.classList&&d.classList.contains('legendbox'))state.legOpen=d.open;if(d&&d.classList&&d.classList.contains('howto'))(state.howOpen=state.howOpen||{})[state.view]=d.open},true);
 
 /* Positives Tagebuch */
 const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
 function goodHTML(){
   const d=state.goodDay,a=state.data.good[d]||[];
-  let h='<div class="stack"><section class="card"><p class="intro">Schreib am Abend drei Dinge auf, die heute gut waren, auch ganz kleine. Wenn du magst, notiere dazu, wie es dazu kam oder was du selbst beigetragen hast.</p>';
+  let h='<div class="stack"><section class="card">'+intro('good','Schreib am Abend drei Dinge auf, die heute gut waren, auch ganz kleine. Wenn du magst, notiere dazu, wie es dazu kam oder was du selbst beigetragen hast.')+'';
   h+=daypickHTML('goodday',d,i=>goodOf(i).length);
   h+='<div class="dayhead" style="margin-top:1.3rem;margin-bottom:0"><h3>'+dayTitle(d)+'</h3></div>';
   for(let i=0;i<3;i++){const x=a[i]||{};
@@ -1366,7 +1378,7 @@ const DIST=[['sw','Schwarz-Weiss-Denken','alles oder nichts, ohne Zwischentöne'
 const distName=id=>{const x=DIST.find(d=>d[0]===id);return x?x[1]:id};
 function thoughtHTML(){
   const list=state.data.thought.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
-  let h='<div class="stack"><section class="card"><p class="intro">Wenn dich etwas stark belastet, halte fest: Was ist passiert, was ging dir durch den Kopf, und wie hast du dich gefühlt? Das Prüfen der Gedanken übst du am besten zuerst gemeinsam mit einer Fachperson.</p>';
+  let h='<div class="stack"><section class="card">'+intro('thought','Wenn dich etwas stark belastet, halte fest: Was ist passiert, was ging dir durch den Kopf, und wie hast du dich gefühlt? Das Prüfen der Gedanken übst du am besten zuerst gemeinsam mit einer Fachperson.')+'';
   h+=isCurrentWeek()?'<button class="btn thought" data-act="th-new">Neues Protokoll</button>':'<p class="pnote">Neue Protokolle legst du in der aktuellen Woche an.</p>';
   h+='<details class="info thcfg"'+(state.thcfgOpen||state.thFull?' open':'')+'><summary>Gedanken prüfen (Schritte 3 und 4)</summary><p>Im Prüfen-Schritt suchst du Belege für und gegen den Gedanken und eine ausgewogenere Sicht. Das ist anspruchsvoll. Schalte es ein, wenn du es schon geübt hast, zum Beispiel in der Therapie.</p><label class="checkrow" style="margin-top:.6rem"><input type="checkbox" id="th-full"'+(state.thFull?' checked':'')+'> Prüfen-Schritte verwenden</label></details>';
   h+=infoHTML('thought')+'</section>';
@@ -1393,7 +1405,7 @@ const KITG=[
 ];
 const KITPH={p:'z. B. Anna, 079 123 45 67',f:'z. B. Praxis, Telefonnummer',s:'Was ich tun kann',r:'z. B. meine Schwester, mein Hund, die Reise im Sommer',w:'Eigenes Warnzeichen'};
 function kitHTML(){
-  let h='<div class="stack"><section class="card"><p class="intro">Stell hier deinen persönlichen Plan zusammen, allein oder gemeinsam mit einer Fachperson: woran du merkst, dass es schwierig wird, was dir bei welcher Anspannung hilft und wen du erreichen kannst. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.</p><div class="kitgrid">';
+  let h='<div class="stack"><section class="card">'+intro('kit','Stell hier deinen persönlichen Plan zusammen, allein oder gemeinsam mit einer Fachperson: woran du merkst, dass es schwierig wird, was dir bei welcher Anspannung hilft und wen du erreichen kannst. Im schwierigen Moment musst du dann nicht lange überlegen. Die Spannungskurve zeigt dir die passenden Skills an.')+'<div class="kitgrid">';
   KITG.forEach(g=>{
     const list=state.kit[g[0]]||[],sug=g[5].filter(x=>list.indexOf(x)<0);
     h+='<div class="kitg"><h3>'+(g[3]?'<b class="zb '+g[3]+'">'+g[2]+'</b>':'')+g[1]+'</h3><p class="pnote">'+g[4]+'</p>'
@@ -1431,12 +1443,12 @@ function eatHTML(){
   const d=state.eatDay,P=state.eatCfg.plan,all=eatOf(d).map((x,i)=>({x:x,i:i}));
   const byT=(a,b)=>String(a.x.tm||'99:99').localeCompare(String(b.x.tm||'99:99'));
   const free=all.filter(o=>!o.x.m||!P).sort(byT);
-  let h='<div class="stack"><section class="card"><p class="intro">Trage möglichst direkt nach dem Essen oder Trinken ein, was du zu dir genommen hast, ohne Kalorien oder Gewicht. Notiere auch, wie es dir dabei ging.</p>';
+  let h='<div class="stack"><section class="card">'+intro('eat','Trage möglichst direkt nach dem Essen oder Trinken ein, was du zu dir genommen hast, ohne Kalorien oder Gewicht. Notiere auch, wie es dir dabei ging.')+'';
   h+=daypickHTML('eatday',d,i=>eatOf(i).length);
   h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3><button class="btn eat" data-act="eat-add">Eintrag hinzufügen</button></div>';
   if(P){
     const mp=state.data.mplan[d]||{};
-    h+='<div class="planhead" style="margin:0 0 .3rem"><h3 style="font-size:1.05rem">Essensplan</h3><button class="chipbtn" data-act="eat-planedit">Mahlzeiten planen</button></div><p class="pnote" style="margin:0 0 .6rem">Tippe nach jeder Mahlzeit an, wie es lief. Was du gegessen hast und wie es dir ging, ergänzt du mit einem Tipp auf die Mahlzeit.</p><ul class="meals">';
+    h+='<div class="planhead" style="margin:0 0 .3rem"><h3 style="font-size:1.05rem">Essensplan</h3><button class="chipbtn" data-act="eat-planedit">Mahlzeiten planen</button></div>'+(used('eat')?'':'<p class="pnote" style="margin:0 0 .6rem">Tippe nach jeder Mahlzeit an, wie es lief. Was du gegessen hast und wie es dir ging, ergänzt du mit einem Tipp auf die Mahlzeit.</p>')+'<ul class="meals">';
     mealsOn().forEach(m=>{const o=all.find(z=>z.x.m===m.id),x=o?o.x:null,st=x&&x.st?x.st:null;
       h+='<li class="mealrow'+(st?' st-'+st:'')+'"><button class="meal" data-act="eat-meal" data-d="'+d+'" data-id="'+m.id+'" data-fk="fm:'+d+':'+m.id+'" aria-label="'+esc(m.n+', Details eintragen')+'"><span class="mt">'+esc(x&&x.tm||m.t)+'</span><span class="mf"><b>'+esc(m.n)+'</b>'+(mp[m.id]?' · '+esc(mp[m.id]):'')+(x&&x.f&&x.f!==mp[m.id]?'\n'+esc(x.f):'')+'</span><span class="mm">'+(x?eatTags(x):'')+(x&&(x.fb||x.fa||x.k)?'<span>Details eingetragen</span>':'')+'</span></button>'
        +'<div class="qs" role="group" aria-label="'+esc(m.n)+': Wie lief es?">'+[['ok','wie geplant'],['diff','anders'],['skip','ausgelassen']].map(q=>'<button type="button" class="qsb" data-act="eat-qs" data-d="'+d+'" data-id="'+m.id+'" data-v="'+q[0]+'" aria-pressed="'+(st===q[0])+'">'+q[1]+'</button>').join('')+'</div></li>'});
