@@ -489,6 +489,7 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .invite{border:1.5px solid var(--accent);background:var(--accent-soft)}
 .a2hs{margin:.6rem 0 0;padding-left:1.3rem;display:grid;gap:.4rem}
 .a2h{font-size:1rem;margin:1rem 0 0}
+.a2hs.why{list-style:disc;margin-top:.35rem}
 .invite .actions{margin-top:.8rem}
 .qrbox{margin-top:1rem;width:min(240px,70vw);background:#fff;border-radius:12px;border:1px solid var(--line)}
 .qrbox svg{display:block;width:100%;height:auto}
@@ -990,7 +991,7 @@ function a2hsSteps(os){
   if(os==='android')return '<ol class="a2hs"><li>Öffne die Seite in Chrome.</li><li>Tippe oben rechts auf die drei Punkte ⋮.</li><li>Wähle «Zum Startbildschirm hinzufügen» oder «App installieren».</li><li>Bestätige mit «Hinzufügen» oder «Installieren».</li></ol>';
   return '<h3 class="a2h">iPhone und iPad</h3>'+a2hsSteps('ios')+'<h3 class="a2h">Android</h3>'+a2hsSteps('android')+'<p class="pnote">Am Computer kannst du die Seite in Chrome oder Edge über das Symbol rechts in der Adressleiste installieren oder einfach als Lesezeichen speichern.</p>';
 }
-function a2hsWhy(){return '<p style="margin:0">Dann öffnest du diese Seite mit einem Tipp, wie ein eigenes Programm mit eigenem Symbol, ohne Adressleiste und auch ohne Internet.'+(devOS()==='ios'?' Auf dem iPhone hat das noch einen wichtigen Vorteil: Safari löscht die Einträge dann nicht, wenn du die Seite länger nicht öffnest.':'')+'</p>'}
+function a2hsWhy(){return '<p style="margin:0">Das lohnt sich:</p><ul class="a2hs why"><li>Du öffnest die Seite mit einem Tipp, ohne sie suchen zu müssen.</li><li>Sie sieht aus wie ein eigenes Programm, ohne Adressleiste, und funktioniert auch ohne Internet.</li>'+(devOS()!=='android'?'<li>Deine Einträge sind sicherer: Safari löscht sie nicht, wenn du die Seite länger nicht öffnest.</li>':'')+'</ul>'}
 const IOSSEP='Auf dem iPhone werden die Einträge im Browser und auf dem Home-Bildschirm getrennt gespeichert.';
 function a2hsHTML(){
   const os=devOS();if(window.claude||os==='other')return '';
@@ -1027,7 +1028,7 @@ function homeHTML(){
     GROUPS.forEach(g=>{const ms=sel.filter(m=>g[1].indexOf(m.id)>-1);if(ms.length)h+='<div class="ghd">'+g[0]+'</div><div class="homegrid rows">'+ms.map(toolCard).join('')+'</div>'});
     sumCard='<div class="homegrid rows"><a class="tool row" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',24)+'</span><span class="tx"><b>Rückblick</b><small>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder PDF.</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a></div>';
   }
-  h+=crisisHTML()+sumCard+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p><p class="foot"><button class="linkbtn" data-act="a2hs-how">Auf den Home-Bildschirm legen</button></p><p class="foot"><button class="linkbtn" data-act="pro-link">Für Fachpersonen: Link mit ausgewählten Bereichen erstellen</button></p>';
+  h+=crisisHTML()+sumCard+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p><p class="foot"><button class="linkbtn" data-act="pro-link">Für Fachpersonen: Link mit ausgewählten Bereichen erstellen</button></p>';
   return h+'</div>';
 }
 
