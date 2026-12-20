@@ -564,7 +564,10 @@ input[type="time"]::-webkit-date-and-time-value,input[type="date"]::-webkit-date
 .qsb[aria-pressed="true"][data-v="ok"]{background:var(--eat);border-color:var(--eat);color:var(--eat-ink)}
 .qsb[aria-pressed="true"][data-v="diff"]{background:var(--m0-bg);border-color:var(--m0-bg);color:var(--m0-fg)}
 .qsb[aria-pressed="true"][data-v="skip"]{background:var(--neg-soft);border-color:var(--neg);color:var(--ink)}
-.printrow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:1rem}
+.paper{margin:2.2rem 0 0;padding:1.1rem 1.2rem;border:1.5px dashed var(--line-strong);border-radius:20px;display:grid;gap:.7rem}
+.paper h2{font-size:1.05rem;margin:0 0 .2rem}
+.paper .pnote{margin:0}
+.printrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
 .printrow .chipbtn{display:inline-flex;align-items:center;gap:.4rem}
 @media (max-width:520px){.qs{padding-left:1rem}}
 .sgrid input{height:3rem}
@@ -679,13 +682,13 @@ const INFO={
   eat:['Das Protokoll ist ein zentraler Teil der kognitiven Verhaltenstherapie bei Essstörungen. Es zeigt, wann und in welchen Situationen schwierige Momente entstehen, und hilft, ein regelmässiges Essmuster aufzubauen. Mit dem optionalen Essensplan übst du regelmässiges Essen. Trage möglichst direkt nach dem Essen ein, ohne Kalorien oder Gewicht. Am Anfang kann das ungewohnt oder unangenehm sein, das ist normal.','Fairburn (2008), Kognitive Verhaltenstherapie bei Essstörungen (CBT-E).'],
   worry:['Aufschreiben entlastet: Sorgen, die notiert sind und wenn möglich einen nächsten Schritt haben, kreisen abends weniger. In Studien schliefen Menschen nach einem solchen Aufschreiben schneller ein oder grübelten weniger. Am besten schon am frühen Abend, nicht erst im Bett.','Carney &amp; Waters (2006), Constructive Worry; Scullin et al. (2018).']
 };
-function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'+printRow(id)}
+function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
 const PRINTV={eat:[['diary','Esstagebuch'],['plan','Essensplan']],thought:[['short','Kurz, 2 Schritte'],['full','Ausführlich, 4 Schritte']]};
 function printRow(id){
   const ic=svg('<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>');
-  const vs=PRINTV[id];
-  if(!vs)return '<div class="printrow"><button class="chipbtn" data-act="print" data-v="'+id+'">'+ic+'Vorlage zum Ausdrucken</button><span class="pnote" id="print-msg-'+id+'">PDF zum Ausfüllen von Hand</span></div>';
-  return '<div class="printrow"><span class="pnote" style="width:100%;font-weight:700;color:var(--ink)">Vorlage zum Ausdrucken</span>'+vs.map(v=>'<button class="chipbtn" data-act="print" data-v="'+id+'" data-w="'+v[0]+'">'+ic+v[1]+'</button>').join('')+'<span class="pnote" id="print-msg-'+id+'" style="width:100%">PDF zum Ausfüllen von Hand</span></div>';
+  const vs=PRINTV[id]||[['',id==='act'?'Liste als PDF':'Vorlage als PDF']];
+  return '<section class="paper" aria-labelledby="paper-h"><div><h2 id="paper-h">Lieber auf Papier?</h2><p class="pnote">Eine leere Vorlage zum Ausdrucken und von Hand Ausfüllen. Sie erfasst dasselbe wie hier, deine Einträge sind nicht darin.</p></div>'
+    +'<div class="printrow">'+vs.map(v=>'<button class="chipbtn" data-act="print" data-v="'+id+'"'+(v[0]?' data-w="'+v[0]+'"':'')+'>'+ic+v[1]+'</button>').join('')+'</div><p class="pnote" id="print-msg-'+id+'" role="status" style="margin:0"></p></section>';
 }
 const MORNING_UNTIL=11;
 const VIEWS={'':'home',wochenplan:'plan',aktivitaeten:'act',emotionen:'emo',positiv:'good',protokoll:'thought',spannung:'ten',skills:'kit',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
@@ -875,7 +878,7 @@ function render(){
   app.classList.toggle('is-loading',state.loading);
   app.setAttribute('aria-busy',state.loading?'true':'false');
   const body={home:homeHTML,plan:planHTML,act:actHTML,emo:emoHTML,good:goodHTML,thought:thoughtHTML,ten:tenHTML,kit:kitHTML,sleep:sleepHTML,eat:eatHTML,worry:worryHTML,sum:sumHTML}[state.view]||homeHTML;
-  app.innerHTML=headerHTML()+body();
+  app.innerHTML=headerHTML()+body()+(FORMNAME[state.view]?printRow(state.view):'');
   const sc2=$('.gridscroll');if(sc2)sc2.scrollLeft=sl;
   if(fk)focusFk(fk);
 }
@@ -1841,85 +1844,108 @@ async function printForm(id,w){
 }
 function buildForm(id,w){
   const land=['plan','ten','sleep','eat'].indexOf(id)>-1,J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});
-  const W=land?297:210,H=land?210:297,M=12,C={ink:[23,40,43],mut:[88,112,115],acc:[35,123,118],line:[160,178,176],soft:[232,242,240]};
-  const top=(t,sub,field)=>{
-    doc.setFillColor(...C.acc);doc.rect(0,0,W,3,'F');
-    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...C.ink);doc.text(pt(t),M,13);
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pt('Name: ______________________'),W-M,10.5,{align:'right'});
-    if(field)doc.text(pt(field+': ______________________'),W-M,16,{align:'right'});
-    let y=19;if(sub){doc.setFontSize(8.3);doc.setTextColor(...C.mut);const ln=doc.splitTextToSize(pt(sub),W-2*M-(field?72:0));doc.text(ln,M,y);y+=ln.length*3.6}
-    return y+2;
-  };
-  const T=o=>{doc.autoTable(Object.assign({theme:'grid',margin:{left:M,right:M,top:12,bottom:12},
-    styles:{font:'helvetica',fontSize:8,textColor:C.ink,lineColor:C.line,lineWidth:.2,cellPadding:1.4,valign:'middle'},
-    headStyles:{fillColor:C.acc,textColor:255,fontStyle:'bold',halign:'center'}},o));return doc.lastAutoTable.finalY};
-  const sec=(t,n)=>[{content:pt(t),colSpan:n||8,styles:{fillColor:C.soft,fontStyle:'bold',textColor:C.ink}}];
+  const W=land?297:210,H=land?210:297,M=12,C={ink:[23,40,43],mut:[88,112,115],acc:[35,123,118],line:[150,170,168],head:[222,237,234],soft:[238,245,243],hint:[150,165,165]};
   const DL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  const top=(t,sub,field)=>{
+    doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(...C.ink);doc.text(pt(t),M,17);
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...C.ink);doc.setDrawColor(...C.ink);doc.setLineWidth(.25);
+    const fx=W-M-62;doc.text('Name',fx,12);doc.line(fx+14,12.6,W-M,12.6);
+    if(field){doc.text(pt(field),fx,19);doc.line(fx+(field.length>6?20:14),19.6,W-M,19.6)}
+    doc.setDrawColor(...C.acc);doc.setLineWidth(.6);doc.line(M,23,W-M,23);
+    let y=28;if(sub){doc.setFontSize(9.3);doc.setTextColor(...C.mut);const ln=doc.splitTextToSize(pt(sub),W-2*M);doc.text(ln,M,y);y+=ln.length*4.1}
+    return y+1;
+  };
+  const T=o=>{const dd=o.didDrawCell,st=Object.assign({},o.styles||{}),mh=st.minCellHeight;delete st.minCellHeight;
+    const base={font:'helvetica',fontSize:8.6,textColor:C.ink,lineColor:C.line,lineWidth:.2,cellPadding:1.5,valign:'middle'};
+    doc.autoTable(Object.assign({theme:'grid',margin:{left:M,right:M,top:14,bottom:15}},o,{styles:Object.assign(base,st),bodyStyles:mh?{minCellHeight:mh}:{},
+    headStyles:Object.assign({fillColor:C.head,textColor:C.ink,fontStyle:'bold',halign:'center',lineWidth:.2,lineColor:C.line},o.headStyles||{}),didDrawCell:d=>{
+      const r=d.cell.raw;if(d.section==='body'&&r&&r.box){doc.setDrawColor(...C.ink);doc.setLineWidth(.3);doc.rect(d.cell.x+1.8,d.cell.y+d.cell.height/2-1.7,3.4,3.4)}
+      if(dd)dd(d)}}));return doc.lastAutoTable.finalY};
+  const g=(t,st)=>({content:pt(t),styles:Object.assign({textColor:C.hint,fontSize:7.6,halign:'center'},st||{})});
+  const ex=t=>({content:pt(t),styles:{textColor:C.hint,fontStyle:'italic',fillColor:C.soft}});
+  const sec=(t,n)=>[{content:pt(t),colSpan:n||8,styles:{fillColor:C.soft,fontStyle:'bold',textColor:C.ink}}];
+  const eq=(first,n)=>{const cs={0:{cellWidth:first,fontStyle:'bold',halign:'left'}},cw=(W-2*M-first)/n;for(let i=1;i<=n;i++)cs[i]={cellWidth:cw};return cs};
+  const fit=(y,rows,max,min)=>Math.max(min||6,Math.min(max,(H-15-y)/rows-.2));
+  const SCALE5='1     2     3     4     5',MOOD5='--     -     +/-     +     ++',PCT='0    10    20    30    40    50    60    70    80    90    100';
   let y;
   if(id==='plan'){
-    y=top('Wochenplan','Trage pro Zeitfenster ein, was du gemacht hast, und bewerte deine Stimmung: ++ sehr gut, + gut, +/- mittel, - schlecht, -- sehr schlecht. Geplantes kannst du vorher eintragen und danach abhaken. Schlaf: 1 sehr schlecht bis 5 sehr gut.','Woche vom');
-    const sl=slotDefs(),rows=[['Schlaf (1–5)']].concat(sl.map(x=>[x.l+' Uhr']),[['Ø Stimmung']]),rh=Math.max(6,Math.min(11,(H-y-14)/(rows.length+1)));
-    T({startY:y,head:[['Zeit'].concat(DL)],body:rows.map(r=>[pt(r[0]),'','','','','','','']),styles:{minCellHeight:rh,fontSize:7.5},columnStyles:{0:{cellWidth:22,fontStyle:'bold'}}});
+    y=top('Wochenplan','Schreib in die breite Spalte, was du gemacht hast, und in die schmale, wie deine Stimmung war: ++ sehr gut, + gut, +/- mittel, - schlecht, -- sehr schlecht. Geplantes kannst du vorher eintragen und danach abhaken. Bei Schlaf und Stimmung am Abend kreist du einfach ein, was passt.','Woche vom');
+    const sl=slotDefs(),cw=(W-2*M-20)/7,cs={0:{cellWidth:20,fontStyle:'bold',halign:'left'}};for(let i=0;i<7;i++){cs[1+2*i]={cellWidth:cw-8};cs[2+2*i]={cellWidth:8}}
+    const full=t=>DL.map(()=>Object.assign(g(t),{colSpan:2}));
+    const body=[[{content:'Schlaf',styles:{fontStyle:'bold'}}].concat(full('schlecht  1  2  3  4  5  gut'))].concat(sl.map(x=>[x.l+' Uhr'].concat(Array(14).fill('')))).concat([[{content:pt('Stimmung am Abend'),styles:{fontStyle:'bold'}}].concat(full(MOOD5))]);
+    const head=[[{content:'',rowSpan:2}].concat(DL.map(d=>({content:d,colSpan:2}))),[].concat(...DL.map(()=>[{content:'Was?',styles:{fontSize:7,fontStyle:'normal'}},{content:'+/-',styles:{fontSize:7,fontStyle:'normal'}}]))];
+    T({startY:y,head:head,body:body,styles:{minCellHeight:fit(y+10,body.length,11),fontSize:7.8},columnStyles:cs});
   }else if(id==='emo'){
-    y=top('Emotionstagebuch','Kreuze jeden Abend an, welche Gefühle du im Lauf des Tages gespürt hast. Wenn du magst, schreib statt eines Kreuzes die Stärke hin: 1 leicht, 2 mittel, 3 stark.','Woche vom');
+    y=top('Emotionstagebuch','Mach jeden Abend ein Kreuz bei den Gefühlen, die du im Lauf des Tages gespürt hast. Wenn du magst, schreib statt eines Kreuzes die Stärke: 1 leicht, 2 mittel, 3 stark.','Woche vom');
     const body=[sec('Angenehme Gefühle')].concat(POS.map(n=>[n]),[sec('Unangenehme Gefühle')],NEG.map(n=>[n]),[sec('Andere Gefühle')],state.custom.map(n=>[n]),[[''],[''],['']]).map(r=>r[0]&&r[0].colSpan?r:[pt(r[0]),'','','','','','','']);
-    const fy=T({startY:y,head:[['Gefühl','Mo','Di','Mi','Do','Fr','Sa','So']],body:body,styles:{minCellHeight:Math.min(7,(H-y-20)/(body.length+1)),fontSize:8},columnStyles:{0:{cellWidth:48}}});
+    const fy=T({startY:y,head:[['Gefühl','Mo','Di','Mi','Do','Fr','Sa','So']],body:body,styles:{minCellHeight:fit(y+12,body.length+1,7.5,5.6),fontSize:8.4},columnStyles:Object.assign(eq(52,7),{0:{cellWidth:52}})});
     doc.setFontSize(7.5);doc.setTextColor(...C.mut);doc.text(pt('Nach dem Emotionstagebuch von Greenberg (2006).'),M,fy+4);
   }else if(id==='ten'){
-    y=top('Spannungskurve','Schätze etwa stündlich deine Anspannung ein, von 0 (völlig entspannt) bis 100 (maximal). 0–29 tief: Achtsamkeit · 30–69 mittel: Gefühle regulieren · 70–100 hoch: Stresstoleranz-Skills. Notiere, welchen Skill du eingesetzt hast.','Woche vom');
+    y=top('Spannungskurve','Schreib etwa jede Stunde auf, wie angespannt du bist: 0 völlig entspannt bis 100 maximal. Wenn du einen Skill eingesetzt hast, notiere ihn daneben. 0–29 tief: Achtsamkeit · 30–69 mittel: Gefühle regulieren · 70–100 hoch: Stresstoleranz-Skills.','Woche vom');
     const hrs=[];for(let h=6;h<24;h++)hrs.push(h);
-    const head=[[{content:'Uhrzeit',rowSpan:2}].concat(DL.map(d=>({content:d,colSpan:2}))),[].concat(...DL.map(()=>['Wert','Skill']))];
-    const sw=(W-2*M-16-7*11)/7,cs={0:{cellWidth:16,fontStyle:'bold'}};for(let i=0;i<7;i++){cs[1+2*i]={cellWidth:11};cs[2+2*i]={cellWidth:sw}}
-    T({startY:y,head:head,body:hrs.map(h=>[h+'–'+(h+1)].concat(Array(14).fill(''))),styles:{minCellHeight:Math.min(8.5,(H-y-20)/(hrs.length+2)),fontSize:7.2},headStyles:{fontSize:7},columnStyles:cs});
+    const head=[[{content:'Uhrzeit',rowSpan:2}].concat(DL.map(d=>({content:d,colSpan:2}))),[].concat(...DL.map(()=>[{content:'0–100',styles:{fontSize:7,fontStyle:'normal'}},{content:'Skill',styles:{fontSize:7,fontStyle:'normal'}}]))];
+    const sw=(W-2*M-16-7*12)/7,cs={0:{cellWidth:16,fontStyle:'bold'}};for(let i=0;i<7;i++){cs[1+2*i]={cellWidth:12};cs[2+2*i]={cellWidth:sw}}
+    T({startY:y,head:head,body:hrs.map(h=>[h+'–'+(h+1)].concat(Array(14).fill(''))),styles:{minCellHeight:fit(y+11,hrs.length,9),fontSize:7.6},columnStyles:cs});
   }else if(id==='sleep'){
-    y=top('Schlaftagebuch','Am besten jeden Morgen kurz nach dem Aufstehen ausfüllen. Schätze die Zeiten, schau in der Nacht nicht auf die Uhr. Nach dem Consensus Sleep Diary (Carney et al., 2012).','Woche vom');
-    const q=['Datum','Ins Bett gegangen, Licht aus um','Bis zum Einschlafen (Minuten)','Wie oft aufgewacht?','Nachts wach, gesamt (Minuten)','Endgültig aufgewacht um','Aufgestanden um','Schlafqualität (1 sehr schlecht bis 5 sehr gut)','Nickerchen am Vortag (Minuten)','Koffein nach 14 Uhr am Vortag (ja / nein)','Alkohol am Vorabend (Anzahl Getränke)','Schlafmittel genommen (ja / nein)','Bemerkungen'];
-    T({startY:y,head:[['Nacht auf ...'].concat(DL)],body:q.map(x=>[pt(x),'','','','','','','']),styles:{minCellHeight:Math.min(11,(H-y-14)/(q.length+1)),fontSize:7.8},columnStyles:{0:{cellWidth:62,fontStyle:'bold'}}});
+    y=top('Schlaftagebuch','Füll es am besten jeden Morgen kurz nach dem Aufstehen aus. Schätze die Zeiten, schau in der Nacht nicht auf die Uhr. Wo Auswahlmöglichkeiten stehen, kreist du ein, was passt.','Woche vom');
+    const rows=[['Datum',''],['Ins Bett gegangen um',':'],['Licht aus, versucht zu schlafen um',':'],['Bis zum Einschlafen, etwa (Minuten)',''],['Wie oft aufgewacht?',''],['Nachts wach, insgesamt etwa (Minuten)',''],['Endgültig aufgewacht um',':'],['Aufgestanden um',':'],['Wie hast du geschlafen?','schlecht 1 2 3 4 5 gut'],['Wie erholt fühlst du dich?','wenig 1 2 3 4 5 sehr'],['Nickerchen gestern (Minuten)',''],['Koffein nach 14 Uhr gestern','ja     nein'],['Alkohol gestern Abend (Gläser)',''],['Schlafmittel genommen','ja     nein'],['Bemerkungen','']];
+    const fy=T({startY:y,head:[['Nacht auf ...'].concat(DL)],body:rows.map(r=>[pt(r[0])].concat(DL.map(()=>r[1]?g(r[1]):''))),styles:{minCellHeight:fit(y+8,rows.length+1,10.5),fontSize:8.4},columnStyles:eq(64,7)});
+    doc.setFontSize(7.5);doc.setTextColor(...C.mut);doc.text(pt('Nach dem Consensus Sleep Diary (Carney et al., 2012).'),M,Math.min(fy+4,H-11));
   }else if(id==='eat'&&w==='plan'){
-    y=top('Essensplan','Notiere vorher, was geplant ist. Markiere nach dem Essen: + wie geplant, ~ anders, 0 ausgelassen. Regelmässig essen heisst meist drei Mahlzeiten und zwei bis drei Zwischenmahlzeiten am Tag.','Woche vom');
-    const ms=mealsOn();T({startY:y,head:[['Mahlzeit'].concat(DL)],body:ms.map(m=>[pt(m.n+'\n'+m.t),'','','','','','','']),styles:{minCellHeight:Math.min(24,(H-y-14)/(ms.length+1))},columnStyles:{0:{cellWidth:28,fontStyle:'bold'}}});
+    y=top('Essensplan','Schreib vorher in jedes Feld, was du geplant hast. Kreise nach dem Essen ein: + wie geplant, ~ anders gegessen, 0 ausgelassen. Regelmässig essen heisst meist drei Mahlzeiten und zwei bis drei Zwischenmahlzeiten am Tag.','Woche vom');
+    const ms=mealsOn(),rh=fit(y+8,ms.length,26);
+    T({startY:y,head:[['Mahlzeit'].concat(DL)],body:ms.map(m=>[{content:pt(m.n+'\n'+m.t),styles:{fontStyle:'bold',valign:'top'}}].concat(DL.map(()=>g('+      ~      0',{valign:'bottom',fontSize:8.6})))),styles:{minCellHeight:rh},columnStyles:eq(28,7)});
   }else if(id==='eat'){
-    y=top('Esstagebuch','Trage möglichst direkt nach dem Essen oder Trinken ein, was es war, ohne Kalorien oder Mengen in Gramm. * = es hat sich nach zu viel angefühlt · KV = Kontrollverlust · Ausgleich: E Erbrechen, A Abführ- oder Entwässerungsmittel, S Sport, F Fasten oder Auslassen.','Tag, Datum');
-    T({startY:y,head:[['Uhrzeit','Was hast du gegessen und getrunken?','Wo?','*','KV','Ausgleich','Gefühl vorher / nachher','Situation, Gedanken']],body:Array.from({length:13},()=>['','','','','','','','']),
-      styles:{minCellHeight:Math.min(11.5,(H-y-14)/14)},columnStyles:{0:{cellWidth:16},1:{cellWidth:70},2:{cellWidth:26},3:{cellWidth:8},4:{cellWidth:9},5:{cellWidth:21},6:{cellWidth:38}}});
+    y=top('Esstagebuch','Trag möglichst direkt nach dem Essen oder Trinken ein, was es war, ohne Kalorien oder Gramm. Kreuz an, wenn es sich nach zu viel angefühlt hat (zu viel) oder du die Kontrolle verloren hast (Kontrolle verloren). Hast du danach etwas zum Ausgleich gemacht, kreis ein: E Erbrechen, A Abführ- oder Entwässerungsmittel, S Sport, F Fasten oder Auslassen.','Tag, Datum');
+    const body=[[ex('12:30'),ex('Pasta mit Gemüse, Glas Wasser'),ex('Küche, allein'),ex(''),ex(''),ex(''),ex('gestresst'),ex('ruhiger'),ex('nach der Arbeit, wollte schnell fertig sein')]].concat(Array.from({length:11},()=>[g(':'),'','','','',g('E   A   S   F'),'','','']));
+    T({startY:y,head:[['Uhrzeit','Was hast du gegessen und getrunken?','Wo, mit wem?','zu viel','Kontrolle verloren','Ausgleich','Gefühl vorher','Gefühl nachher','Situation, Gedanken']],body:body,
+      styles:{minCellHeight:fit(y+12,body.length,12)},headStyles:{fontSize:7.8},columnStyles:{0:{cellWidth:15},1:{cellWidth:64},2:{cellWidth:28},3:{cellWidth:12},4:{cellWidth:16},5:{cellWidth:22},6:{cellWidth:25},7:{cellWidth:25}}});
   }else if(id==='thought'){
     const full=w?w==='full':state.thFull;
-    y=top('Gedankenprotokoll',full?'Halte fest, was passiert ist und was dir durch den Kopf ging. Prüfe den Gedanken danach in Ruhe und schätze ihn neu ein.':'Halte fest, was passiert ist, was dir durch den Kopf ging und wie du dich gefühlt hast. Das Prüfen der Gedanken übst du am besten zuerst mit einer Fachperson.','Datum');
-    const box=(l,h)=>[{content:pt(l),styles:{fontStyle:'bold',cellWidth:52}},{content:'',styles:{minCellHeight:h}}];
-    const one=[box('Situation: Was ist passiert? Wann, wo, mit wem?',24),box('Gedanke: Was ging mir durch den Kopf?',22),box('Wie stark glaube ich ihn? (0–100 %)',8),box('Gefühl',10),box('Wie stark? (0–100)',8)];
+    y=top('Gedankenprotokoll',full?'Halte fest, was passiert ist und was dir durch den Kopf ging. Prüfe den Gedanken danach in Ruhe und schätze ihn neu ein. Bei den Zahlen kreist du ein, was passt.':'Halte fest, was passiert ist, was dir durch den Kopf ging und wie du dich gefühlt hast. Bei den Zahlen kreist du ein, was passt. Das Prüfen der Gedanken übst du am besten zuerst mit einer Fachperson.','Datum');
+    const lab=t=>({content:pt(t),styles:{fontStyle:'bold',cellWidth:50}});
+    const box=(l,h)=>[lab(l),{content:'',styles:{minCellHeight:h}}];
+    const sc=l=>[lab(l),g(PCT+' %',{fontSize:8.2,minCellHeight:9})];
+    const feel=[lab('Gefühl (einkreisen oder ergänzen)'),g('Angst   Traurigkeit   Wut   Scham   Schuld   Enttäuschung   Einsamkeit\n\nanderes: ____________________________',{halign:'left',fontSize:8.4,minCellHeight:14})];
+    const one=(h1,h2)=>[box('Situation: Was ist passiert? Wann, wo, mit wem?',h1),box('Gedanke: Was ging mir durch den Kopf?',h2),sc('Wie stark glaube ich den Gedanken?'),feel,sc('Wie stark ist das Gefühl?')];
     if(full){
-      T({startY:y,body:one.concat([box('Was spricht für den Gedanken?',22),box('Was spricht dagegen? Was würde ich einer guten Freundin sagen?',22),box('Denkfallen (ankreuzen): '+DIST.map(d=>d[1]).join(', '),16),box('Wie kann ich es auch sehen? (ausgewogener Gedanke)',20),box('Wie stark glaube ich den ersten Gedanken jetzt? (0–100 %)',8),box('Wie stark ist das Gefühl jetzt? (0–100)',8)])});
+      const dist=[];for(let i=0;i<DIST.length;i+=2)dist.push([lab(i?'':'Denkfallen (ankreuzen)')].concat([DIST[i],DIST[i+1]].map(d=>d?{content:pt(d[1]),box:1,styles:{cellPadding:{left:7,top:1.5,bottom:1.5,right:1}}}:'')));
+      dist.forEach((r,i)=>{if(i===0)r[0]=Object.assign(r[0],{rowSpan:dist.length});else r.shift()});
+      y=T({startY:y,body:one(20,18).map(r=>[r[0],Object.assign(r[1],{colSpan:2})]).concat([box('Was spricht für den Gedanken?',18),box('Was spricht dagegen? Was würde ich einer guten Freundin sagen?',18)].map(r=>[r[0],Object.assign(r[1],{colSpan:2})]),dist,
+        [box('Wie kann ich es auch sehen? (ausgewogener Gedanke)',18),sc('Wie stark glaube ich den ersten Gedanken jetzt?'),sc('Wie stark ist das Gefühl jetzt?')].map(r=>[r[0],Object.assign(r[1],{colSpan:2})])),columnStyles:{0:{cellWidth:50}}});
     }else{
-      y=T({startY:y,body:[[{content:'Protokoll 1',colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(one)})+8;
-      T({startY:y,body:[[{content:'Protokoll 2  ·  Datum: ____________',colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(one)});
+      y=T({startY:y,body:[[{content:'Protokoll 1',colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(one(26,24)),columnStyles:{0:{cellWidth:50}}})+7;
+      T({startY:y,body:[[{content:'Protokoll 2  ·  Datum: ____________',colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(one(26,24)),columnStyles:{0:{cellWidth:50}}});
     }
   }else if(id==='worry'){
-    y=top('Sorgen ablegen','Schreib auf, was dir durch den Kopf geht, am besten am frühen Abend. Überlege: Kann ich daran etwas ändern? Wenn ja, notiere einen kleinen nächsten Schritt für morgen. Dann darfst du die Sorge für heute ablegen.'+(state.wt?' Meine Grübelzeit: '+state.wt+' Uhr.':''),'');
-    T({startY:y,head:[['Datum, Zeit','Was geht mir durch den Kopf?','Kann ich etwas ändern? (ja / nein / weiss nicht)','Nächster kleiner Schritt']],body:Array.from({length:10},()=>['','','','']),styles:{minCellHeight:Math.min(23,(H-y-14)/11)},columnStyles:{0:{cellWidth:22},1:{cellWidth:72},2:{cellWidth:30}}});
+    y=top('Sorgen ablegen','Schreib auf, was dir durch den Kopf geht, am besten am frühen Abend. Kreis ein, ob du daran etwas ändern kannst. Wenn ja, notiere einen kleinen nächsten Schritt für morgen. Dann darfst du die Sorge für heute ablegen.'+(state.wt?' Meine Grübelzeit: '+state.wt+' Uhr.':''),'');
+    const body=[[ex('Mo, 18 Uhr'),ex('Ob ich die Prüfung schaffe'),ex('ja'),ex('Morgen 30 Minuten Kapitel 3 lernen')]].concat(Array.from({length:8},()=>['','',g('ja      nein\n\nweiss nicht'),'']));
+    T({startY:y,head:[['Wann?','Was geht mir durch den Kopf?','Kann ich etwas ändern?','Nächster kleiner Schritt']],body:body,styles:{minCellHeight:fit(y+14,body.length,24)},columnStyles:{0:{cellWidth:24},1:{cellWidth:70},2:{cellWidth:28}}});
   }else if(id==='good'){
     y=top('Positives Tagebuch','Schreib jeden Abend drei Dinge auf, die heute gut waren, auch ganz kleine. Wenn du magst, notiere, wie es dazu kam oder was du selbst dazu beigetragen hast.','Woche vom');
     const body=[];DL.forEach(d=>{for(let i=0;i<3;i++)body.push((i===0?[{content:d,rowSpan:3,styles:{fontStyle:'bold',valign:'top'}}]:[]).concat([String(i+1),'','']))});
-    T({startY:y,head:[['Tag','','Was war gut?','Wie kam es dazu?']],body:body,styles:{minCellHeight:Math.min(11,(H-y-14)/22)},columnStyles:{0:{cellWidth:24},1:{cellWidth:7,halign:'center'},2:{cellWidth:85}}});
+    T({startY:y,head:[['Tag','','Was war gut?','Wie kam es dazu? (wenn du magst)']],body:body,styles:{minCellHeight:fit(y+8,22,11)},columnStyles:{0:{cellWidth:24},1:{cellWidth:7,halign:'center'},2:{cellWidth:85}}});
   }else if(id==='kit'){
     y=top('Skills und Krisenplan','Trag ein, woran du merkst, dass es schwierig wird, was dir hilft und wen du erreichen kannst. Bewahre den Plan an einem Ort auf, wo du ihn schnell findest.','');
     const body=[];
-    KITG.forEach(g=>{body.push(sec(g[1]+(g[2]?' ('+g[2]+')':''),1));const list=state.kit[g[0]]||[];list.forEach(x=>body.push([pt(x)]));for(let i=0;i<Math.max(2,4-list.length);i++)body.push([''])});
-    y=T({startY:y,body:body,styles:{minCellHeight:7.2,fontSize:8.5}})+6;
-    if(y>H-30){doc.addPage();y=20}
-    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text(pt('Wenn es dir sehr schlecht geht'),M,y);
-    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pt('144 Notruf, Sanität  ·  143 Die Dargebotene Hand, für Erwachsene  ·  147 Pro Juventute, für Kinder und Jugendliche'),M,y+5.5);
+    KITG.forEach(g2=>{body.push(sec(g2[1]+(g2[2]?' ('+g2[2]+')':''),1));const list=state.kit[g2[0]]||[];list.forEach(x=>body.push([pt(x)]));for(let i=0;i<Math.max(2,3-list.length);i++)body.push([''])});
+    y=T({startY:y,body:body,styles:{minCellHeight:7.4,fontSize:9}})+7;
+    if(y>H-32){doc.addPage();y=22}
+    doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...C.ink);doc.text(pt('Wenn es dir sehr schlecht geht'),M,y);
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.text(pt('144 Notruf, Sanität  ·  143 Die Dargebotene Hand, für Erwachsene  ·  147 Pro Juventute, für Kinder und Jugendliche'),M,y+5.5);
   }else if(id==='act'){
-    y=top('Liste angenehmer Aktivitäten','Kreuze an, wie angenehm du jede Aktivität findest (- unangenehm, 0 neutral, + angenehm, ++ sehr angenehm) und wie oft du sie in den letzten 30 Tagen gemacht hast. Ergänze eigene Aktivitäten unten. Was du mit ++ bewertest und selten machst, eignet sich gut zum Einplanen.','');
+    y=top('Liste angenehmer Aktivitäten','Mach pro Zeile zwei Kreuze: wie angenehm du die Aktivität findest und wie oft du sie in den letzten 30 Tagen gemacht hast. Ergänze eigene Aktivitäten unten. Was du sehr angenehm findest, aber selten machst, eignet sich gut zum Einplanen.','');
     const body=[];ACTS.forEach(c=>{body.push(sec(c[0]));c[1].forEach(n=>body.push([pt(n),'','','','','','','']))});
     body.push(sec('Eigene Aktivitäten'));state.actOwn.forEach(n=>body.push([pt(n),'','','','','','','']));for(let i=0;i<5;i++)body.push(['','','','','','','','']);
-    y=T({startY:y,head:[['Aktivität','-','0','+','++','gar nicht','1–6 Mal','7 Mal +']],body:body,styles:{minCellHeight:6.2,fontSize:7.8},columnStyles:{1:{cellWidth:9},2:{cellWidth:9},3:{cellWidth:9},4:{cellWidth:9},5:{cellWidth:16},6:{cellWidth:16},7:{cellWidth:16}}})+8;
-    if(y>H-60){doc.addPage();y=20}
+    const sh={fontSize:7,fontStyle:'normal'};
+    y=T({startY:y,head:[[{content:'Aktivität',rowSpan:2,styles:{halign:'left',valign:'bottom'}},{content:'Wie angenehm?',colSpan:4},{content:'Wie oft? (30 Tage)',colSpan:3}],[{content:'gar nicht',styles:sh},{content:'etwas',styles:sh},{content:'ziemlich',styles:sh},{content:'sehr',styles:sh},{content:'nie',styles:sh},{content:'1–6 Mal',styles:sh},{content:'7 Mal +',styles:sh}]],body:body,styles:{minCellHeight:6.4,fontSize:8.2},columnStyles:{1:{cellWidth:12},2:{cellWidth:12},3:{cellWidth:12},4:{cellWidth:12},5:{cellWidth:12},6:{cellWidth:13},7:{cellWidth:13}}})+8;
+    if(y>H-60){doc.addPage();y=22}
     doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...C.ink);doc.text(pt('Was ist mir wichtig?'),M,y);y+=3;
-    T({startY:y,head:[['Lebensbereich','Was möchte ich hier mehr tun?']],body:VALS.map(v=>[pt(v),pt((state.vals||{})[v]||'')]),styles:{minCellHeight:8},columnStyles:{0:{cellWidth:60}}});
+    T({startY:y,head:[['Lebensbereich','Was möchte ich hier mehr tun?']],body:VALS.map(v=>[pt(v),pt((state.vals||{})[v]||'')]),styles:{minCellHeight:9},columnStyles:{0:{cellWidth:60}}});
   }
   const n=doc.getNumberOfPages();
-  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mut);
-    doc.text(pt('Selbstbeobachtung · Vorlage zum Ausfüllen von Hand'),M,H-6);doc.text('Seite '+i+' von '+n,W-M,H-6,{align:'right'})}
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...C.mut);
+    doc.text(pt('Selbstbeobachtung · Vorlage zum Ausfüllen von Hand'),M,H-8);if(n>1)doc.text('Seite '+i+' von '+n,W-M,H-8,{align:'right'})}
   return doc.output('blob');
 }
 async function exportPdf(){
