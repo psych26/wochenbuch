@@ -991,14 +991,26 @@ function a2hsSteps(os){
   return '<h3 class="a2h">iPhone und iPad</h3>'+a2hsSteps('ios')+'<h3 class="a2h">Android</h3>'+a2hsSteps('android')+'<p class="pnote">Am Computer kannst du die Seite in Chrome oder Edge über das Symbol rechts in der Adressleiste installieren oder einfach als Lesezeichen speichern.</p>';
 }
 function a2hsWhy(){return '<p style="margin:0">Dann öffnest du diese Seite mit einem Tipp, wie ein eigenes Programm mit eigenem Symbol, ohne Adressleiste und auch ohne Internet.'+(devOS()==='ios'?' Auf dem iPhone hat das noch einen wichtigen Vorteil: Safari löscht die Einträge dann nicht, wenn du die Seite länger nicht öffnest.':'')+'</p>'}
+const IOSSEP='Auf dem iPhone werden die Einträge im Browser und auf dem Home-Bildschirm getrennt gespeichert.';
 function a2hsHTML(){
-  if(window.claude||isStandalone()||!state.introSeen||lsGet('wb1-a2hs')==='1')return '';
-  const os=devOS();if(os==='other')return '';
-  return '<section class="card a2hscard" aria-labelledby="a2hs-h"><h2 id="a2hs-h" style="font-size:1.15rem">Auf den Home-Bildschirm legen</h2>'+a2hsWhy()
-    +(os==='android'&&a2hsEvt?'':'<details class="info" style="margin-top:.7rem;padding-top:.6rem"><summary>So geht es</summary>'+a2hsSteps(os)+'</details>')
-    +'<div class="actions" style="margin-top:.8rem">'+(os==='android'&&a2hsEvt?'<button class="btn primary" data-act="a2hs-go">Jetzt hinzufügen</button>':'')+'<button class="btn" data-act="a2hs-hide">Nicht mehr anzeigen</button></div></section>';
+  const os=devOS();if(window.claude||os==='other')return '';
+  if(isStandalone()){
+    if(state.restoredOK)return '<section class="card a2hscard" role="status"><p style="margin:0"><b>Deine Einträge sind jetzt hier.</b> Ab jetzt trägst du am besten nur noch hier ein, nicht mehr im Browser.</p><div class="actions" style="margin-top:.8rem"><button class="btn" data-act="a2hs-ok">Verstanden</button></div></section>';
+    if(os!=='ios'||hasLocalData()||lsGet('wb1-a2hs-moved')==='1')return '';
+    return '<section class="card a2hscard" aria-labelledby="a2hs-h"><h2 id="a2hs-h" style="font-size:1.15rem">Schon Einträge im Browser gemacht?</h2><p style="margin:0">'+IOSSEP+' So holst du sie hierher:</p>'
+      +'<ol class="a2hs"><li>Öffne die Seite nochmals in Safari.</li><li>Tippe dort ganz unten auf «Deine Daten, Sicherung und Sperre», dann auf «Sichern» und «Daten sichern».</li><li>Komm hierher zurück, tippe auf «Daten wiederherstellen» und wähle die gesicherte Datei aus.</li></ol>'
+      +'<div class="actions" style="margin-top:.8rem"><button class="btn primary" data-act="backup-import">Daten wiederherstellen</button><button class="btn" data-act="a2hs-fresh">Ich fange hier neu an</button></div><p class="pnote" id="a2hs-msg" role="status" style="margin:.4rem 0 0"></p></section>';
+  }
+  if(lsGet('wb1-a2hs')==='1')return '';
+  const has=hasLocalData();
+  let h='<section class="card a2hscard" aria-labelledby="a2hs-h"><h2 id="a2hs-h" style="font-size:1.15rem">Auf den Home-Bildschirm legen</h2>'+a2hsWhy();
+  if(os==='ios'&&!has)h+='<p class="hint" style="margin:.7rem 0 0"><b>Am besten jetzt, bevor du etwas einträgst.</b> '+IOSSEP+'</p>'+a2hsSteps('ios');
+  else if(os==='ios')h+='<p class="hint" style="margin:.7rem 0 0">'+IOSSEP+' So nimmst du deine bisherigen Einträge mit:</p><ol class="a2hs"><li>Tippe hier auf «Daten sichern» und speichere die Datei.</li><li>Lege die Seite auf den Home-Bildschirm, wie unter «So geht es» beschrieben.</li><li>Öffne sie vom Home-Bildschirm aus und tippe dort auf «Daten wiederherstellen».</li></ol>'
+    +'<details class="info" style="margin-top:.7rem;padding-top:.6rem"><summary>So geht es</summary>'+a2hsSteps('ios')+'</details>';
+  else if(!a2hsEvt)h+='<details class="info" style="margin-top:.7rem;padding-top:.6rem"><summary>So geht es</summary>'+a2hsSteps(os)+'</details>';
+  return h+'<div class="actions" style="margin-top:.8rem">'+(os==='ios'&&has?'<button class="btn primary" data-act="backup-export">Daten sichern</button>':'')+(os==='android'&&a2hsEvt?'<button class="btn primary" data-act="a2hs-go">Jetzt hinzufügen</button>':'')+'<button class="btn" data-act="a2hs-hide">Nicht mehr anzeigen</button></div><p class="pnote" id="a2hs-msg" role="status" style="margin:.4rem 0 0"></p></section>';
 }
-function openA2hs(){sh={type:'a2hs'};showSheet(head('Auf den Home-Bildschirm legen','So geht es')+a2hsWhy()+(isStandalone()?'<p class="hint" style="margin-top:.8rem">Du nutzt die Seite bereits vom Home-Bildschirm aus.</p>':'')+'<div style="margin-top:.8rem">'+a2hsSteps(devOS())+'</div>')}
+function openA2hs(){sh={type:'a2hs'};showSheet(head('Auf den Home-Bildschirm legen','So geht es')+a2hsWhy()+(devOS()!=='android'?'<p class="hint" style="margin-top:.8rem">'+IOSSEP+' Bisherige Einträge nimmst du mit, indem du sie unter «Deine Daten» zuerst sicherst und auf dem Home-Bildschirm wiederherstellst.</p>':'')+(isStandalone()?'<p class="hint" style="margin-top:.8rem">Du nutzt die Seite bereits vom Home-Bildschirm aus.</p>':'')+'<div style="margin-top:.8rem">'+a2hsSteps(devOS())+'</div>')}
 function inviteHTML(){
   const v=state.invite;if(!v)return '';const nm=v.ids.map(id=>(MODS.find(m=>m.id===id)||{}).t).join(', ');
   if(v.done)return '<section class="card invite" role="status"><p style="margin:0"><b>Für dich eingeschaltet:</b> '+esc(nm)+'. Weitere Bereiche kannst du unten unter «Bereiche anpassen» jederzeit dazunehmen.</p><div class="actions"><button class="btn" data-act="invite-no">Verstanden</button></div></section>';
@@ -1010,7 +1022,7 @@ function homeHTML(){
   let h='<div class="stack">',sumCard='';
   if(!sel.length||state.modsEdit)h+=modsHTML();
   else{
-    h+=inviteHTML()+concernHTML()+todayHTML()+a2hsHTML();
+    h+=inviteHTML()+a2hsHTML()+concernHTML()+todayHTML();
     h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div>';
     GROUPS.forEach(g=>{const ms=sel.filter(m=>g[1].indexOf(m.id)>-1);if(ms.length)h+='<div class="ghd">'+g[0]+'</div><div class="homegrid rows">'+ms.map(toolCard).join('')+'</div>'});
     sumCard='<div class="homegrid rows"><a class="tool row" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',24)+'</span><span class="tx"><b>Rückblick</b><small>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder PDF.</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a></div>';
@@ -2143,7 +2155,7 @@ async function savePin(){
   if(a!==b){m.textContent='Die beiden PINs stimmen nicht überein.';return}
   const salt=Math.random().toString(36).slice(2,10);lsSet(PINK,JSON.stringify({s:salt,h:await pinHash(a,salt),n:a.length}));hideSheet();render();
 }
-function backupMsg(t){state.backupMsg=t;const el=$('#backup-msg');if(el)el.textContent=t}
+function backupMsg(t){state.backupMsg=t;const el=$('#backup-msg');if(el)el.textContent=t;const a=$('#a2hs-msg');if(a)a.textContent=t}
 function sumMsg(t){state.msg=t;const el=$('#sum-msg');if(el)el.textContent=t}
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 
@@ -2466,7 +2478,9 @@ const H={
     if(!Object.keys(out.data).length){backupMsg('Es gibt noch nichts zu sichern.');return}
     const name='wochenbuch-'+out.exported.slice(0,10)+'.json';download(name,JSON.stringify(out),'application/json');lsSet('wb1-lastbackup',String(Date.now()));backupMsg('Sicherung erstellt: '+name);
   },
-  'backup-import':()=>{const f=$('#backup-file');if(f)f.click()},
+  'backup-import':()=>{let f=$('#backup-file');if(!f){f=document.createElement('input');f.type='file';f.id='backup-file';f.accept='application/json,.json';f.hidden=true;document.body.appendChild(f)}f.click()},
+  'a2hs-ok':()=>{state.restoredOK=false;render()},
+  'a2hs-fresh':()=>{lsSet('wb1-a2hs-moved','1');render()},
   'invite-yes':()=>{state.mods=state.invite.ids.slice();state.invite=null;state.modsEdit=false;scheduleSettings();render()},
   'invite-no':()=>{state.invite=null;render()},
   'pro-link':()=>openProLink(),
@@ -2616,7 +2630,7 @@ document.addEventListener('change',e=>{
         await flush();let n=0;
         for(const k in o.data){if(k.indexOf('wb1:anon:')!==0||typeof o.data[k]!=='string')continue;JSON.parse(o.data[k]);localStorage.setItem(k,o.data[k]);n++}
         if(!n)throw 0;
-        await loadSettings();await loadWeek();state.loading=false;render();backupMsg('Sicherung wiederhergestellt.');
+        await loadSettings();await loadWeek();state.loading=false;state.restoredOK=true;render();backupMsg('Sicherung wiederhergestellt.');
       }catch(err){backupMsg('Diese Datei konnte nicht gelesen werden. Bitte eine Sicherungsdatei von «Selbstbeobachtung» wählen.')}
     };
     r.readAsText(f);e.target.value='';
