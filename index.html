@@ -673,8 +673,8 @@ const MOODS=[
   {v:-2,cls:'mn2',sym:'−−',long:'sehr schlechte Stimmung',short:'sehr schlecht'}
 ];
 const SLEEPQ=['sehr schlecht','schlecht','mittel','gut','sehr gut'];
-const POS=['Glück','Zufriedenheit','Stolz','Zuversicht','Begeisterung','Freude','Liebe','Dankbarkeit','Mitgefühl','Zuneigung','Ruhe','Interesse','Überraschung'];
-const NEG=['Angst','Panik','Schmerz','Traurigkeit','Einsamkeit','Hoffnungslosigkeit','Neid','Eifersucht','Schuld','Ohnmacht','Scham','Ärger','Ekel','Verachtung','Groll'];
+const POS=['Glück','Zufriedenheit','Stolz','Zuversicht','Begeisterung','Freude','Liebe','Dankbarkeit','Mitgefühl','Zuneigung','Ruhe','Entspannung','Interesse','Überraschung'];
+const NEG=['Angst','Panik','Innere Unruhe','Anspannung','Stress','Schmerz','Traurigkeit','Einsamkeit','Hoffnungslosigkeit','Neid','Eifersucht','Schuld','Ohnmacht','Scham','Ärger','Ekel','Verachtung','Groll'];
 const SUGG=['Arbeit oder Ausbildung','Essen','Haushalt','Freunde oder Familie','Handy oder Social Media','Fernsehen oder Netflix','Im Bett liegen','Unterwegs','Einkaufen','Bewegung oder Sport','Ausruhen','Aufstehen und Körperpflege','Schlafen'];
 const SUGGTODO=['Haushalt','Einkaufen','Wäsche waschen','Administratives erledigen','Bewegung oder Sport','Jemandem schreiben oder anrufen'];
 const LEVELS=['leicht','mittel','stark'];
@@ -789,7 +789,7 @@ async function loadSettings(){
   let s=null;
   if(store.mode==='cloud'){try{const sn=await store.db.doc(wpath('settings')).get();if(sn.exists)s=clone(sn.data())}catch(e){store.err=true}}
   if(!s)s=readLocal('settings');
-  state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'):[];
+  state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'&&!POS.concat(NEG).some(y=>y.toLowerCase()===x.trim().toLowerCase())):[];
   const k=s&&s.kit;state.kit={h:[],m:[],l:[],p:[],w:[],f:[],s:[],r:[]};if(k&&typeof k==='object')['h','m','l','p','w','f','s','r'].forEach(g=>{if(Array.isArray(k[g]))state.kit[g]=k[g].filter(x=>typeof x==='string')});
   const gr=s&&s.grid;state.grid={mode:gr&&gr.mode==='24'?'24':'day',start:gr&&num(gr.start)?gr.start:6};
   state.wt=s&&typeof s.wt==='string'?s.wt:'';
