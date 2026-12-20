@@ -987,31 +987,19 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();a2hsEvt=e;i
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const devOS=()=>{const u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'other'};
 function a2hsSteps(os){
-  if(os==='ios')return '<ol class="a2hs"><li>Öffne die Seite in Safari.</li><li>Tippe auf das Teilen-Symbol, das Quadrat mit dem Pfeil nach oben. Je nach Ansicht findest du es unter «…».</li><li>Wähle «Zum Home-Bildschirm». Falls du es nicht siehst, scrolle in der Liste etwas nach unten.</li><li>Tippe auf «Hinzufügen».</li></ol>';
-  if(os==='android')return '<ol class="a2hs"><li>Öffne die Seite in Chrome.</li><li>Tippe oben rechts auf die drei Punkte ⋮.</li><li>Wähle «Zum Startbildschirm hinzufügen» oder «App installieren».</li><li>Bestätige mit «Hinzufügen» oder «Installieren».</li></ol>';
-  return '<h3 class="a2h">iPhone und iPad</h3>'+a2hsSteps('ios')+'<h3 class="a2h">Android</h3>'+a2hsSteps('android')+'<p class="pnote">Am Computer kannst du die Seite in Chrome oder Edge über das Symbol rechts in der Adressleiste installieren oder einfach als Lesezeichen speichern.</p>';
+  if(os==='ios')return '<ol class="a2hs"><li>Tippe auf das Teilen-Symbol, das Quadrat mit Pfeil. Je nach Ansicht ist es unter «…».</li><li>Wähle «Zum Home-Bildschirm».</li><li>Tippe auf «Hinzufügen».</li></ol>';
+  if(os==='android')return '<ol class="a2hs"><li>Tippe oben rechts auf die drei Punkte ⋮.</li><li>Wähle «Zum Startbildschirm hinzufügen» oder «App installieren».</li><li>Bestätige.</li></ol>';
+  return '<h3 class="a2h">iPhone und iPad</h3>'+a2hsSteps('ios')+'<h3 class="a2h">Android</h3>'+a2hsSteps('android');
 }
-function a2hsWhy(){return '<p style="margin:0">Das lohnt sich:</p><ul class="a2hs why"><li>Du öffnest die Seite mit einem Tipp, ohne sie suchen zu müssen.</li><li>Sie sieht aus wie ein eigenes Programm, ohne Adressleiste, und funktioniert auch ohne Internet.</li>'+(devOS()!=='android'?'<li>Deine Einträge sind sicherer: Safari löscht sie nicht, wenn du die Seite länger nicht öffnest.</li>':'')+'</ul>'}
-const IOSSEP='Auf dem iPhone werden die Einträge im Browser und auf dem Home-Bildschirm getrennt gespeichert.';
+function a2hsWhy(){return '<p style="margin:0">So öffnest du die Seite mit einem Tipp'+(devOS()!=='android'?', und deine Einträge bleiben sicher gespeichert.':', wie ein eigenes Programm.')+'</p>'}
 function a2hsHTML(){
-  const os=devOS();if(window.claude||os==='other')return '';
-  if(isStandalone()){
-    if(state.restoredOK)return '<section class="card a2hscard" role="status"><p style="margin:0"><b>Deine Einträge sind jetzt hier.</b> Ab jetzt trägst du am besten nur noch hier ein, nicht mehr im Browser.</p><div class="actions" style="margin-top:.8rem"><button class="btn" data-act="a2hs-ok">Verstanden</button></div></section>';
-    if(os!=='ios'||hasLocalData()||lsGet('wb1-a2hs-moved')==='1')return '';
-    return '<section class="card a2hscard" aria-labelledby="a2hs-h"><h2 id="a2hs-h" style="font-size:1.15rem">Schon Einträge im Browser gemacht?</h2><p style="margin:0">'+IOSSEP+' So holst du sie hierher:</p>'
-      +'<ol class="a2hs"><li>Öffne die Seite nochmals in Safari.</li><li>Tippe dort ganz unten auf «Deine Daten, Sicherung und Sperre», dann auf «Sichern» und «Daten sichern».</li><li>Komm hierher zurück, tippe auf «Daten wiederherstellen» und wähle die gesicherte Datei aus.</li></ol>'
-      +'<div class="actions" style="margin-top:.8rem"><button class="btn primary" data-act="backup-import">Daten wiederherstellen</button><button class="btn" data-act="a2hs-fresh">Ich fange hier neu an</button></div><p class="pnote" id="a2hs-msg" role="status" style="margin:.4rem 0 0"></p></section>';
-  }
-  if(lsGet('wb1-a2hs')==='1')return '';
-  const has=hasLocalData();
+  const os=devOS();if(window.claude||os==='other'||isStandalone()||lsGet('wb1-a2hs')==='1')return '';
   let h='<section class="card a2hscard" aria-labelledby="a2hs-h"><h2 id="a2hs-h" style="font-size:1.15rem">Auf den Home-Bildschirm legen</h2>'+a2hsWhy();
-  if(os==='ios'&&!has)h+='<p class="hint" style="margin:.7rem 0 0"><b>Am besten jetzt, bevor du etwas einträgst.</b> '+IOSSEP+'</p>'+a2hsSteps('ios');
-  else if(os==='ios')h+='<p class="hint" style="margin:.7rem 0 0">'+IOSSEP+' So nimmst du deine bisherigen Einträge mit:</p><ol class="a2hs"><li>Tippe hier auf «Daten sichern» und speichere die Datei.</li><li>Lege die Seite auf den Home-Bildschirm, wie unter «So geht es» beschrieben.</li><li>Öffne sie vom Home-Bildschirm aus und tippe dort auf «Daten wiederherstellen».</li></ol>'
-    +'<details class="info" style="margin-top:.7rem;padding-top:.6rem"><summary>So geht es</summary>'+a2hsSteps('ios')+'</details>';
-  else if(!a2hsEvt)h+='<details class="info" style="margin-top:.7rem;padding-top:.6rem"><summary>So geht es</summary>'+a2hsSteps(os)+'</details>';
-  return h+'<div class="actions" style="margin-top:.8rem">'+(os==='ios'&&has?'<button class="btn primary" data-act="backup-export">Daten sichern</button>':'')+(os==='android'&&a2hsEvt?'<button class="btn primary" data-act="a2hs-go">Jetzt hinzufügen</button>':'')+'<button class="btn" data-act="a2hs-hide">Nicht mehr anzeigen</button></div><p class="pnote" id="a2hs-msg" role="status" style="margin:.4rem 0 0"></p></section>';
+  if(os==='ios')h+=hasLocalData()?'<p class="pnote" style="margin:.4rem 0 0">Einträge, die du schon hier gemacht hast, erscheinen dort nicht.</p>':'<p class="pnote" style="margin:.4rem 0 0">Am besten jetzt, bevor du etwas einträgst.</p>';
+  if(!(os==='android'&&a2hsEvt))h+=a2hsSteps(os);
+  return h+'<div class="actions" style="margin-top:.8rem">'+(os==='android'&&a2hsEvt?'<button class="btn primary" data-act="a2hs-go">Jetzt hinzufügen</button>':'')+'<button class="btn" data-act="a2hs-hide">Nicht mehr anzeigen</button></div></section>';
 }
-function openA2hs(){sh={type:'a2hs'};showSheet(head('Auf den Home-Bildschirm legen','So geht es')+a2hsWhy()+(devOS()!=='android'?'<p class="hint" style="margin-top:.8rem">'+IOSSEP+' Bisherige Einträge nimmst du mit, indem du sie unter «Deine Daten» zuerst sicherst und auf dem Home-Bildschirm wiederherstellst.</p>':'')+(isStandalone()?'<p class="hint" style="margin-top:.8rem">Du nutzt die Seite bereits vom Home-Bildschirm aus.</p>':'')+'<div style="margin-top:.8rem">'+a2hsSteps(devOS())+'</div>')}
+function openA2hs(){sh={type:'a2hs'};showSheet(head('Auf den Home-Bildschirm legen','So geht es')+a2hsWhy()+'<div style="margin-top:.6rem">'+a2hsSteps(devOS())+'</div>')}
 function inviteHTML(){
   const v=state.invite;if(!v)return '';const nm=v.ids.map(id=>(MODS.find(m=>m.id===id)||{}).t).join(', ');
   if(v.done)return '<section class="card invite" role="status"><p style="margin:0"><b>Für dich eingeschaltet:</b> '+esc(nm)+'. Weitere Bereiche kannst du unten unter «Bereiche anpassen» jederzeit dazunehmen.</p><div class="actions"><button class="btn" data-act="invite-no">Verstanden</button></div></section>';
