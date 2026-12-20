@@ -1,5 +1,5 @@
 // Service Worker: macht die Seite offline nutzbar. Es werden nur Dateien dieser Seite zwischengespeichert.
-const CACHE = 'wochenbuch-v23';
+const CACHE = 'wochenbuch-v24';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/dm-sans-latin-400-normal.woff2', 'fonts/dm-sans-latin-500-normal.woff2', 'fonts/dm-sans-latin-700-normal.woff2',
   'fonts/bricolage-grotesque-latin-600-normal.woff2', 'fonts/bricolage-grotesque-latin-700-normal.woff2',
@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   const html = req.mode === 'navigate' || /\/$|\.html$/.test(new URL(req.url).pathname);
   if (html) {
-    e.respondWith(caches.open(CACHE).then(c => fetch(req).then(r => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => c.match(req, { ignoreSearch: true }).then(h => h || c.match('./')))));
+    e.respondWith(caches.open(CACHE).then(c => fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => { if (r && r.ok) c.put(req, r.clone()); return r; }).catch(() => c.match(req, { ignoreSearch: true }).then(h => h || c.match('./')))));
     return;
   }
   e.respondWith(caches.open(CACHE).then(async c => {
