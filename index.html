@@ -532,6 +532,25 @@ input[type="time"],input[type="date"]{-webkit-appearance:none;appearance:none;di
 input[type="time"]::-webkit-date-and-time-value,input[type="date"]::-webkit-date-and-time-value{text-align:left;margin:0}
 .sgrid>*,.sgrid label>*{min-width:0}
 .sgrid label{grid-template-rows:1fr auto;align-items:end}
+.cell.sleepq{min-height:44px;border-style:dashed;border-color:var(--sleep);background:var(--surface-2);color:var(--sleep-ink)}
+.cell.sleepq.has{border-style:solid;border-color:transparent;background:var(--sleep-soft);flex-direction:column;gap:2px}
+.cell.sleepq.empty::after{color:var(--sleep)}
+.sleepli .qpick.mini{margin:0;gap:.3rem}
+.qpick.mini .qp{padding:.45rem .1rem .4rem;font-size:.66rem}
+.qpick.mini .qp svg{width:15px;height:15px}
+.mealrow{display:grid;gap:.1rem;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);padding-bottom:.7rem}
+.mealrow .meal{border:0;background:transparent}
+.mealrow.st-ok{border-color:var(--eat)}
+.mealrow.st-skip{border-color:var(--neg)}
+.mealrow.st-diff{border-color:var(--m0-bg)}
+.qs{display:flex;flex-wrap:wrap;gap:.35rem;padding:0 .8rem 0 5.4rem}
+.qsb{padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:.82rem;font-weight:700;color:var(--muted)}
+.qsb[aria-pressed="true"][data-v="ok"]{background:var(--eat);border-color:var(--eat);color:var(--eat-ink)}
+.qsb[aria-pressed="true"][data-v="diff"]{background:var(--m0-bg);border-color:var(--m0-bg);color:var(--m0-fg)}
+.qsb[aria-pressed="true"][data-v="skip"]{background:var(--neg-soft);border-color:var(--neg);color:var(--ink)}
+.printrow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-top:1rem}
+.printrow .chipbtn{display:inline-flex;align-items:center;gap:.4rem}
+@media (max-width:520px){.qs{padding-left:1rem}}
 .sgrid input{height:3rem}
 input[type="number"]{height:3rem}
 /* Sheet */
@@ -616,7 +635,7 @@ const MOODS=[
 const SLEEPQ=['sehr schlecht','schlecht','mittel','gut','sehr gut'];
 const POS=['Glück','Zufriedenheit','Stolz','Zuversicht','Begeisterung','Freude','Liebe','Dankbarkeit','Mitgefühl','Zuneigung','Ruhe','Interesse','Überraschung'];
 const NEG=['Angst','Panik','Schmerz','Traurigkeit','Einsamkeit','Hoffnungslosigkeit','Neid','Eifersucht','Schuld','Ohnmacht','Scham','Ärger','Ekel','Verachtung','Groll'];
-const SUGG=['Arbeit','Pause','Essen','Sport','Weg','Freunde','Erholung','Haushalt'];
+const SUGG=['Schlafen','Essen','Arbeit oder Schule','Haushalt','Unterwegs','Bewegung','Freunde oder Familie','Erholung','Handy oder Fernsehen','Im Bett liegen'];
 const LEVELS=['leicht','mittel','stark'];
 const WC={ja:'Kann ich angehen',nein:'Kann ich nicht ändern',unklar:'Weiss nicht'};
 const MODS=[
@@ -644,7 +663,8 @@ const INFO={
   eat:['Das Protokoll ist ein zentraler Teil der kognitiven Verhaltenstherapie bei Essstörungen. Es zeigt, wann und in welchen Situationen schwierige Momente entstehen, und hilft, ein regelmässiges Essmuster aufzubauen. Mit dem optionalen Essensplan übst du regelmässiges Essen. Trage möglichst direkt nach dem Essen ein, ohne Kalorien oder Gewicht. Am Anfang kann das ungewohnt oder unangenehm sein, das ist normal.','Fairburn (2008), Kognitive Verhaltenstherapie bei Essstörungen (CBT-E).'],
   worry:['Aufschreiben entlastet: Sorgen, die notiert sind und wenn möglich einen nächsten Schritt haben, kreisen abends weniger. In Studien schliefen Menschen nach einem solchen Aufschreiben schneller ein oder grübelten weniger. Am besten schon am frühen Abend, nicht erst im Bett.','Carney &amp; Waters (2006), Constructive Worry; Scullin et al. (2018).']
 };
-function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
+function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'+printRow(id)}
+function printRow(id){return '<div class="printrow"><button class="chipbtn" data-act="print" data-v="'+id+'">'+svg('<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>')+'Vorlage zum Ausdrucken</button><span class="pnote" id="print-msg-'+id+'">PDF zum Ausfüllen von Hand</span></div>'}
 const MORNING_UNTIL=11;
 const VIEWS={'':'home',wochenplan:'plan',aktivitaeten:'act',emotionen:'emo',positiv:'good',protokoll:'thought',spannung:'ten',skills:'kit',schlaf:'sleep',essen:'eat',gedanken:'worry',zusammenfassung:'sum'};
 const HASH={home:'',plan:'wochenplan',act:'aktivitaeten',emo:'emotionen',good:'positiv',thought:'protokoll',ten:'spannung',kit:'skills',sleep:'schlaf',eat:'essen',worry:'gedanken',sum:'zusammenfassung'};
@@ -986,7 +1006,9 @@ function planHTML(){
 function weekGrid(){
   let h='<div class="gridscroll"><table class="grid"><thead><tr><th class="rowh"></th>';
   for(let d=0;d<7;d++)h+='<th class="'+(isToday(d)?'today':'')+'"><span>'+DS[d]+'</span><small>'+shortDate(d)+'</small></th>';
-  h+='</tr></thead><tbody>';
+  h+='</tr></thead><tbody><tr><th class="rowh" scope="row">Schlaf</th>';
+  for(let d=0;d<7;d++){const q=(state.data.sleep[d]||{}).q;h+='<td><button class="cell sleepq'+(num(q)?' has':' empty')+'" data-act="psleep" data-d="'+d+'" data-fk="ps:'+d+'" aria-label="Schlaf in der Nacht auf '+DAYS[d]+': '+(num(q)?SLEEPQ[q-1]:'nicht eingetragen')+'">'+(num(q)?'<span class="cin"><span class="ct">'+SLEEPQ[q-1]+'</span></span>'+dotsHTML(q):'')+'</button></td>'}
+  h+='</tr>';
   slotDefs().forEach(sl=>{h+='<tr><th class="rowh" scope="row">'+sl.l+' Uhr</th>';for(let d=0;d<7;d++)h+='<td>'+cellBtn(d,sl)+'</td>';h+='</tr>'});
   h+='<tr><th class="rowh" scope="row">Ø Stimmung</th>';
   for(let d=0;d<7;d++){const m=moodOf(moodAvg(d));h+='<td>'+(m?'<span class="pill '+m.cls+'">'+m.sym+' '+m.short+'</span>':'<span class="pill none">–</span>')+'</td>'}
@@ -997,6 +1019,8 @@ function dayView(){
   let h='<div class="daytabs">';
   for(let i=0;i<7;i++){const mm=moodOf(moodAvg(i));h+='<button class="dt'+(isToday(i)?' today':'')+'" data-act="day" data-d="'+i+'" aria-pressed="'+(i===d)+'" aria-label="'+DAYS[i]+'"><span>'+DS[i]+'</span><b>'+dayDate(i).getDate()+'</b><i class="mdot '+(mm?mm.cls:'')+'"></i></button>'}
   h+='</div><div class="dayhead"><h3>'+DAYS[d]+', '+dayDate(d).getDate()+'. '+MS[dayDate(d).getMonth()]+'</h3><span class="eyebrow">'+(m?'Ø '+m.short:'Noch keine Stimmung')+'</span></div><ol class="slots">';
+  const q=(state.data.sleep[d]||{}).q;
+  h+='<li class="sleepli"><span class="tm">Schlaf</span><div><div class="qpick mini" role="radiogroup" aria-label="Wie hast du in der Nacht auf '+DAYS[d]+' geschlafen?">'+SLEEPQ.map((l,i)=>'<button type="button" class="qp'+(q===i+1?' on':'')+'" role="radio" aria-checked="'+(q===i+1)+'" data-act="psleep-q" data-d="'+d+'" data-v="'+(i+1)+'">'+ICO.moon+'<span>'+l+'</span></button>').join('')+'</div></div></li>';
   slotDefs().forEach(sl=>{h+='<li><span class="tm">'+sl.l+' Uhr</span>'+cellBtn(d,sl,true)+'</li>'});
   return h+'</ol>';
 }
@@ -1192,10 +1216,11 @@ const FRV=[[0,'0×','gar nicht'],[1,'1–6×','1 bis 6 Mal'],[2,'7× +','7 Mal o
 const actR=n=>state.act[n]||{};
 function actFav(){const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn);return all.filter(n=>actR(n).p===2).sort((a,b)=>((actR(a).f==null?1:actR(a).f)-(actR(b).f==null?1:actR(b).f)))}
 function suggList(){
-  const out=actFav().slice(0,6),cnt={};
+  const out=actFav().slice(0,5),cnt={};
   for(const k in state.data.plan){const t=(state.data.plan[k].t||'').trim();if(t)cnt[t]=(cnt[t]||0)+1}
-  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(t=>{if(out.length<10&&!out.some(x=>x.toLowerCase()===t.toLowerCase()))out.push(t)});
-  SUGG.forEach(t=>{if(out.length<8&&out.indexOf(t)<0)out.push(t)});
+  const has=t=>out.some(x=>x.toLowerCase()===t.toLowerCase());
+  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(t=>{if(out.length<8&&!has(t))out.push(t)});
+  SUGG.forEach(t=>{if(out.length<10&&!has(t))out.push(t)});
   return out;
 }
 function actRow(n,own){
@@ -1321,9 +1346,10 @@ function eatHTML(){
   h+='<div class="dayhead" style="margin-top:1.3rem"><h3>'+dayTitle(d)+'</h3><button class="btn eat" data-act="eat-add">Eintrag hinzufügen</button></div>';
   if(P){
     const mp=state.data.mplan[d]||{};
-    h+='<div class="planhead" style="margin:0 0 .5rem"><h3 style="font-size:1.05rem">Essensplan</h3><button class="chipbtn" data-act="eat-planedit">Plan bearbeiten</button></div><ul class="meals">';
+    h+='<div class="planhead" style="margin:0 0 .3rem"><h3 style="font-size:1.05rem">Essensplan</h3><button class="chipbtn" data-act="eat-planedit">Mahlzeiten planen</button></div><p class="pnote" style="margin:0 0 .6rem">Tippe nach jeder Mahlzeit an, wie es lief. Was du gegessen hast und wie es dir ging, ergänzt du mit einem Tipp auf die Mahlzeit.</p><ul class="meals">';
     mealsOn().forEach(m=>{const o=all.find(z=>z.x.m===m.id),x=o?o.x:null,st=x&&x.st?x.st:null;
-      h+='<li><button class="meal'+(st?' st-'+st:'')+'" data-act="eat-meal" data-d="'+d+'" data-id="'+m.id+'" data-fk="fm:'+d+':'+m.id+'"><span class="mt">'+esc(x&&x.tm||m.t)+'</span><span class="mf"><b>'+esc(m.n)+'</b>'+(mp[m.id]?' · '+esc(mp[m.id]):'')+(x&&x.f&&x.f!==mp[m.id]?'\n'+esc(x.f):'')+'</span><span class="mm"><span class="mstat">'+(st?EST[st]:'offen')+'</span>'+(x?eatTags(x):'')+'</span></button></li>'});
+      h+='<li class="mealrow'+(st?' st-'+st:'')+'"><button class="meal" data-act="eat-meal" data-d="'+d+'" data-id="'+m.id+'" data-fk="fm:'+d+':'+m.id+'" aria-label="'+esc(m.n+', Details eintragen')+'"><span class="mt">'+esc(x&&x.tm||m.t)+'</span><span class="mf"><b>'+esc(m.n)+'</b>'+(mp[m.id]?' · '+esc(mp[m.id]):'')+(x&&x.f&&x.f!==mp[m.id]?'\n'+esc(x.f):'')+'</span><span class="mm">'+(x?eatTags(x):'')+(x&&(x.fb||x.fa||x.k)?'<span>Details eingetragen</span>':'')+'</span></button>'
+       +'<div class="qs" role="group" aria-label="'+esc(m.n)+': Wie lief es?">'+[['ok','wie geplant'],['diff','anders'],['skip','ausgelassen']].map(q=>'<button type="button" class="qsb" data-act="eat-qs" data-d="'+d+'" data-id="'+m.id+'" data-v="'+q[0]+'" aria-pressed="'+(st===q[0])+'">'+q[1]+'</button>').join('')+'</div></li>'});
     h+='</ul>';
     if(free.length)h+='<h3 style="font-size:1.05rem;margin:1.2rem 0 0">Weitere Einträge</h3>';
   }
@@ -1770,23 +1796,116 @@ function buildPdf(){
     doc.text(pt('Selbstbeobachtung · '+(name?name+' · ':'')+'vertraulich · '+fmtDate(S.from)+' bis '+fmtDate(S.to)),M,290);doc.text('Seite '+i+' von '+n,W-M,290,{align:'right'})}
   return doc.output('blob');
 }
+async function savePdf(blob,name,msg,title){
+  if(window.claude&&window.claude.use){
+    let dlc=null;try{dlc=await withTimeout(window.claude.use('downloads'),4000)}catch(e){}
+    if(dlc){try{await dlc.save({filename:name,data:blob});msg('PDF gespeichert.')}catch(e){msg(e&&e.code==='declined'?'Speichern abgebrochen.':'Speichern ist hier nicht möglich. Öffne die Seite im Browser oder am Computer.')}return}
+    msg('Speichern ist in dieser Ansicht nicht möglich.');return;
+  }
+  try{
+    const file=new File([blob],name,{type:'application/pdf'});
+    if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:title||name});msg('PDF erstellt.');return}
+  }catch(e){if(e&&e.name==='AbortError'){msg('Abgebrochen.');return}}
+  download(name,blob,'application/pdf');msg('PDF erstellt: '+name);
+}
+const FORMNAME={plan:'Wochenplan',act:'Angenehme Aktivitaeten',emo:'Emotionstagebuch',good:'Positives Tagebuch',thought:'Gedankenprotokoll',worry:'Sorgen ablegen',ten:'Spannungskurve',kit:'Skills und Krisenplan',sleep:'Schlaftagebuch',eat:'Esstagebuch'};
+async function printForm(id){
+  const msg=t=>{const el=$('#print-msg-'+id);if(el)el.textContent=t};
+  msg('PDF wird erstellt …');
+  try{await loadPdfLibs()}catch(e){msg('Das PDF konnte nicht erstellt werden. Bitte prüfe die Internetverbindung.');return}
+  let blob;try{blob=buildForm(id)}catch(e){console.error(e);msg('Beim Erstellen ist ein Fehler aufgetreten.');return}
+  await savePdf(blob,'Vorlage '+FORMNAME[id]+'.pdf',msg,FORMNAME[id]);
+}
+function buildForm(id){
+  const land=['plan','ten','sleep','eat'].indexOf(id)>-1,J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4',orientation:land?'landscape':'portrait'});
+  const W=land?297:210,H=land?210:297,M=12,C={ink:[23,40,43],mut:[88,112,115],acc:[35,123,118],line:[160,178,176],soft:[232,242,240]};
+  const top=(t,sub,field)=>{
+    doc.setFillColor(...C.acc);doc.rect(0,0,W,3,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(...C.ink);doc.text(pt(t),M,13);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pt('Name: ______________________'),W-M,10.5,{align:'right'});
+    if(field)doc.text(pt(field+': ______________________'),W-M,16,{align:'right'});
+    let y=19;if(sub){doc.setFontSize(8.3);doc.setTextColor(...C.mut);const ln=doc.splitTextToSize(pt(sub),W-2*M-(field?72:0));doc.text(ln,M,y);y+=ln.length*3.6}
+    return y+2;
+  };
+  const T=o=>{doc.autoTable(Object.assign({theme:'grid',margin:{left:M,right:M,top:12,bottom:12},
+    styles:{font:'helvetica',fontSize:8,textColor:C.ink,lineColor:C.line,lineWidth:.2,cellPadding:1.4,valign:'middle'},
+    headStyles:{fillColor:C.acc,textColor:255,fontStyle:'bold',halign:'center'}},o));return doc.lastAutoTable.finalY};
+  const sec=(t,n)=>[{content:pt(t),colSpan:n||8,styles:{fillColor:C.soft,fontStyle:'bold',textColor:C.ink}}];
+  const DL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  let y;
+  if(id==='plan'){
+    y=top('Wochenplan','Trage pro Zeitfenster ein, was du gemacht hast, und bewerte deine Stimmung: ++ sehr gut, + gut, +/- mittel, - schlecht, -- sehr schlecht. Geplantes kannst du vorher eintragen und danach abhaken. Schlaf: 1 sehr schlecht bis 5 sehr gut.','Woche vom');
+    const sl=slotDefs(),rows=[['Schlaf (1–5)']].concat(sl.map(x=>[x.l+' Uhr']),[['Ø Stimmung']]),rh=Math.max(6,Math.min(11,(H-y-14)/(rows.length+1)));
+    T({startY:y,head:[['Zeit'].concat(DL)],body:rows.map(r=>[pt(r[0]),'','','','','','','']),styles:{minCellHeight:rh,fontSize:7.5},columnStyles:{0:{cellWidth:22,fontStyle:'bold'}}});
+  }else if(id==='emo'){
+    y=top('Emotionstagebuch','Kreuze jeden Abend an, welche Gefühle du im Lauf des Tages gespürt hast. Wenn du magst, schreib statt eines Kreuzes die Stärke hin: 1 leicht, 2 mittel, 3 stark.','Woche vom');
+    const body=[sec('Angenehme Gefühle')].concat(POS.map(n=>[n]),[sec('Unangenehme Gefühle')],NEG.map(n=>[n]),[sec('Andere Gefühle')],state.custom.map(n=>[n]),[[''],[''],['']]).map(r=>r[0]&&r[0].colSpan?r:[pt(r[0]),'','','','','','','']);
+    const fy=T({startY:y,head:[['Gefühl','Mo','Di','Mi','Do','Fr','Sa','So']],body:body,styles:{minCellHeight:Math.min(7,(H-y-20)/(body.length+1)),fontSize:8},columnStyles:{0:{cellWidth:48}}});
+    doc.setFontSize(7.5);doc.setTextColor(...C.mut);doc.text(pt('Nach dem Emotionstagebuch von Greenberg (2006).'),M,fy+4);
+  }else if(id==='ten'){
+    y=top('Spannungskurve','Schätze etwa stündlich deine Anspannung ein, von 0 (völlig entspannt) bis 100 (maximal). 0–29 tief: Achtsamkeit · 30–69 mittel: Gefühle regulieren · 70–100 hoch: Stresstoleranz-Skills. Notiere, welchen Skill du eingesetzt hast.','Woche vom');
+    const hrs=[];for(let h=6;h<24;h++)hrs.push(h);
+    const head=[[{content:'Uhrzeit',rowSpan:2}].concat(DL.map(d=>({content:d,colSpan:2}))),[].concat(...DL.map(()=>['Wert','Skill']))];
+    const sw=(W-2*M-16-7*11)/7,cs={0:{cellWidth:16,fontStyle:'bold'}};for(let i=0;i<7;i++){cs[1+2*i]={cellWidth:11};cs[2+2*i]={cellWidth:sw}}
+    T({startY:y,head:head,body:hrs.map(h=>[h+'–'+(h+1)].concat(Array(14).fill(''))),styles:{minCellHeight:Math.min(8.5,(H-y-20)/(hrs.length+2)),fontSize:7.2},headStyles:{fontSize:7},columnStyles:cs});
+  }else if(id==='sleep'){
+    y=top('Schlaftagebuch','Am besten jeden Morgen kurz nach dem Aufstehen ausfüllen. Schätze die Zeiten, schau in der Nacht nicht auf die Uhr. Nach dem Consensus Sleep Diary (Carney et al., 2012).','Woche vom');
+    const q=['Datum','Ins Bett gegangen, Licht aus um','Bis zum Einschlafen (Minuten)','Wie oft aufgewacht?','Nachts wach, gesamt (Minuten)','Endgültig aufgewacht um','Aufgestanden um','Schlafqualität (1 sehr schlecht bis 5 sehr gut)','Nickerchen am Vortag (Minuten)','Koffein nach 14 Uhr am Vortag (ja / nein)','Alkohol am Vorabend (Anzahl Getränke)','Schlafmittel genommen (ja / nein)','Bemerkungen'];
+    T({startY:y,head:[['Nacht auf ...'].concat(DL)],body:q.map(x=>[pt(x),'','','','','','','']),styles:{minCellHeight:Math.min(11,(H-y-14)/(q.length+1)),fontSize:7.8},columnStyles:{0:{cellWidth:62,fontStyle:'bold'}}});
+  }else if(id==='eat'){
+    y=top('Esstagebuch','Trage möglichst direkt nach dem Essen oder Trinken ein, was es war, ohne Kalorien oder Mengen in Gramm. * = es hat sich nach zu viel angefühlt · KV = Kontrollverlust · Ausgleich: E Erbrechen, A Abführ- oder Entwässerungsmittel, S Sport, F Fasten oder Auslassen.','Tag, Datum');
+    T({startY:y,head:[['Uhrzeit','Was hast du gegessen und getrunken?','Wo?','*','KV','Ausgleich','Gefühl vorher / nachher','Situation, Gedanken']],body:Array.from({length:13},()=>['','','','','','','','']),
+      styles:{minCellHeight:Math.min(11.5,(H-y-14)/14)},columnStyles:{0:{cellWidth:16},1:{cellWidth:70},2:{cellWidth:26},3:{cellWidth:8},4:{cellWidth:9},5:{cellWidth:21},6:{cellWidth:38}}});
+    if(state.eatCfg.plan){
+      doc.addPage();y=top('Essensplan','Notiere vorher, was geplant ist. Markiere nach dem Essen: + wie geplant, ~ anders, 0 ausgelassen. Regelmässig essen heisst meist drei Mahlzeiten und zwei bis drei Zwischenmahlzeiten am Tag.','Woche vom');
+      const ms=mealsOn();T({startY:y,head:[['Mahlzeit'].concat(DL)],body:ms.map(m=>[pt(m.n+'\n'+m.t),'','','','','','','']),styles:{minCellHeight:Math.min(24,(H-y-14)/(ms.length+1))},columnStyles:{0:{cellWidth:28,fontStyle:'bold'}}});
+    }
+  }else if(id==='thought'){
+    const full=state.thFull;
+    y=top('Gedankenprotokoll',full?'Halte fest, was passiert ist und was dir durch den Kopf ging. Prüfe den Gedanken danach in Ruhe und schätze ihn neu ein.':'Halte fest, was passiert ist, was dir durch den Kopf ging und wie du dich gefühlt hast. Das Prüfen der Gedanken übst du am besten zuerst mit einer Fachperson.','Datum');
+    const box=(l,h)=>[{content:pt(l),styles:{fontStyle:'bold',cellWidth:52}},{content:'',styles:{minCellHeight:h}}];
+    const one=[box('Situation: Was ist passiert? Wann, wo, mit wem?',24),box('Gedanke: Was ging mir durch den Kopf?',22),box('Wie stark glaube ich ihn? (0–100 %)',8),box('Gefühl',10),box('Wie stark? (0–100)',8)];
+    if(full){
+      T({startY:y,body:one.concat([box('Was spricht für den Gedanken?',22),box('Was spricht dagegen? Was würde ich einer guten Freundin sagen?',22),box('Denkfallen (ankreuzen): '+DIST.map(d=>d[1]).join(', '),16),box('Wie kann ich es auch sehen? (ausgewogener Gedanke)',20),box('Wie stark glaube ich den ersten Gedanken jetzt? (0–100 %)',8),box('Wie stark ist das Gefühl jetzt? (0–100)',8)])});
+    }else{
+      y=T({startY:y,body:[[{content:'Protokoll 1',colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(one)})+8;
+      T({startY:y,body:[[{content:'Protokoll 2  ·  Datum: ____________',colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(one)});
+    }
+  }else if(id==='worry'){
+    y=top('Sorgen ablegen','Schreib auf, was dir durch den Kopf geht, am besten am frühen Abend. Überlege: Kann ich daran etwas ändern? Wenn ja, notiere einen kleinen nächsten Schritt für morgen. Dann darfst du die Sorge für heute ablegen.'+(state.wt?' Meine Grübelzeit: '+state.wt+' Uhr.':''),'');
+    T({startY:y,head:[['Datum, Zeit','Was geht mir durch den Kopf?','Kann ich etwas ändern? (ja / nein / weiss nicht)','Nächster kleiner Schritt']],body:Array.from({length:10},()=>['','','','']),styles:{minCellHeight:Math.min(23,(H-y-14)/11)},columnStyles:{0:{cellWidth:22},1:{cellWidth:72},2:{cellWidth:30}}});
+  }else if(id==='good'){
+    y=top('Positives Tagebuch','Schreib jeden Abend drei Dinge auf, die heute gut waren, auch ganz kleine. Wenn du magst, notiere, wie es dazu kam oder was du selbst dazu beigetragen hast.','Woche vom');
+    const body=[];DL.forEach(d=>{for(let i=0;i<3;i++)body.push((i===0?[{content:d,rowSpan:3,styles:{fontStyle:'bold',valign:'top'}}]:[]).concat([String(i+1),'','']))});
+    T({startY:y,head:[['Tag','','Was war gut?','Wie kam es dazu?']],body:body,styles:{minCellHeight:Math.min(11,(H-y-14)/22)},columnStyles:{0:{cellWidth:24},1:{cellWidth:7,halign:'center'},2:{cellWidth:85}}});
+  }else if(id==='kit'){
+    y=top('Skills und Krisenplan','Trag ein, woran du merkst, dass es schwierig wird, was dir hilft und wen du erreichen kannst. Bewahre den Plan an einem Ort auf, wo du ihn schnell findest.','');
+    const body=[];
+    KITG.forEach(g=>{body.push(sec(g[1]+(g[2]?' ('+g[2]+')':''),1));const list=state.kit[g[0]]||[];list.forEach(x=>body.push([pt(x)]));for(let i=0;i<Math.max(2,4-list.length);i++)body.push([''])});
+    y=T({startY:y,body:body,styles:{minCellHeight:7.2,fontSize:8.5}})+6;
+    if(y>H-30){doc.addPage();y=20}
+    doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text(pt('Wenn es dir sehr schlecht geht'),M,y);
+    doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text(pt('144 Notruf, Sanität  ·  143 Die Dargebotene Hand, für Erwachsene  ·  147 Pro Juventute, für Kinder und Jugendliche'),M,y+5.5);
+  }else if(id==='act'){
+    y=top('Liste angenehmer Aktivitäten','Kreuze an, wie angenehm du jede Aktivität findest (- unangenehm, 0 neutral, + angenehm, ++ sehr angenehm) und wie oft du sie in den letzten 30 Tagen gemacht hast. Ergänze eigene Aktivitäten unten. Was du mit ++ bewertest und selten machst, eignet sich gut zum Einplanen.','');
+    const body=[];ACTS.forEach(c=>{body.push(sec(c[0]));c[1].forEach(n=>body.push([pt(n),'','','','','','','']))});
+    body.push(sec('Eigene Aktivitäten'));state.actOwn.forEach(n=>body.push([pt(n),'','','','','','','']));for(let i=0;i<5;i++)body.push(['','','','','','','','']);
+    y=T({startY:y,head:[['Aktivität','-','0','+','++','gar nicht','1–6 Mal','7 Mal +']],body:body,styles:{minCellHeight:6.2,fontSize:7.8},columnStyles:{1:{cellWidth:9},2:{cellWidth:9},3:{cellWidth:9},4:{cellWidth:9},5:{cellWidth:16},6:{cellWidth:16},7:{cellWidth:16}}})+8;
+    if(y>H-60){doc.addPage();y=20}
+    doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(...C.ink);doc.text(pt('Was ist mir wichtig?'),M,y);y+=3;
+    T({startY:y,head:[['Lebensbereich','Was möchte ich hier mehr tun?']],body:VALS.map(v=>[pt(v),pt((state.vals||{})[v]||'')]),styles:{minCellHeight:8},columnStyles:{0:{cellWidth:60}}});
+  }
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mut);
+    doc.text(pt('Selbstbeobachtung · Vorlage zum Ausfüllen von Hand'),M,H-6);doc.text('Seite '+i+' von '+n,W-M,H-6,{align:'right'})}
+  return doc.output('blob');
+}
 async function exportPdf(){
   sumMsg('PDF wird erstellt …');
   try{await loadPdfLibs()}catch(e){sumMsg('Das PDF konnte nicht erstellt werden. Bitte prüfe die Internetverbindung und versuche es nochmals.');return}
   let blob;try{blob=buildPdf()}catch(e){sumMsg('Beim Erstellen des PDFs ist ein Fehler aufgetreten.');return}
   const S=state.sumData,name='Rueckblick '+dstr(S.from)+' bis '+dstr(S.to)+'.pdf';
-  if(window.claude&&window.claude.use){
-    let dlc=null;try{dlc=await withTimeout(window.claude.use('downloads'),4000)}catch(e){}
-    if(dlc){try{await dlc.save({filename:name,data:blob});sumMsg('PDF gespeichert.')}catch(e){sumMsg(e&&e.code==='declined'?'Speichern abgebrochen.':'Speichern ist hier nicht möglich. Öffne die Seite im Browser oder am Computer.')}return}
-    sumMsg('Speichern ist in dieser Ansicht nicht möglich.');return;
-  }
-  try{
-    const file=new File([blob],name,{type:'application/pdf'});
-    if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({files:[file],title:'Rückblick'});sumMsg('PDF erstellt.');return;
-    }
-  }catch(e){if(e&&e.name==='AbortError'){sumMsg('Abgebrochen.');return}}
-  download(name,blob,'application/pdf');sumMsg('PDF erstellt: '+name);
+  await savePdf(blob,name,sumMsg,'Rückblick');
 }
 
 /* Daten sichern (nur ausserhalb von Claude) */
@@ -1866,6 +1985,8 @@ window.addEventListener('hashchange',()=>{const v=VIEWS[(location.hash||'').repl
 
 /* ---------- Sheet ---------- */
 const root=$('#sheet');let sh=null;
+const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}};
+function softFocus(el){if(!el)return;if(coarse()&&/^(INPUT|TEXTAREA)$/.test(el.tagName)){const pn=root.querySelector('.panel');if(pn){pn.setAttribute('tabindex','-1');pn.focus({preventScroll:true})}}else el.focus()}
 function showSheet(html){root.innerHTML='<div class="overlay" data-act="scrim"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">'+html+'</div></div>';root.hidden=false;document.body.style.overflow='hidden'}
 function hideSheet(){root.hidden=true;root.innerHTML='';document.body.style.overflow='';const fk=sh&&sh.fk;sh=null;return fk}
 function closeIfOpen(){if(sh)hideSheet()}
@@ -1894,7 +2015,7 @@ function openCell(d,k){
    +'<div class="actions">'+(e?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span>'
    +(idx<defs.length-1?'<button type="button" class="btn" data-act="sheet-savenext">Speichern, weiter</button>':'')
    +'<button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
-  const inp=$('#act-input');inp.value=(e&&e.t)||'';paintKind();paintMood();paintFE();inp.focus();
+  const inp=$('#act-input');inp.value=(e&&e.t)||'';paintKind();paintMood();paintFE();softFocus(inp);
 }
 function paintKind(){
   root.querySelectorAll('[data-act="sheet-kind"]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===sh.pl));
@@ -1921,6 +2042,14 @@ function saveCell(next){
   scheduleSave();
   const nextIdx=sh.idx+Math.max(1,en&&t?sh.dur:1);
   if(next&&nextIdx<defs.length){hideSheet();render();openCell(d,defs[nextIdx].k)}else{const fk=hideSheet();render();if(fk)focusFk(fk)}
+}
+function setSleepQ(d,v){const e=Object.assign({},state.data.sleep[d]||{});if(e.q===v)delete e.q;else e.q=v;if(Object.keys(e).length)state.data.sleep[d]=e;else delete state.data.sleep[d];scheduleSave()}
+function openSleepQ(d){
+  const q=(state.data.sleep[d]||{}).q;sh={type:'sleepq',d:d,fk:'ps:'+d};
+  showSheet(head('Nacht auf '+DAYS[d]+', '+shortDate(d),'Wie hast du geschlafen?')
+   +'<div class="qpick" role="radiogroup" aria-label="Schlafqualität">'+SLEEPQ.map((l,i)=>'<button type="button" class="qp'+(q===i+1?' on':'')+'" role="radio" aria-checked="'+(q===i+1)+'" data-act="psleep-set" data-v="'+(i+1)+'">'+ICO.moon+'<span>'+l+'</span></button>').join('')+'</div>'
+   +((state.mods||[]).indexOf('sleep')>-1?'<p style="margin:0"><button class="linkbtn" data-act="psleep-full" style="padding-left:0">Genaue Zeiten im Schlaftagebuch eintragen</button></p>':''));
+  const b=root.querySelector('.qp.on')||root.querySelector('.qp');if(b)b.focus();
 }
 function openSleep(d){
   const e=state.data.sleep[d]||{};
@@ -2018,7 +2147,7 @@ function openEat(d,i,mid){
    +'<label class="fl" for="e-av">Was hast du bewusst nicht gegessen oder vermieden? '+opt+'</label><input type="text" id="e-av" maxlength="160" autocomplete="off" value="'+esc(x&&x.av||'')+'">'
    +'<label class="fl" for="e-k" style="margin-top:1rem">Situation und Gedanken '+opt+'</label><textarea id="e-k" maxlength="400" placeholder="Was war los? Was ging dir durch den Kopf?">'+esc(x&&x.k||'')+'</textarea>'
    +'<div class="actions" style="margin-top:1.3rem">'+(x?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span><button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
-  paintEat();const f=$('#e-f');if(f&&!meal)f.focus();
+  paintEat();const f=$('#e-f');if(f&&!meal)softFocus(f);
 }
 function paintEat(){
   root.querySelectorAll('[data-act="eat-st"]').forEach(b=>b.setAttribute('aria-checked',b.dataset.v===sh.st));
@@ -2060,7 +2189,7 @@ function paintThought(){
   $('#th-body').innerHTML=b;
   $('#th-foot').innerHTML=(st>1?'<button type="button" class="btn" data-act="th-step" data-n="-1">Zurück</button>':(sh.i!=null?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':''))
     +'<span class="sp"></span>'+(st<N?'<button type="button" class="btn" data-act="sheet-save">Speichern</button><button type="button" class="btn primary" data-act="th-step" data-n="1">Weiter</button>':'<button type="button" class="btn primary" data-act="sheet-save">Speichern</button>');
-  const f=root.querySelector('#th-body textarea,#th-body input,#th-body button');if(f)f.focus();
+  const f=root.querySelector('#th-body textarea,#th-body input,#th-body button');softFocus(f);
   const pn=root.querySelector('.panel');if(pn)pn.scrollTop=0;
 }
 function saveThought(){
@@ -2178,6 +2307,20 @@ const H={
   'pin-off':()=>{try{localStorage.removeItem(PINK)}catch(e){}render()},
   'lock-forgot':()=>{const r=$('#lock-reset');if(r)r.hidden=false},
   'lock-reset':el=>{if(el.dataset.c!=='1'){el.dataset.c='1';el.textContent='Wirklich alles löschen?';return}try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('wb1')===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()},
+  psleep:el=>openSleepQ(+el.dataset.d),
+  'psleep-q':el=>{setSleepQ(+el.dataset.d,+el.dataset.v);render()},
+  'psleep-set':el=>{setSleepQ(sh.d,+el.dataset.v);closeAndFocus();render()},
+  'psleep-full':()=>{const d=sh.d;hideSheet();openSleep(d)},
+  'eat-qs':el=>{
+    const d=+el.dataset.d,id=el.dataset.id,v=el.dataset.v,planned=(state.data.mplan[d]||{})[id]||'';
+    if(v==='diff'){openEat(d,null,id);if(!sh.st){sh.st='diff';paintEat()}return}
+    const a=eatOf(d).slice(),j=a.findIndex(z=>z.m===id);
+    if(j>-1){const x=Object.assign({},a[j]);if(x.st===v)delete x.st;else x.st=v;if(x.st==='ok'&&!x.f&&planned)x.f=planned;
+      const empty=!x.st&&!x.f&&!x.k&&!x.x&&!x.lc&&!(x.cp&&x.cp.length)&&!x.av&&!x.fb&&!x.fa;if(empty)a.splice(j,1);else a[j]=x}
+    else{const m=meals().find(z=>z.id===id)||{},x={m:id,st:v,tm:m.t||''};if(v==='ok'&&planned)x.f=planned;a.push(x)}
+    setEat(d,a);render();
+  },
+  print:el=>printForm(el.dataset.v),
   'act-p':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.p=r.p===v?null:v;state.act[n]=r;scheduleSettings();render()},
   'act-f':el=>{const n=el.dataset.n,v=+el.dataset.v,r=Object.assign({},actR(n));r.f=r.f===v?null:v;state.act[n]=r;scheduleSettings();render()},
   'act-del':el=>{const n=el.dataset.n;state.actOwn=state.actOwn.filter(x=>x!==n);delete state.act[n];scheduleSettings();render()},
