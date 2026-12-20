@@ -1,9 +1,9 @@
 // Service Worker: macht die Seite offline nutzbar. Es werden nur Dateien dieser Seite zwischengespeichert.
-const CACHE = 'wochenbuch-v27';
+const CACHE = 'wochenbuch-v29';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'fonts/dm-sans-latin-400-normal.woff2', 'fonts/dm-sans-latin-500-normal.woff2', 'fonts/dm-sans-latin-700-normal.woff2',
   'fonts/bricolage-grotesque-latin-600-normal.woff2', 'fonts/bricolage-grotesque-latin-700-normal.woff2',
-  'lib/jspdf@2.5.1/dist/jspdf.umd.min.js','lib/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'];
+  'lib/jspdf@2.5.1/dist/jspdf.umd.min.js','lib/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js','lib/qrcode-generator@1.4.4/qrcode.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

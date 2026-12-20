@@ -486,11 +486,20 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .concern h2{font-size:1.2rem}
 .concern p{margin:.4rem 0 .9rem}
 .foot{text-align:center;margin:0}
+.invite{border:1.5px solid var(--accent);background:var(--accent-soft)}
+.invite .actions{margin-top:.8rem}
+.qrbox{margin-top:1rem;width:min(240px,70vw);background:#fff;border-radius:12px;border:1px solid var(--line)}
+.qrbox svg{display:block;width:100%;height:auto}
 .meta{font-family:var(--font-body);font-weight:400;font-size:.84rem;color:var(--muted)}
 .mrows{display:grid;gap:0}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--line)}
 .mrow:last-child{border-bottom:0}
 .mrow .ml{display:block}
+.mrow.info{display:block}
+.mrow.info b{display:block;margin-top:.1rem}
+.mrow.info .ml{color:var(--muted);font-size:.88rem}
+.mrow.info b{font-weight:700}
+.talk textarea{min-height:5.5rem}
 .mrow small{display:block;color:var(--muted);font-size:.8rem}
 .mrow .mv{display:flex;align-items:center;gap:.5rem;justify-content:flex-end;text-align:right;flex-wrap:wrap}
 .dpill{font-size:.76rem;font-weight:700;padding:.1rem .5rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
@@ -585,6 +594,9 @@ input[type="number"]{height:3rem}
 .phead{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
 .phead h2{font-size:1.7rem;line-height:1.1}
 .sugg{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1.2rem}
+.suggwrap{margin:.6rem 0 1.2rem}.suggwrap .sugg{margin:0 0 .5rem}
+.sugl{margin:.2rem 0 .35rem;font-size:.78rem;font-weight:700;color:var(--muted)}
+.suggwrap .sugg button[aria-pressed="true"],.suggwrap .sugg button[aria-pressed="true"]:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sugg button{padding:.3rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:.85rem}
 .sugg button:hover{border-color:var(--accent);background:var(--accent-soft)}
 .moodpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;margin-bottom:1.2rem}
@@ -660,7 +672,7 @@ const MOODS=[
 const SLEEPQ=['sehr schlecht','schlecht','mittel','gut','sehr gut'];
 const POS=['Glück','Zufriedenheit','Stolz','Zuversicht','Begeisterung','Freude','Liebe','Dankbarkeit','Mitgefühl','Zuneigung','Ruhe','Interesse','Überraschung'];
 const NEG=['Angst','Panik','Schmerz','Traurigkeit','Einsamkeit','Hoffnungslosigkeit','Neid','Eifersucht','Schuld','Ohnmacht','Scham','Ärger','Ekel','Verachtung','Groll'];
-const SUGG=['Schlafen','Essen','Arbeit oder Schule','Haushalt','Unterwegs','Bewegung','Freunde oder Familie','Erholung','Handy oder Fernsehen','Im Bett liegen'];
+const SUGG=['Schlafen','Aufstehen und Körperpflege','Essen','Arbeit oder Ausbildung','Haushalt','Einkaufen','Unterwegs','Bewegung oder Sport','Freunde oder Familie','Handy oder Social Media','Fernsehen oder Netflix','Ausruhen','Im Bett liegen'];
 const LEVELS=['leicht','mittel','stark'];
 const WC={ja:'Kann ich angehen',nein:'Kann ich nicht ändern',unklar:'Weiss nicht'};
 const MODS=[
@@ -967,18 +979,23 @@ function concernHTML(){
   if(hi<2&&hl<3)return '';
   return '<section class="card concern" role="note"><div class="hbh"><h2>Eine schwere Woche</h2><button class="iconbtn sm" data-act="concern-close" aria-label="Hinweis für heute schliessen">'+ICO.x+'</button></div><p>Du hast diese Woche '+(hi>=2?'mehrmals sehr hohe Anspannung':'an mehreren Tagen Hoffnungslosigkeit')+' eingetragen. Das klingt nach einer schweren Zeit. Vielleicht hilft dir jetzt dein Krisenplan, oder sprich mit jemandem, dem du vertraust.</p><div class="actions"><button class="btn" data-act="go" data-v="kit">Mein Krisenplan</button><a class="btn" href="tel:143" style="text-decoration:none">Die Dargebotene Hand, 143</a></div></section>';
 }
+function inviteHTML(){
+  const v=state.invite;if(!v)return '';const nm=v.ids.map(id=>(MODS.find(m=>m.id===id)||{}).t).join(', ');
+  if(v.done)return '<section class="card invite" role="status"><p style="margin:0"><b>Für dich eingeschaltet:</b> '+esc(nm)+'. Weitere Bereiche kannst du unten unter «Bereiche anpassen» jederzeit dazunehmen.</p><div class="actions"><button class="btn" data-act="invite-no">Verstanden</button></div></section>';
+  return '<section class="card invite"><p style="margin:0"><b>Empfohlene Bereiche</b><br>Mit diesem Link wurden dir diese Bereiche empfohlen: '+esc(nm)+'. Möchtest du genau diese anzeigen? Deine Einträge bleiben erhalten.</p><div class="actions"><button class="btn primary" data-act="invite-yes">Übernehmen</button><button class="btn" data-act="invite-no">Nein danke</button></div></section>';
+}
 function homeHTML(){
   if(state.loading)return '';
   const sel=MODS.filter(m=>(state.mods||[]).indexOf(m.id)>-1);
   let h='<div class="stack">',sumCard='';
   if(!sel.length||state.modsEdit)h+=modsHTML();
   else{
-    h+=concernHTML()+todayHTML();
+    h+=inviteHTML()+concernHTML()+todayHTML();
     h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div>';
     GROUPS.forEach(g=>{const ms=sel.filter(m=>g[1].indexOf(m.id)>-1);if(ms.length)h+='<div class="ghd">'+g[0]+'</div><div class="homegrid rows">'+ms.map(toolCard).join('')+'</div>'});
     sumCard='<div class="homegrid rows"><a class="tool row" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',24)+'</span><span class="tx"><b>Rückblick</b><small>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder PDF.</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a></div>';
   }
-  h+=crisisHTML()+sumCard+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p>';
+  h+=crisisHTML()+sumCard+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p><p class="foot"><button class="linkbtn" data-act="pro-link">Für Fachpersonen: Link mit ausgewählten Bereichen erstellen</button></p>';
   return h+'</div>';
 }
 
@@ -1246,13 +1263,14 @@ const PLV=[[-1,'−','unangenehm'],[0,'0','neutral'],[1,'+','angenehm'],[2,'++',
 const FRV=[[0,'0×','gar nicht'],[1,'1–6×','1 bis 6 Mal'],[2,'7× +','7 Mal oder öfter']];
 const actR=n=>state.act[n]||{};
 function actFav(){const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn);return all.filter(n=>actR(n).p===2).sort((a,b)=>((actR(a).f==null?1:actR(a).f)-(actR(b).f==null?1:actR(b).f)))}
+const suggWords=t=>String(t).toLowerCase().split(/[^a-zäöüéèà]+/).filter(w=>w.length>3&&['oder','und','gehen','sein','treiben','machen'].indexOf(w)<0);
+function suggOverlap(a,b){const A=suggWords(a),B=suggWords(b);return a.toLowerCase()===b.toLowerCase()||A.some(w=>B.indexOf(w)>-1)}
 function suggList(){
-  const out=actFav().slice(0,5),cnt={};
+  const own=[],cnt={},seen=t=>own.some(x=>suggOverlap(x,t));
   for(const k in state.data.plan){const t=(state.data.plan[k].t||'').trim();if(t)cnt[t]=(cnt[t]||0)+1}
-  const has=t=>out.some(x=>x.toLowerCase()===t.toLowerCase());
-  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(t=>{if(out.length<8&&!has(t))out.push(t)});
-  SUGG.forEach(t=>{if(out.length<10&&!has(t))out.push(t)});
-  return out;
+  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(t=>{if(own.length<4&&!seen(t))own.push(t)});
+  actFav().forEach(t=>{if(own.length<6&&!seen(t))own.push(t)});
+  return {own:own,day:SUGG.filter(t=>!seen(t))};
 }
 function actRow(n,own){
   const r=actR(n),id=esc(n);
@@ -1475,15 +1493,26 @@ function filterS(S,ex){
   F.ex=ex;return F;
 }
 function curS(){return state.sumData?filterS(state.sumData,state.sumEx||{}):null}
+function weekChunks(S){
+  if(!S||S.n<14)return null;const out=[];
+  for(let i=0;i<S.days.length;i+=7){const days=S.days.slice(i,i+7);
+    out.push({days:days,n:days.length,plan:[].concat(...days.map(d=>d.plan)),emo:days.filter(d=>d.emo&&d.emo.length).map(d=>({dt:d.dt,names:d.emo,inten:d.inten})),
+      good:Array(days.reduce((a,d)=>a+(d.good||0),0)).fill(0),ten:[].concat(...days.map(d=>d.ten)),tenHigh:days.reduce((a,d)=>a+d.ten.filter(v=>v>=70).length,0),
+      nights:days.filter(d=>d.sleep).map(d=>d.sleep),eatL:[].concat(...days.map(d=>d.eat.map(x=>Object.assign({dt:d.dt},x)))),tenL:[],thought:[],worry:[],reviews:[],skills:[],notes:[]})}
+  return out.length>=2&&out.length<=8?out:null;
+}
 function overview(S){
-  const G=[],P=S.prev||null,days=(X,fn)=>X.days.filter(fn).length,cnt=v=>String(v),pct=v=>Math.round(v)+' %';
+  const G=[],CH=weekChunks(S),days=(X,fn)=>X.days.filter(fn).length,cnt=v=>String(v),pct=v=>Math.round(v)+' %';
   let g=null;
-  const grp=(id,meta)=>{g={id:id,title:AREAS.find(a=>a[0]===id)[1],meta:meta,rows:[]};G.push(g)};
-  const add=(label,f,disp,dir,thr,dfmt)=>{const v=f(S);if(v==null)return;const pv=P?f(P):null;let dt='',dc=null;if(pv!=null){const d=v-pv;dt=Math.abs(d)<1e-9?'±0':(d>0?'+':'−')+dfmt(Math.abs(d));dc=(dir&&Math.abs(d)>=thr)?(dir*d>0?'g':'b'):null}g.rows.push({label:label,val:disp(v),prev:pv==null?'':disp(pv),dt:dt,dc:dc})};
+  const grp=(id,meta)=>{g={id:id,title:AREAS.find(a=>a[0]===id)[1],meta:meta,rows:[],P:S.prev&&areaHas(S.prev,id)?S.prev:null};G.push(g)};
+  const add=(label,f,disp,dir,thr,dfmt,wdisp)=>{const v=f(S);if(v==null)return;const P=g.P,pv=P?f(P):null;let dt='',dc=null;
+    if(pv!=null){const d=v-pv;dt=Math.abs(d)<1e-9?'±0':(d>0?'+':'−')+dfmt(Math.abs(d));dc=(dir&&Math.abs(d)>=thr)?(dir*d>0?'g':'b'):null}
+    let wk=null;if(CH){const wv=CH.map(c=>{try{return f(c)}catch(e){return null}});if(wv.filter(x=>x!=null).length>=2)wk=wv.map(x=>x==null?'–':(wdisp||disp)(x))}
+    g.rows.push({label:label,val:disp(v),prev:pv==null?'':disp(pv),dt:dt,dc:dc,wk:wk})};
   const info=(label,txt)=>{if(txt)g.rows.push({label:label,val:txt,info:1})};
-  const names=a=>a.map(x=>x.name).join(', ');
+  const names=a=>a.map(x=>x.name+' ('+x.mn+'×)').join(', ');
   if(areaHas(S,'plan')){grp('plan',days(S,d=>d.plan.length>0)+' von '+S.n+' Tagen');
-    add('Stimmung Ø',X=>moodAvgL(X.plan),v=>moodOf(v).short+' ('+fmt1(v)+')',1,.3,fmt1);
+    add('Stimmung Ø',X=>moodAvgL(X.plan),v=>moodOf(v).short+' ('+fmt1(v)+')',1,.3,fmt1,v=>moodOf(v).short);
     add('Freude Ø (0–10)',X=>feAvg(X.plan).f,fmt1,1,.5,fmt1);
     add('Erfolg Ø (0–10)',X=>feAvg(X.plan).e,fmt1,1,.5,fmt1);
     add('Geplantes erledigt',X=>{const c=planCounts(X.plan);return c.t?c.dn/c.t*100:null},pct,1,10,v=>Math.round(v)+' %');
@@ -1491,7 +1520,7 @@ function overview(S){
   }
   if(areaHas(S,'emo')){grp('emo',S.emo.length+' von '+S.n+' Tagen');
     add('Anteil angenehmer Gefühle',emoPos,pct,1,10,v=>Math.round(v)+' %');
-    const hl=X=>X.emo.filter(x=>x.names.indexOf('Hoffnungslosigkeit')>-1).length;if(hl(S)||(P&&hl(P)))add('Tage mit Hoffnungslosigkeit',hl,cnt,-1,1,cnt);
+    const hl=X=>X.emo.filter(x=>x.names.indexOf('Hoffnungslosigkeit')>-1).length;if(hl(S)||(g.P&&hl(g.P)))add('Tage mit Hoffnungslosigkeit',hl,cnt,-1,1,cnt);
     info('Häufigste Gefühle',emoCounts(S.emo).slice(0,5).map(x=>x.name+' '+x.n+'×').join(', '));
   }
   if(areaHas(S,'good')){grp('good',S.goodDays+' von '+S.n+' Tagen');add('Gute Dinge notiert',X=>X.good.length,cnt,1,1,cnt)}
@@ -1510,7 +1539,7 @@ function overview(S){
     add('Schlafdauer Ø',X=>X.nights.length?sleepStats(X.nights).min:null,fmtHM,0,20,v=>Math.round(v)+' Min.');
     add('Schlafeffizienz Ø',X=>X.nights.length?sleepStats(X.nights).se:null,pct,1,5,v=>Math.round(v)+' %');
     add('Einschlafdauer Ø',X=>X.nights.length?sleepStats(X.nights).sol:null,v=>Math.round(v)+' Min.',-1,10,v=>Math.round(v)+' Min.');
-    add('Qualität Ø',X=>X.nights.length?sleepStats(X.nights).q:null,v=>SLEEPQ[Math.round(v)-1]+' ('+fmt1(v)+')',1,.5,fmt1);
+    add('Qualität Ø',X=>X.nights.length?sleepStats(X.nights).q:null,v=>SLEEPQ[Math.round(v)-1]+' ('+fmt1(v)+')',1,.5,fmt1,v=>SLEEPQ[Math.round(v)-1]);
   }
   if(areaHas(S,'eat')){grp('eat',S.eatDays+' von '+S.n+' Tagen');
     const es=X=>X.eatL.length?eatStats(X):null;
@@ -1521,32 +1550,45 @@ function overview(S){
   }
   return G;
 }
-function hintsFor(S){
-  const H=[],P=S.prev,list=a=>a.slice(0,6).join(', ')+(a.length>6?' …':'');
+function keyFacts(S){
+  const K=[],CH=weekChunks(S),list=a=>a.slice(0,5).join(', ')+(a.length>5?' …':''),q=t=>'«'+t+'»';
   const filled=S.days.filter(d=>d.plan.length||d.emo.length||d.ten.length||d.sleep||d.eat.length||d.good).length;
-  if(filled&&filled<S.n/2)H.push('An '+filled+' von '+S.n+' Tagen wurde etwas eingetragen.');
-  const hi=S.tenL.filter(x=>num(x.v)&&x.v>=70);
-  if(hi.length){const v9=hi.filter(x=>x.v>=90).length;H.push('Hohe Anspannung (ab 70): '+pl(hi.length,'Eintrag','Einträge')+(v9?', davon '+v9+' ab 90':'')+' ('+list(hi.map(x=>dlS(x.dt)+' '+x.h+' Uhr'))+').')}
-  const hl=S.emo.filter(x=>x.names.indexOf('Hoffnungslosigkeit')>-1);
-  if(hl.length)H.push('Hoffnungslosigkeit an '+pl(hl.length,'Tag','Tagen')+' ('+list(hl.map(x=>dlS(x.dt)))+').');
-  const strong={};S.emo.forEach(x=>x.names.forEach(n=>{if(NEG.indexOf(n)>-1&&(x.inten||{})[n]===3)strong[n]=(strong[n]||0)+1}));
-  const sk=Object.keys(strong).sort((a,b)=>strong[b]-strong[a]);if(sk.length)H.push('Stark erlebte unangenehme Gefühle: '+sk.map(k=>k+' '+strong[k]+'×').join(', ')+'.');
-  const bad=S.days.filter(d=>{const m=moodAvgL(d.plan);return m!=null&&m<=-1});
-  if(bad.length)H.push('Tage mit schlechter Stimmung: '+list(bad.map(d=>dlS(d.dt))));
-  if(P){const a=moodAvgL(S.plan),b=moodAvgL(P.plan);if(a!=null&&b!=null&&Math.abs(a-b)>=.5)H.push('Stimmung im Schnitt '+(a>b?'besser':'schlechter')+' als im Zeitraum davor ('+fmt1(b)+' → '+fmt1(a)+').')}
-  const pc=planCounts(S.plan);if(pc.t>=3&&pc.dn/pc.t<.5)H.push('Weniger als die Hälfte der geplanten Aktivitäten erledigt ('+pc.dn+' von '+pc.t+').');
-  if(S.nights.length){const st=sleepStats(S.nights),short=S.days.filter(d=>d.sleep&&sleepMin(d.sleep)!=null&&sleepMin(d.sleep)<300);
-    if(short.length)H.push('Nächte mit weniger als 5 Stunden Schlaf: '+list(short.map(d=>dlS(d.dt))));
-    if(st.se!=null&&st.se<85)H.push('Schlafeffizienz im Schnitt '+Math.round(st.se)+' % (unter 85 %).');
-    if(st.sol!=null&&st.sol>30)H.push('Einschlafen dauert im Schnitt '+Math.round(st.sol)+' Minuten.');}
-  if(S.eatL.length){const E=S.eatL,lc=E.filter(x=>x.lc);if(lc.length)H.push('Kontrollverlust beim Essen: '+lc.length+'× ('+list(lc.map(x=>dlS(x.dt)+(x.tm?' '+x.tm:'')))+').');
-    CP.forEach(c=>{const a=E.filter(x=>cpOf(x).indexOf(c[0])>-1);if(a.length)H.push(c[1]+': '+a.length+'× ('+list(a.map(x=>dlS(x.dt)))+').')});
-    const es=eatStats(S);if(es.skip)H.push('Ausgelassene geplante Mahlzeiten: '+es.skip+'.');if(es.gaps)H.push('Abstände von über 4 Stunden zwischen dem Essen: '+es.gaps+'×.');}
-  return H;
+  if(filled&&filled<S.n/2)K.push('Eingetragen an '+filled+' von '+S.n+' Tagen, die Angaben sind deshalb lückenhaft.');
+  if(S.plan.length){
+    const m=moodAvgL(S.plan);
+    if(m!=null){let t='Stimmung im Schnitt '+q(moodOf(m).short);
+      if(CH){const wv=CH.map(c=>moodAvgL(c.plan));if(wv.filter(v=>v!=null).length>=2)t+=', Woche für Woche: '+wv.map(v=>v==null?'–':moodOf(v).short).join(' → ')}
+      else if(S.prev&&areaHas(S.prev,'plan')){const pv=moodAvgL(S.prev.plan);if(pv!=null&&Math.abs(m-pv)>=.3)t+=', '+(m>pv?'besser':'schlechter')+' als im Zeitraum davor ('+moodOf(pv).short+')'}
+      K.push(t+'.')}
+    const ag=actGroups(S.plan),up=topBy(ag,'m',3,.5,true),dn=topBy(ag,'m',3,-.5,false),f=a=>a.map(x=>x.name+' ('+x.mn+'×)').join(', ');
+    if(up.length||dn.length)K.push([up.length?'Bessere Stimmung bei: '+f(up):'',dn.length?'Schlechtere bei: '+f(dn):''].filter(Boolean).join('. ')+'.');
+    const parts=[['morgens',6,10],['mittags',10,14],['nachmittags',14,18],['abends',18,24]].map(p=>{const v=[];S.days.forEach(d=>d.pk.forEach(o=>{if(num(o.e.m)&&o.h>=p[1]&&o.h<p[2])v.push(o.e.m)}));return{n:p[0],m:v.length>=3?avgA(v):null}}).filter(p=>p.m!=null);
+    if(parts.length>=2){const lo=parts.reduce((a,b)=>b.m<a.m?b:a),hi=parts.reduce((a,b)=>b.m>a.m?b:a);if(hi.m-lo.m>=1)K.push('Tageszeit: '+lo.n+' meist '+q(moodOf(lo.m).short)+', '+hi.n+' eher '+q(moodOf(hi.m).short)+'.')}
+    const pc=planCounts(S.plan);if(pc.t)K.push('Geplante Aktivitäten: '+pc.dn+' von '+pc.t+' erledigt.');
+  }
+  if(S.emo.length){const ec=emoCounts(S.emo).slice(0,3);let t='Häufigste Gefühle: '+ec.map(x=>x.name+' ('+pl(x.n,'Tag','Tage')+')').join(', ')+'.';
+    const hl=S.emo.filter(x=>x.names.indexOf('Hoffnungslosigkeit')>-1);if(hl.length)t+=' Hoffnungslosigkeit an '+pl(hl.length,'Tag','Tagen')+' ('+list(hl.map(x=>dlS(x.dt)))+').';
+    const p=emoPos(S);if(p!=null&&p<20)t+=' Nur '+Math.round(p)+' % der Gefühle waren angenehm.';K.push(t)}
+  if(S.ten.length){const hi=S.tenL.filter(x=>num(x.v)&&x.v>=70);let t='Anspannung im Schnitt '+Math.round(avgA(S.ten))+', höchster Wert '+Math.max.apply(null,S.ten);
+    if(hi.length)t+=', '+pl(hi.length,'Mal','Mal')+' ab 70 ('+list(hi.map(x=>dlS(x.dt)+' '+x.h+' Uhr'))+')';
+    const u=[],seen={};S.skills.forEach(x=>{const k=x.trim().toLowerCase();if(k&&!seen[k]){seen[k]=1;u.push(x.trim())}});if(u.length)t+='. Eingesetzte Skills: '+u.slice(0,4).join(', ');K.push(t+'.')}
+  if(S.nights.length){const st=sleepStats(S.nights),p=[];if(st.min!=null)p.push('Schlaf im Schnitt '+fmtHM(st.min));if(st.sol!=null)p.push('Einschlafen '+Math.round(st.sol)+' Min.');if(st.q!=null)p.push('Qualität '+q(SLEEPQ[Math.round(st.q)-1]));
+    const short=S.days.filter(d=>d.sleep&&sleepMin(d.sleep)!=null&&sleepMin(d.sleep)<300);if(short.length)p.push(pl(short.length,'Nacht','Nächte')+' unter 5 Stunden');
+    if(p.length)K.push(p.join(', ')+'.')}
+  if(S.thought.length){let t=pl(S.thought.length,'Gedankenprotokoll','Gedankenprotokolle');const b=S.thought.filter(x=>num(x.b1)&&num(x.b2));if(b.length)t+=', Glaube an den ersten Gedanken im Schnitt von '+Math.round(avgA(b.map(x=>x.b1)))+' % auf '+Math.round(avgA(b.map(x=>x.b2)))+' %';
+    const dc={};S.thought.forEach(x=>(x.d||[]).forEach(k=>{dc[k]=(dc[k]||0)+1}));const dk=Object.keys(dc).sort((a,c)=>dc[c]-dc[a]).slice(0,3);if(dk.length)t+='. Häufige Denkfallen: '+dk.map(distName).join(', ');K.push(t+'.')}
+  if(S.worry.length){const st=S.worry.filter(x=>x.s);K.push(pl(S.worry.length,'Sorge','Sorgen')+' abgelegt'+(st.length?', '+st.filter(x=>x.dn).length+' von '+st.length+' nächsten Schritten erledigt':'')+'.')}
+  if(S.good.length)K.push('Gute Dinge an '+S.goodDays+' von '+S.n+' Tagen notiert.');
+  if(S.eatL.length){const E=S.eatL,es=eatStats(S),p=[];const lc=E.filter(x=>x.lc);if(lc.length)p.push('Kontrollverlust '+lc.length+'× ('+list(lc.map(x=>dlS(x.dt)))+')');
+    CP.forEach(c=>{const a=E.filter(x=>cpOf(x).indexOf(c[0])>-1);if(a.length)p.push(c[1]+' '+a.length+'×')});if(es.skip)p.push(es.skip+' geplante Mahlzeiten ausgelassen');if(es.gaps)p.push(es.gaps+'× über 4 Stunden ohne Essen');
+    K.push(p.length?'Essen: '+p.join(', ')+'.':'Essen an '+S.eatDays+' von '+S.n+' Tagen eingetragen, ohne Auffälligkeiten.')}
+  return K;
 }
-function hintsHTML(S){
-  const H=hintsFor(S);if(!H.length)return '';
-  return '<div class="sumsec"><h3>Was auffällt</h3><ul class="hints">'+H.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="pnote">Automatisch aus deinen Einträgen zusammengestellt, nur zur Orientierung.</p></div>';
+function hintsFor(S){return keyFacts(S)}
+const talkGet=()=>(lsGet('wb1-talk')||'');
+function keyHTML(S){
+  const K=keyFacts(S);if(!K.length)return '';
+  return '<div class="sumsec"><h3>Das Wichtigste</h3><ul class="hints">'+K.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="pnote">Automatisch aus deinen Einträgen zusammengestellt, nur zur Orientierung.</p></div>';
 }
 function seriesFor(S){
   const wk=S.days.length>42,groups=[];
@@ -1650,15 +1692,17 @@ function sumSections(S0){
 }
 function sumLines(){
   const S=curS();if(!S)return [];
-  const L=['Rückblick '+fmtDate(S.from)+' bis '+fmtDate(S.to)+' ('+S.n+' Tage)'];
-  overview(S).forEach(g=>{L.push('',g.title+' ('+g.meta+')');g.rows.forEach(r=>L.push('- '+r.label+': '+r.val+(r.prev?' (davor: '+r.prev+')':'')))});
-  const H=hintsFor(S);if(H.length){L.push('','Was auffällt');H.forEach(x=>L.push('- '+x))}
+  const L=['Rückblick '+fmtDate(S.from)+' bis '+fmtDate(S.to)+' ('+S.n+' Tage)'],tk=talkGet().trim();
+  if(tk)L.push('','Das möchte ich besprechen',tk);
+  const K=keyFacts(S);if(K.length){L.push('','Das Wichtigste');K.forEach(x=>L.push('- '+x))}
+  overview(S).forEach(g=>{L.push('',g.title+' ('+g.meta+')');g.rows.forEach(r=>L.push('- '+r.label+': '+r.val+(r.wk?' (Woche für Woche: '+r.wk.join(' → ')+')':'')+(r.prev?' (davor: '+r.prev+')':'')))});
   if(state.sumTexts){const q=[];sumSections(S).forEach(sc=>(sc.q||[]).forEach(x=>q.push(x)));if(q.length){L.push('','Persönliche Notizen');q.forEach(x=>L.push('- '+x))}}
   return L;
 }
 function overviewHTML(S){
-  return overview(S).map(g=>'<div class="sumsec"><h3>'+g.title+' <span class="meta">'+esc(g.meta)+'</span></h3><div class="mrows">'
-    +g.rows.map(r=>'<div class="mrow"><div><span class="ml">'+esc(r.label)+'</span>'+(r.prev?'<small>davor: '+esc(r.prev)+'</small>':'')+'</div><div class="mv"><b>'+esc(r.val)+'</b>'+(r.dt&&r.dt!=='±0'?'<span class="dpill'+(r.dc?' '+r.dc:'')+'">'+esc(r.dt)+'</span>':'')+'</div></div>').join('')+'</div></div>').join('');
+  return '<div class="sumsec"><h3>Kennzahlen</h3></div>'+overview(S).map(g=>'<div class="sumsec"><h3>'+g.title+' <span class="meta">'+esc(g.meta)+'</span></h3><div class="mrows">'
+    +g.rows.map(r=>r.info?'<div class="mrow info"><span class="ml">'+esc(r.label)+'</span><b>'+esc(r.val)+'</b></div>'
+      :'<div class="mrow"><div><span class="ml">'+esc(r.label)+'</span>'+(r.wk?'<small>Woche für Woche: '+esc(r.wk.join(' → '))+'</small>':'')+(r.prev?'<small>Zeitraum davor: '+esc(r.prev)+'</small>':'')+'</div><div class="mv"><b>'+esc(r.val)+'</b>'+(r.dt&&r.dt!=='±0'?'<span class="dpill'+(r.dc?' '+r.dc:'')+'">'+esc(r.dt)+'</span>':'')+'</div></div>').join('')+'</div></div>').join('');
 }
 function sumHTML(){
   const r=sumRange(),S0=state.sumData,t0=today0();
@@ -1666,18 +1710,19 @@ function sumHTML(){
    +'<div><div class="fl" id="rg-lbl">Zeitraum</div><div class="range" role="group" aria-labelledby="rg-lbl">'
    +[[7,'7 Tage'],[14,'14 Tage'],[21,'3 Wochen'],[28,'4 Wochen'],['c','Eigener Zeitraum']].map(x=>'<button data-act="sum-p" data-v="'+x[0]+'" aria-pressed="'+(String(state.sum.p)===String(x[0]))+'">'+x[1]+'</button>').join('')+'</div>';
   if(state.sum.p==='c')h+='<div class="dates" style="margin-top:.8rem"><label>Von<input type="date" id="sum-from" value="'+dstr(r.from)+'" max="'+dstr(t0)+'"></label><label>Bis<input type="date" id="sum-to" value="'+dstr(r.to)+'" max="'+dstr(t0)+'"></label></div>';
-  h+='<p class="pnote" style="margin-top:.6rem">'+fmtDate(r.from)+' bis '+fmtDate(r.to)+' · '+r.n+' Tage'+(r.n>=184?' (höchstens 6 Monate)':'')+'. Verglichen wird mit den '+r.n+' Tagen davor.</p></div>';
+  h+='<p class="pnote" style="margin-top:.6rem">'+fmtDate(r.from)+' bis '+fmtDate(r.to)+' · '+r.n+' Tage'+(r.n>=184?' (höchstens 6 Monate)':'')+(r.n>=14?'. Verglichen wird Woche für Woche.':'.')+'</p></div>';
   if(!S0||state.sumBusy)return h+'<p class="pnote">Lädt …</p></section></div>';
   const avail=AREAS.filter(a=>areaHas(S0,a[0]));
   if(!avail.length)return h+'<p class="pnote">Für diesen Zeitraum gibt es noch keine Einträge.</p></section></div>';
   h+='<div><div class="fl" id="ar-lbl">Was soll drin sein?</div><div class="sugg dist" role="group" aria-labelledby="ar-lbl" style="margin:0">'+avail.map(a=>'<button type="button" data-act="sum-area" data-v="'+a[0]+'" aria-pressed="'+!(state.sumEx||{})[a[0]]+'">'+a[1]+'</button>').join('')+'</div></div>';
   const S=curS();
   if(!avail.some(a=>!(state.sumEx||{})[a[0]]))return h+'<p class="pnote">Wähle mindestens einen Bereich aus.</p></section></div>';
-  h+=overviewHTML(S)+hintsHTML(S)+chartsHTML(S);
+  h+='<div class="talk"><label class="fl" for="sum-talk">Das möchte ich besprechen <span style="font-weight:400;color:var(--muted)">(optional)</span></label><textarea id="sum-talk" maxlength="600" placeholder="Was ist dir wichtig? Was möchtest du fragen oder erzählen?">'+esc(talkGet())+'</textarea><p class="pnote" style="margin:.3rem 0 0">Steht im PDF ganz oben.</p></div>';
+  h+=keyHTML(S)+chartsHTML(S)+overviewHTML(S);
   const anyT=S.notes.length||S.worry.length||S.thought.length||S.good.length||S.reviews.length||S.tenL.some(x=>x.n||x.s)||S.eatL.length;
   h+='<div class="sumsec"><h3>Exportieren</h3>'
-   +'<div><div class="fl" id="dt-lbl">Umfang des PDF</div><div class="wseg" role="radiogroup" aria-labelledby="dt-lbl" style="margin:0"><button type="button" role="radio" aria-checked="'+!state.sumDetail+'" data-act="sum-detail" data-v="0">Übersicht</button><button type="button" role="radio" aria-checked="'+state.sumDetail+'" data-act="sum-detail" data-v="1">Mit Tabellen pro Tag</button></div><p class="pnote" style="margin-top:.4rem">'+(state.sumDetail?'Übersicht und zusätzlich Tabellen pro Tag, Nacht oder Mahlzeit.':'Eine kurze Übersicht mit Kennzahlen, Auffälligkeiten und Verlauf.')+'</p></div>'
-   +(anyT?'<div class="opts"><label><input type="checkbox" id="sum-texts"'+(state.sumTexts?' checked':'')+'> Persönliche Texte einschliessen (Notizen, Gedanken, gute Dinge)</label></div>':'')
+   +'<p class="pnote" style="margin:0">Das PDF zeigt zuerst das Wichtigste auf einer Seite und danach jeden Bereich in der gewohnten Form, zum Beispiel den Wochenplan als farbiges Raster.</p>'
+   +(anyT?'<div class="opts"><label><input type="checkbox" id="sum-texts"'+(state.sumTexts?' checked':'')+'> Persönliche Texte einschliessen (Notizen, Gedankenprotokolle, Sorgen, gute Dinge)</label></div>':'')
    +'<div><label class="fl" for="sum-name">Name auf dem PDF (optional)</label><input type="text" id="sum-name" maxlength="60" autocomplete="off" value="'+esc(lsGet('wb1-name')||'')+'" style="max-width:22rem"></div>'
    +'<div class="actions"><button class="btn primary" data-act="sum-pdf">Als PDF exportieren</button><button class="btn" data-act="sum-copy">Als Text kopieren</button>'+(!window.claude?'<button class="btn" data-act="sum-file">Als Textdatei</button>':'')+'</div>'
    +'<p class="pnote" role="status" id="sum-msg">'+esc(state.msg)+'</p>'
@@ -1700,24 +1745,20 @@ function pt(x){
 }
 function buildPdf(){
   const S=curS(),T=state.sumTexts,J=window.jspdf.jsPDF,doc=new J({unit:'mm',format:'a4'});
-  const W=210,M=14,C={ink:[23,40,43],mut:[88,112,115],acc:[35,123,118],soft:[221,240,237],line:[214,226,224],alt:[246,249,248],good:[208,236,222],bad:[248,218,226]};
+  const W=210,M=14,C={ink:[23,40,43],mut:[88,112,115],acc:[35,123,118],soft:[226,238,236],line:[200,214,212],alt:[247,250,249],good:[208,236,222],bad:[248,218,226],talk:[253,243,214],none:[242,245,245]};
   const MC={'2':[63,175,134],'1':[169,220,194],'0':[245,227,160],'-1':[247,185,139],'-2':[235,130,148]},ZC=[[169,220,194],[245,227,160],[235,130,148]];
   const dl=dlS,tsDt=x=>{const t=new Date(x.ts);return isNaN(t)?null:t},hm=t=>pad2(t.getHours())+':'+pad2(t.getMinutes());
   const hShort=mn=>Math.floor(mn/60)+' h '+pad2(Math.round(mn%60));
-  const name=(lsGet('wb1-name')||'').trim();
-  doc.setFillColor(...C.acc);doc.rect(0,0,W,4,'F');
-  doc.setFont('helvetica','bold');doc.setFontSize(17);doc.setTextColor(...C.ink);doc.text('Rückblick Selbstbeobachtung',M,16);
-  doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...C.ink);
-  doc.text(pt((name?name+'  ·  ':'')+fmtDate(S.from)+' bis '+fmtDate(S.to)+' ('+S.n+' Tage)'),M,22.5);
-  doc.setTextColor(...C.mut);doc.setFontSize(8);doc.text(pt('Erstellt am '+fmtDate(new Date())),W-M,22.5,{align:'right'});
-  if(S.prev)doc.text(pt('Vergleich mit dem Zeitraum davor: '+fmtDate(S.prev.from)+' bis '+fmtDate(S.prev.to)),M,27);
-  doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.line(M,30,W-M,30);
-  let y=37;
-  const head=(t,sub)=>{if(y>255){doc.addPage();y=18}doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...C.ink);doc.text(pt(t),M,y);if(sub){const w=doc.getTextWidth(pt(t));doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...C.mut);doc.text(pt(sub),M+w+3,y)}y+=2.5};
-  const sub=t=>{y+=3;if(y>262){doc.addPage();y=18}doc.setFont('helvetica','bold');doc.setFontSize(8.8);doc.setTextColor(...C.mut);doc.text(pt(t),M,y);y+=1.8};
-  const table=o=>{doc.autoTable(Object.assign({startY:y,theme:'grid',margin:{left:M,right:M,top:16,bottom:15},
-    styles:{font:'helvetica',fontSize:7.8,cellPadding:{top:1.4,bottom:1.4,left:1.8,right:1.8},textColor:C.ink,lineColor:C.line,lineWidth:.15,overflow:'linebreak',valign:'middle'},
-    headStyles:{fillColor:C.acc,textColor:255,fontStyle:'bold',fontSize:7.6},alternateRowStyles:{fillColor:C.alt}},o));y=doc.lastAutoTable.finalY+7};
+  const name=(lsGet('wb1-name')||'').trim(),talk=talkGet().trim(),G=overview(S);
+  let y;
+  const newPage=()=>{doc.addPage();y=18};
+  const head=(t,sub,need)=>{if(y>(need?285-need:250))newPage();doc.setFont('helvetica','bold');doc.setFontSize(12.5);doc.setTextColor(...C.ink);doc.text(pt(t),M,y);if(sub){const w=doc.getTextWidth(pt(t));doc.setFont('helvetica','normal');doc.setFontSize(8.2);doc.setTextColor(...C.mut);doc.text(pt(sub),M+w+3,y)}y+=3};
+  const sub=t=>{y+=2;if(y>262)newPage();doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...C.mut);doc.text(pt(t),M,y);y+=2};
+  const para=(t,size,col)=>{doc.setFont('helvetica','normal');doc.setFontSize(size||8.6);doc.setTextColor(...(col||C.ink));const ln=doc.splitTextToSize(pt(t),W-2*M);if(y+ln.length*3.9>282)newPage();doc.text(ln,M,y);y+=ln.length*3.9+1.5};
+  const table=o=>{const st=Object.assign({font:'helvetica',fontSize:7.8,cellPadding:{top:1.4,bottom:1.4,left:1.8,right:1.8},textColor:C.ink,lineColor:C.line,lineWidth:.15,overflow:'linebreak',valign:'middle'},o.styles||{});
+    doc.autoTable(Object.assign({startY:y,theme:'grid',margin:{left:M,right:M,top:16,bottom:15},alternateRowStyles:{fillColor:C.alt}},o,{styles:st,headStyles:Object.assign({fillColor:C.soft,textColor:C.ink,fontStyle:'bold',fontSize:7.6,lineColor:C.line,lineWidth:.15},o.headStyles||{})}));y=doc.lastAutoTable.finalY+6};
+  const legend=(items,x0)=>{let x=x0||M;doc.setFont('helvetica','normal');doc.setFontSize(7);items.forEach(it=>{doc.setFillColor(...it[0]);doc.roundedRect(x,y-2.6,3.2,3.2,.6,.6,'F');doc.setTextColor(...C.mut);doc.text(pt(it[1]),x+4.2,y);x+=doc.getTextWidth(pt(it[1]))+9});y+=5};
+  const MOODL=[[MC['2'],'++ sehr gut'],[MC['1'],'+ gut'],[MC['0'],'+/- mittel'],[MC['-1'],'- schlecht'],[MC['-2'],'-- sehr schlecht']];
   const pchart=(x0,y0,w,h,title,labs,vals,o)=>{
     doc.setFont('helvetica','bold');doc.setFontSize(7.8);doc.setTextColor(...C.mut);doc.text(pt(title),x0,y0);
     const X=x0+7,Wd=w-7,Y=y0+3,n=labs.length,xx=i=>X+(i+.5)*Wd/n,yy=v=>Y+(o.max-v)/(o.max-o.min)*h;
@@ -1726,68 +1767,101 @@ function buildPdf(){
     if(o.type==='bar'){const bw=Math.max(.8,Math.min(5,Wd/n*.6));vals.forEach((v,i)=>{if(v==null)return;doc.setFillColor(...o.color(v));doc.rect(xx(i)-bw/2,yy(v),bw,Math.max(.3,yy(o.min)-yy(v)),'F')})}
     else{doc.setDrawColor(170,185,183);doc.setLineWidth(.5);let pv=null;vals.forEach((v,i)=>{if(v==null)return;const q=[xx(i),yy(v)];if(pv)doc.line(pv[0],pv[1],q[0],q[1]);pv=q});vals.forEach((v,i)=>{if(v==null)return;doc.setFillColor(...o.color(v));doc.circle(xx(i),yy(v),1.1,'F')})}
   };
-  // 1. Auf einen Blick
-  const G=overview(S);
-  if(G.length){
-    head('Auf einen Blick');
-    const body=[],meta=[];
-    G.forEach(g=>{body.push([{content:pt(g.title+'  ·  '+g.meta),colSpan:4}]);meta.push({hd:1});g.rows.forEach(r=>{if(r.info){body.push([pt(r.label),{content:pt(r.val),colSpan:3}]);meta.push({info:1})}else{body.push([pt(r.label),pt(r.val),pt(r.prev||'–'),pt(r.dt||'–')]);meta.push(r)}})});
-    table({head:[['Kennzahl','Zeitraum','Zeitraum davor','Veränderung']],body:body,
-      columnStyles:{0:{cellWidth:58},1:{cellWidth:50},2:{cellWidth:50},3:{cellWidth:24,halign:'center'}},alternateRowStyles:{fillColor:[255,255,255]},
-      didParseCell:h=>{if(h.section!=='body')return;const m=meta[h.row.index];if(m.hd){h.cell.styles.fillColor=C.soft;h.cell.styles.fontStyle='bold';h.cell.styles.fontSize=8.4}else if(m.info){if(h.column.index===0)h.cell.styles.textColor=C.mut}else if(h.column.index===3&&m.dc)h.cell.styles.fillColor=m.dc==='g'?C.good:C.bad}});
-  }
-  // 2. Was auffällt
-  const hints=hintsFor(S);
-  if(hints.length){
-    head('Was auffällt','automatisch zusammengestellt, nur zur Orientierung');y+=2.5;
-    doc.setFont('helvetica','normal');doc.setFontSize(8.6);
-    hints.forEach(t=>{const ln=doc.splitTextToSize(pt(t),W-2*M-5);if(y+ln.length*3.8>282){doc.addPage();y=18}doc.setFillColor(...C.acc);doc.circle(M+1.2,y-1,.75,'F');doc.setTextColor(...C.ink);doc.text(ln,M+4,y);y+=ln.length*3.8+1.3});
-    y+=5;
-  }
-  // 3. Verlauf
+  // ---------- Seite 1
+  doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(...C.ink);doc.text('Rückblick',M,18);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(pt(fmtDate(S.from)+' bis '+fmtDate(S.to)+' ('+S.n+' Tage)'+(name?'  ·  '+name:'')),M,24.5);
+  doc.setFontSize(8);doc.setTextColor(...C.mut);doc.text(pt('Erstellt am '+fmtDate(new Date())),W-M,18,{align:'right'});
+  if(G.length){const ln=doc.splitTextToSize(pt('Ausgefüllt: '+G.map(g=>g.title+' '+g.meta).join(' · ')),W-2*M);doc.text(ln,M,30);y=30+ln.length*3.6}else y=30;
+  doc.setDrawColor(...C.acc);doc.setLineWidth(.6);doc.line(M,y,W-M,y);y+=7;
+  if(talk){doc.setFont('helvetica','normal');doc.setFontSize(9.5);const ln=doc.splitTextToSize(pt(talk),W-2*M-8),h=ln.length*4.3+11;
+    doc.setFillColor(...C.talk);doc.roundedRect(M,y-4,W-2*M,h,2,2,'F');doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(120,85,10);doc.text('Das möchte ich besprechen',M+4,y+1.5);
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...C.ink);doc.text(ln,M+4,y+7);y+=h+5}
+  const K=keyFacts(S);
+  if(K.length){head('Das Wichtigste','automatisch zusammengestellt, nur zur Orientierung');y+=2;doc.setFont('helvetica','normal');doc.setFontSize(9.2);
+    K.forEach(t=>{const ln=doc.splitTextToSize(pt(t),W-2*M-5);if(y+ln.length*4.1>282)newPage();doc.setFillColor(...C.acc);doc.circle(M+1.2,y-1.1,.8,'F');doc.setTextColor(...C.ink);doc.text(ln,M+4.5,y);y+=ln.length*4.1+1.6});y+=4}
   const sr=seriesFor(S),ch=[];
   if(nn(sr.mood)>=2)ch.push(['Stimmung',sr.mood,{min:-2,max:2,type:'line',ticks:[[2,'++'],[0,'+/-'],[-2,'--']],color:v=>MC[String(Math.round(v))]}]);
   if(nn(sr.ten)>=2)ch.push(['Höchste Anspannung',sr.ten,{min:0,max:100,type:'bar',ticks:[[0,'0'],[70,'70'],[100,'100']],color:v=>ZC[tlv(v)]}]);
   if(nn(sr.sl)>=2)ch.push(['Schlafdauer in Stunden',sr.sl,{min:0,max:12,type:'bar',ticks:[[0,'0'],[6,'6'],[12,'12']],color:()=>[83,89,201]}]);
-  if(ch.length){if(y>232){doc.addPage();y=18}head('Verlauf',sr.wk?'Wochenwerte':'pro Tag');y+=4;const gap=6,cw=(W-2*M-gap*(ch.length-1))/ch.length;ch.forEach((c,i)=>pchart(M+i*(cw+gap),y,cw,24,c[0],sr.labs,c[1],c[2]));y+=24+17}
-  // 4. Details je Bereich (nur «Mit Tabellen pro Tag»)
-  if(state.sumDetail){
-  const g=actGroups(S.plan).filter(x=>x.mn||x.fn||x.en).sort((a,b)=>Math.max(b.mn,b.fn,b.en)-Math.max(a.mn,a.fn,a.en)).slice(0,20);
-  const planned=[];S.days.forEach(d=>d.pk.forEach(o=>{if(o.e.pl)planned.push({dt:d.dt,h:o.h,e:o.e})}));planned.sort((a,b)=>a.dt-b.dt||a.h-b.h);
-  if(g.length||planned.length){
-    head('Wochenplan');
-    if(g.length){sub('Aktivitäten und Stimmung');table({head:[['Aktivität','Anzahl','Stimmung Ø','Freude Ø','Erfolg Ø']],
-      body:g.map(x=>{const m=moodOf(x.m);return [pt(x.name),String(Math.max(x.mn,x.fn,x.en)),pt(m?m.sym+' '+m.short:''),x.f!=null?fmt1(x.f):'',x.e!=null?fmt1(x.e):'']}),
-      columnStyles:{1:{halign:'center',cellWidth:16},2:{cellWidth:30},3:{halign:'center',cellWidth:18},4:{halign:'center',cellWidth:18}},
-      didParseCell:h=>{if(h.section==='body'&&h.column.index===2){const m=moodOf(g[h.row.index].m);if(m)h.cell.styles.fillColor=MC[String(m.v)]}}})}
-    if(planned.length){const t0=today0();sub('Geplante Aktivitäten');table({head:[['Datum','Zeit','Aktivität','Schwierigkeit','Erledigt']],
-      body:planned.map(o=>[dl(o.dt),o.h+' Uhr',pt(o.e.t||''),o.e.dif?['leicht','mittel','schwierig'][o.e.dif-1]:'',o.e.dn?'ja':(o.dt>=t0?'offen':'nein')]),
-      columnStyles:{0:{cellWidth:18},1:{cellWidth:14},3:{cellWidth:24},4:{cellWidth:18,halign:'center'}},
-      didParseCell:h=>{if(h.section==='body'&&h.column.index===4){const v=h.cell.raw;if(v==='ja')h.cell.styles.fillColor=C.good;else if(v==='nein')h.cell.styles.fillColor=C.bad}}})}
+  if(ch.length){head('Verlauf',sr.wk?'Wochenwerte':'pro Tag',48);y+=4;const gap=6,cw=(W-2*M-gap*(ch.length-1))/ch.length;ch.forEach((c,i)=>pchart(M+i*(cw+gap),y,cw,22,c[0],sr.labs,c[1],c[2]));y+=22+14}
+  if(G.length){
+    const hasWk=G.some(g=>g.rows.some(r=>r.wk)),hasP=G.some(g=>g.rows.some(r=>r.prev));
+    head('Kennzahlen','',40);
+    const cols=['Kennzahl','Zeitraum'].concat(hasWk?['Woche für Woche']:[],hasP?['Zeitraum davor']:[]),nc=cols.length,body=[],meta=[];
+    G.forEach(g=>{body.push([{content:pt(g.title+'  ·  '+g.meta),colSpan:nc}]);meta.push({hd:1});g.rows.forEach(r=>{if(r.info){body.push([pt(r.label),{content:pt(r.val),colSpan:nc-1}]);meta.push({info:1})}else{body.push([pt(r.label),pt(r.val)].concat(hasWk?[pt(r.wk?r.wk.join(' -> '):'')]:[],hasP?[pt(r.prev?r.prev+(r.dt&&r.dt!=='±0'?'  ('+r.dt.replace('−','-')+')':''):'')]:[]));meta.push(r)}})});
+    const cs={0:{cellWidth:46}};if(nc===2)cs[1]={cellWidth:W-2*M-46};else if(nc===3){cs[1]={cellWidth:50};cs[2]={cellWidth:W-2*M-96}}else{cs[1]={cellWidth:42};cs[2]={cellWidth:50};cs[3]={cellWidth:W-2*M-138}}
+    table({head:[cols],body:body,columnStyles:cs,alternateRowStyles:{fillColor:[255,255,255]},
+      didParseCell:h=>{if(h.section!=='body')return;const m=meta[h.row.index];if(m.hd){h.cell.styles.fillColor=C.alt;h.cell.styles.fontStyle='bold';h.cell.styles.fontSize=8.4}else if(m.info){if(h.column.index===0)h.cell.styles.textColor=C.mut}else if(hasP&&h.column.index===nc-1&&m.dc)h.cell.styles.fillColor=m.dc==='g'?C.good:C.bad}});
   }
-  const ec=emoCounts(S.emo);
-  if(ec.length){head('Gefühle',S.emo.length+' von '+S.n+' Tagen ausgefüllt');
-    const strongN=n=>S.emo.filter(x=>x.names.indexOf(n)>-1&&(x.inten||{})[n]===3).length;
-    table({head:[['Gefühl','Art','Tage','davon stark','Ø Stärke']],body:ec.slice(0,16).map(x=>[pt(x.name),POS.indexOf(x.name)>-1?'angenehm':NEG.indexOf(x.name)>-1?'unangenehm':'eigenes',String(x.n),String(strongN(x.name)||''),x.lv?LEVELS[Math.round(x.lv)-1]:'']),
-      columnStyles:{1:{cellWidth:26},2:{halign:'center',cellWidth:14},3:{halign:'center',cellWidth:20},4:{cellWidth:22}}})}
+  // ---------- Bereiche in gewohnter Form
+  const weeks=[];S.days.forEach(d=>{const m=mondayOf(d.dt);if(!weeks.length||+weeks[weeks.length-1]!==+m)weeks.push(m)});
+  const dayOf=dt=>S.days.find(d=>+d.dt===+dt)||null;
+  const wl=m=>'Woche vom '+m.getDate()+'. '+MS[m.getMonth()]+' (KW '+isoWeek(m).wk+')';
+  if(S.plan.length){
+    if(y>140)newPage();else y+=6;head('Wochenplan','Farbe = Stimmung, kursiv = geplant und noch offen');y+=1;legend(MOODL);
+    const day24=state.grid.mode==='24';
+    weeks.forEach(m=>{
+      const ds=[0,1,2,3,4,5,6].map(i=>dayOf(addDays(m,i)));if(!ds.some(d=>d&&d.plan.length))return;
+      const rowOf=h=>day24?h:(h>=20||h<6?14:h-6),rows={};
+      ds.forEach((d,i)=>{if(!d)return;d.pk.forEach(o=>{const r=rowOf(o.h);(rows[r]=rows[r]||{})[i]=((rows[r]||{})[i]||[]).concat([o.e])})});
+      const keys=day24?Object.keys(rows).map(Number).sort((a,b)=>a-b):SLOTS.map((_,i)=>i);
+      const label=r=>day24?r+'–'+(r+1):SLOTS[r];
+      const cellE=[],body=[];
+      const slq=ds.map(d=>d&&d.sleep&&num(d.sleep.q)?d.sleep.q:null);
+      if(slq.some(v=>v!=null)){body.push(['Schlaf'].concat(slq.map(v=>v?pt(SLEEPQ[v-1]):'')));cellE.push(slq.map(v=>v?{sl:v}:null))}
+      keys.forEach(r=>{const rr=rows[r]||{};const cells=[0,1,2,3,4,5,6].map(i=>rr[i]?rr[i]:null);cellE.push(cells);body.push([pt(label(r))].concat(cells.map(es=>es?pt(es.map(e=>((e.pl&&!e.dn)?'geplant: ':'')+(e.t||'')).join(' / ')):'')))});
+      if(y>200)newPage();sub(wl(m));
+      table({head:[['Zeit'].concat(ds.map((d,i)=>pt(DS[i]+' '+addDays(m,i).getDate()+'.'+(addDays(m,i).getMonth()+1)+'.')))],body:body,
+        styles:{fontSize:6.4,cellPadding:.9,minCellHeight:6.4,halign:'center'},alternateRowStyles:{fillColor:[255,255,255]},
+        columnStyles:Object.assign({0:{cellWidth:15,halign:'left',fontStyle:'bold',textColor:C.mut}},...[1,2,3,4,5,6,7].map(i=>({[i]:{cellWidth:(W-2*M-15)/7}}))),
+        didParseCell:h=>{if(h.section!=='body'||h.column.index===0)return;const es=(cellE[h.row.index]||[])[h.column.index-1];
+          if(!ds[h.column.index-1]){h.cell.styles.fillColor=C.none;return}
+          if(!es)return;if(es.sl){h.cell.styles.fillColor=[232,233,250];return}
+          const ms=es.filter(e=>num(e.m)&&!(e.pl&&!e.dn)).map(e=>e.m);if(ms.length){h.cell.styles.fillColor=MC[String(Math.round(avgA(ms)))]}else if(es.every(e=>e.pl&&!e.dn)){h.cell.styles.textColor=C.mut;h.cell.styles.fontStyle='italic'}}});
+    });
+    const g=actGroups(S.plan).filter(x=>x.mn||x.fn||x.en).sort((a,b)=>Math.max(b.mn,b.fn,b.en)-Math.max(a.mn,a.fn,a.en)).slice(0,16);
+    if(g.length){sub('Aktivitäten im Überblick');table({head:[['Aktivität','Anzahl','Stimmung Ø','Freude Ø','Erfolg Ø']],
+      body:g.map(x=>{const mo=moodOf(x.m);return [pt(x.name),String(Math.max(x.mn,x.fn,x.en)),pt(mo?mo.sym+' '+mo.short:''),x.f!=null?fmt1(x.f):'',x.e!=null?fmt1(x.e):'']}),
+      columnStyles:{0:{cellWidth:82},1:{halign:'center',cellWidth:25},2:{cellWidth:25},3:{halign:'center',cellWidth:25},4:{halign:'center',cellWidth:25}},
+      didParseCell:h=>{if(h.section==='body'&&h.column.index===2){const mo=moodOf(g[h.row.index].m);if(mo)h.cell.styles.fillColor=MC[String(mo.v)]}}})}
+    if(T&&S.reviews.length){sub('Wochenrückblick');table({head:[['Woche','Was hat mir gutgetan?','Was möchte ich anders machen?']],body:S.reviews.map(v=>['KW '+v.wk,pt(v.r.good||''),pt(v.r.change||'')]),columnStyles:{0:{cellWidth:18},1:{cellWidth:82},2:{cellWidth:82}}})}
+    const al=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn).filter(n=>actR(n).p===2),vk=Object.keys(state.vals||{});
+    if(vk.length){sub('Was mir wichtig ist');table({head:[['Lebensbereich','Was ich mehr tun möchte']],body:vk.map(v=>[pt(v),pt(state.vals[v]||'')]),columnStyles:{0:{cellWidth:50},1:{cellWidth:W-2*M-50}}})}
+    if(al.length){sub('Sehr angenehme Aktivitäten (aktuelle Liste)');table({head:[['Aktivität','In den letzten 30 Tagen']],body:al.map(n=>[pt(n),actR(n).f==null?'':pt(FRV[actR(n).f][2])]),columnStyles:{0:{cellWidth:W-2*M-50},1:{cellWidth:50}},didParseCell:h=>{if(h.section==='body'&&h.column.index===1&&actR(al[h.row.index]).f===0)h.cell.styles.fillColor=C.bad}})}
+  }
+  if(S.emo.length){
+    if(y>150)newPage();else y+=4;head('Gefühle','Punkt = an diesem Tag gespürt, grösser = stärker');y+=1;legend([[[63,175,134],'angenehm'],[[214,96,124],'unangenehm'],[[150,160,160],'eigene']]);
+    const all=POS.concat(NEG,state.custom);
+    weeks.forEach(m=>{
+      const ds=[0,1,2,3,4,5,6].map(i=>dayOf(addDays(m,i)));const nm={};ds.forEach(d=>{if(d)d.emo.forEach(n=>{nm[n]=1})});
+      const names=Object.keys(nm).sort((a,b)=>{const ia=all.indexOf(a),ib=all.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib)});if(!names.length)return;
+      if(y>240)newPage();sub(wl(m));
+      table({head:[['Gefühl'].concat(ds.map((d,i)=>pt(DS[i]+' '+addDays(m,i).getDate()+'.')))],body:names.map(n=>[pt(n),'','','','','','','']),
+        styles:{fontSize:7.6,cellPadding:1.1,minCellHeight:5.6},alternateRowStyles:{fillColor:[255,255,255]},
+        columnStyles:Object.assign({0:{cellWidth:42}},...[1,2,3,4,5,6,7].map(i=>({[i]:{cellWidth:(W-2*M-42)/7}}))),
+        didParseCell:h=>{if(h.section==='body'&&h.column.index>0&&!ds[h.column.index-1])h.cell.styles.fillColor=C.none},
+        didDrawCell:h=>{if(h.section!=='body'||h.column.index===0)return;const d=ds[h.column.index-1],n=names[h.row.index];if(!d||d.emo.indexOf(n)<0)return;
+          const lv=(d.inten||{})[n]||0,r=lv?[0,.9,1.35,1.8][lv]:1.2;doc.setFillColor(...(POS.indexOf(n)>-1?[63,175,134]:NEG.indexOf(n)>-1?[214,96,124]:[150,160,160]));doc.circle(h.cell.x+h.cell.width/2,h.cell.y+h.cell.height/2,r,'F')}});
+    });
+    if(T&&S.notes.length){sub('Tagesnotizen');table({head:[['Datum','Notiz']],body:S.notes.map(x=>[dl(x.dt),pt(x.t)]),columnStyles:{0:{cellWidth:20},1:{cellWidth:W-2*M-20}}})}
+  }
   const tdays=S.days.filter(d=>d.ten.length);
-  if(tdays.length){head('Spannung');
+  if(tdays.length){y+=4;head('Spannung','0 bis 100, pro Tag',40);
     table({head:[['Datum','Einträge','Ø','Höchster Wert','Einträge ab 70']],body:tdays.map(d=>[dl(d.dt),String(d.ten.length),String(Math.round(avgA(d.ten))),String(Math.max.apply(null,d.ten)),String(d.ten.filter(v=>v>=70).length||'')]),
       columnStyles:{0:{cellWidth:22},1:{halign:'center',cellWidth:40},2:{halign:'center',cellWidth:40},3:{halign:'center',cellWidth:40},4:{halign:'center',cellWidth:40}},
       didParseCell:h=>{if(h.section==='body'&&h.column.index===3)h.cell.styles.fillColor=ZC[tlv(+h.cell.raw)]}});
     if(T&&S.tenL.some(x=>x.n||x.s)){sub('Situationen und Skills');table({head:[['Datum','Zeit','Wert','Was war los?','Skill']],
       body:S.tenL.filter(x=>x.n||x.s).map(x=>[dl(x.dt),x.h+'-'+(x.h+1)+' Uhr',num(x.v)?String(x.v):'',pt(x.n||''),pt(x.s||'')]),
-      columnStyles:{0:{cellWidth:18},1:{cellWidth:20},2:{cellWidth:12,halign:'center'}},
+      columnStyles:{0:{cellWidth:18},1:{cellWidth:20},2:{cellWidth:12,halign:'center'},3:{cellWidth:76},4:{cellWidth:56}},
       didParseCell:h=>{if(h.section==='body'&&h.column.index===2&&h.cell.raw!=='')h.cell.styles.fillColor=ZC[tlv(+h.cell.raw)]}})}
   }
   const nights=S.days.filter(d=>d.sleep);
-  if(nights.length){head('Schlaf','Schlaftagebuch, jeweils die Nacht auf den genannten Tag');
+  if(nights.length){y+=4;head('Schlaf','Nacht für Nacht, jeweils die Nacht auf den genannten Tag',40);
     table({head:[['Nacht auf','Ins Bett','Einschl.','Wach nachts','Aufgew.','Aufgest.','Schlaf','SE','Qualität','Sonstiges']],
-      body:nights.map(d=>{const e=d.sleep,c=sleepCalc(e),mn=sleepMin(e);return [dl(d.dt),e.bed||'',num(e.sol)?e.sol+' Min.':'',(num(e.waso)?e.waso+' Min.':'')+(num(e.aw)?' ('+e.aw+'×)':''),e.wake||'',e.up||'',mn!=null?hShort(mn):'',c&&c.se!=null?Math.round(c.se)+' %':'',num(e.q)?SLEEPQ[e.q-1]:'',pt([num(e.nap)&&e.nap?'Nickerchen '+e.nap+' Min.':'',e.caf?'Koffein':'',num(e.alc)&&e.alc?'Alkohol '+e.alc:'',e.med?'Schlafmittel':''].filter(Boolean).join(', '))]}),
-      styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:17},1:{cellWidth:15},2:{cellWidth:15},3:{cellWidth:15},4:{cellWidth:15},5:{cellWidth:15},6:{cellWidth:15},7:{cellWidth:15},8:{cellWidth:21}}})}
-  }
-  // Essen: Raster immer, auch in der Übersicht
-  if(S.eatL.length){head('Essen',S.eatDays+' von '+S.n+' Tagen ausgefüllt');
+      body:nights.map(d=>{const e=d.sleep,c=sleepCalc(e),mn=sleepMin(e);return [dl(d.dt),e.bed||'',num(e.sol)?e.sol+' Min.':'',(num(e.waso)?e.waso+' Min.':'')+(num(e.aw)?' ('+e.aw+'x)':''),e.wake||'',e.up||'',mn!=null?hShort(mn):'',c&&c.se!=null?Math.round(c.se)+' %':'',num(e.q)?SLEEPQ[e.q-1]:'',pt([num(e.nap)&&e.nap?'Nickerchen '+e.nap+' Min.':'',e.caf?'Koffein':'',num(e.alc)&&e.alc?'Alkohol '+e.alc:'',e.med?'Schlafmittel':''].filter(Boolean).join(', '))]}),
+      styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:17},1:{cellWidth:15},2:{cellWidth:15},3:{cellWidth:15},4:{cellWidth:15},5:{cellWidth:15},6:{cellWidth:15},7:{cellWidth:15},8:{cellWidth:21},9:{cellWidth:W-2*M-143}},
+      didParseCell:h=>{if(h.section==='body'&&h.column.index===8){const e=nights[h.row.index].sleep;if(num(e.q))h.cell.styles.fillColor=MC[String(e.q-3)]}}})}
+  if(S.eatL.length){y+=4;head('Essen',S.eatDays+' von '+S.n+' Tagen ausgefüllt',40);
     const CPS={v:'E',l:'A',s:'S',f:'F'};
     const mk=e=>[e.x?'*':'',e.lc?'KV':''].concat(cpOf(e).map(c=>CPS[c]||c)).filter(Boolean).join(' ');
     const withMk=(t,e)=>{const m=mk(e);return t+(m?(t?' · ':'')+m:'')};
@@ -1801,27 +1875,23 @@ function buildPdf(){
         didParseCell:h=>{if(h.section!=='body'||h.column.index===0)return;const x=(cellE[h.row.index]||[])[h.column.index];if(!x)return;if(hot(x))h.cell.styles.fillColor=[244,190,204];else if(x.st==='skip')h.cell.styles.fillColor=C.bad;else if(x.st==='ok')h.cell.styles.fillColor=C.good}});
     }else table({head:[['Datum','Einträge (Uhrzeit)','Längste Pause']],
       body:edays.map(d=>{const es=d.eat.slice().sort((p,q)=>String(p.tm||'').localeCompare(String(q.tm||''))),mm=es.map(z=>tmin(z.tm)).filter(v=>v!=null);let gp=0;for(let i=1;i<mm.length;i++)gp=Math.max(gp,mm[i]-mm[i-1]);return [dl(d.dt),pt(es.map(z=>withMk(z.tm||'?',z)).join(', ')),gp?hShort(gp):'']}),
-      columnStyles:{0:{cellWidth:18},2:{cellWidth:24}},
+      columnStyles:{0:{cellWidth:18},1:{cellWidth:W-2*M-42},2:{cellWidth:24}},
       didParseCell:h=>{if(h.section==='body'&&h.column.index===2&&h.cell.raw&&parseInt(h.cell.raw)>=4)h.cell.styles.fillColor=C.bad}});
-    y-=4;doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mut);
-    doc.text(pt('* = Gefühl, zu viel gegessen · KV = Kontrollverlust · Ausgleich: E = Erbrechen, A = Abführ- oder Entwässerungsmittel, S = Sport, F = Fasten oder Auslassen'),M,y);y+=7;
+    y-=2;para('* = Gefühl, zu viel gegessen · KV = Kontrollverlust · Ausgleich: E = Erbrechen, A = Abführ- oder Entwässerungsmittel, S = Sport, F = Fasten oder Auslassen',7,C.mut);y+=3;
     if(T){sub('Einträge im Detail');table({head:[['Datum','Zeit','Mahlzeit','Gegessen und getrunken','Gefühl vorher / nachher','Markierungen','Situation, vermieden']],
       body:S.eatL.slice().sort((a,b)=>a.dt-b.dt||String(a.tm||'').localeCompare(String(b.tm||''))).map(x=>{const ml=x.m?((meals().find(m=>m.id===x.m)||{}).n||''):'';return [dl(x.dt),x.tm||'',pt(ml+(x.st?' ('+EST[x.st]+')':'')),pt(x.f||''),pt([x.fb,x.fa].filter(Boolean).join(' / ')),pt([x.x?'*':'',x.lc?'Kontrollverlust':''].concat(cpOf(x).map(cpName)).filter(Boolean).join(', ')),pt([x.k,x.av?'vermieden: '+x.av:''].filter(Boolean).join(' · '))]}),
-      styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:16},1:{cellWidth:10},2:{cellWidth:20},3:{cellWidth:40},4:{cellWidth:30},5:{cellWidth:30}}})}
+      styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:16},1:{cellWidth:10},2:{cellWidth:20},3:{cellWidth:40},4:{cellWidth:30},5:{cellWidth:30},6:{cellWidth:36}}})}
   }
-  if(T&&S.thought.length){head('Gedankenprotokolle');table({head:[['Datum','Situation','Gedanke','Dafür / dagegen','Ausgewogener Gedanke','Glaube','Gefühl']],
-    body:S.thought.map(x=>{const t=tsDt(x);return [t?dl(t):'',pt(x.s||''),pt((x.g||'')+(x.d&&x.d.length?' (Denkfallen: '+x.d.map(distName).join(', ')+')':'')),pt([x.p?'Dafür: '+x.p:'',x.c?'Dagegen: '+x.c:''].filter(Boolean).join(' · ')),pt(x.a||''),num(x.b1)?x.b1+' %'+(num(x.b2)?' -> '+x.b2+' %':''):'',pt((x.e||'')+(num(x.f1)?' '+x.f1+(num(x.f2)?' -> '+x.f2:''):''))]}),
-    styles:{fontSize:7.2,cellPadding:1.2},columnStyles:{0:{cellWidth:16},1:{cellWidth:32},2:{cellWidth:32},3:{cellWidth:32},4:{cellWidth:32},5:{cellWidth:18},6:{cellWidth:20}}})}
-  if(T&&S.worry.length){head('Abgelegte Sorgen');table({head:[['Datum','Sorge','Veränderbar?','Nächster Schritt']],body:S.worry.map(x=>{const t=tsDt(x);return [t?dl(t)+' '+hm(t):'',pt(x.t||''),x.c?pt(WC[x.c]):'',pt((x.s||'')+(x.s&&x.dn?' (erledigt)':''))]}),columnStyles:{0:{cellWidth:24},2:{cellWidth:28}}})}
-  if(T&&S.notes.length){head('Tagesnotizen');table({head:[['Datum','Notiz']],body:S.notes.map(x=>[dl(x.dt),pt(x.t)]),columnStyles:{0:{cellWidth:18}}})}
-  if(T&&S.good.length){head('Gute Dinge');table({head:[['Datum','Was war gut?','Wie kam es dazu?']],body:S.good.map(x=>[dl(x.dt),pt(x.t),pt(x.w||'')]),columnStyles:{0:{cellWidth:18}}})}
-  if(T&&S.reviews.length){head('Wochenrückblick');table({head:[['Woche','Was hat mir gutgetan?','Was möchte ich anders machen?']],body:S.reviews.map(v=>['KW '+v.wk,pt(v.r.good||''),pt(v.r.change||'')]),columnStyles:{0:{cellWidth:16}}})}
-  const al=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.actOwn).filter(n=>actR(n).p===2);
-  const vk=Object.keys(state.vals||{});
-  if(state.sumDetail&&!(S.ex||{}).plan&&(al.length||vk.length)){head('Verhaltensaktivierung','aktuelle Listen');
-    if(vk.length){sub('Was mir wichtig ist');table({head:[['Lebensbereich','Was ich mehr tun möchte']],body:vk.map(v=>[pt(v),pt(state.vals[v]||'')]),columnStyles:{0:{cellWidth:50}}})}
-    if(al.length){sub('Sehr angenehme Aktivitäten');table({head:[['Aktivität','In den letzten 30 Tagen']],body:al.map(n=>[pt(n),actR(n).f==null?'':pt(FRV[actR(n).f][2])]),columnStyles:{1:{cellWidth:50}},didParseCell:h=>{if(h.section==='body'&&h.column.index===1&&actR(al[h.row.index]).f===0)h.cell.styles.fillColor=C.bad}})}
-  }
+  if(T&&S.thought.length){y+=4;head('Gedankenprotokolle','',60);
+    S.thought.forEach(x=>{const t=tsDt(x),rows=[];
+      const r=(l,v)=>{if(v)rows.push([pt(l),pt(v)])};
+      r('Situation',x.s);r('Gedanke',(x.g||'')+(num(x.b1)?'  (geglaubt zu '+x.b1+' %)':''));r('Gefühl',(x.e||'')+(num(x.f1)?'  (Stärke '+x.f1+')':''));
+      if(x.d&&x.d.length)r('Denkfallen',x.d.map(distName).join(', '));r('Was dafür spricht',x.p);r('Was dagegen spricht',x.c);r('Anderer Blick',x.a);
+      if(num(x.b2)||num(x.f2))r('Danach',[num(x.b2)?'Gedanke geglaubt zu '+x.b2+' %':'',num(x.f2)?'Gefühl Stärke '+x.f2:''].filter(Boolean).join(', '));
+      if(y>250)newPage();
+      table({body:[[{content:pt((t?dl(t)+' '+hm(t):'')),colSpan:2,styles:{fillColor:C.soft,fontStyle:'bold'}}]].concat(rows),styles:{fontSize:8},alternateRowStyles:{fillColor:[255,255,255]},columnStyles:{0:{cellWidth:36,textColor:C.mut,fontStyle:'bold'},1:{cellWidth:W-2*M-36}}});y-=2});y+=2}
+  if(T&&S.worry.length){y+=4;head('Abgelegte Sorgen','',40);table({head:[['Datum','Sorge','Veränderbar?','Nächster Schritt']],body:S.worry.map(x=>{const t=tsDt(x);return [t?dl(t)+' '+hm(t):'',pt(x.t||''),x.c?pt(WC[x.c]):'',pt((x.s||'')+(x.s&&x.dn?' (erledigt)':''))]}),columnStyles:{0:{cellWidth:26},1:{cellWidth:66},2:{cellWidth:26},3:{cellWidth:64}}})}
+  if(T&&S.good.length){y+=4;head('Gute Dinge','',40);table({head:[['Datum','Was war gut?','Wie kam es dazu?']],body:S.good.map(x=>[dl(x.dt),pt(x.t),pt(x.w||'')]),columnStyles:{0:{cellWidth:20},1:{cellWidth:81},2:{cellWidth:81}}})}
   const n=doc.getNumberOfPages();
   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(7.3);doc.setTextColor(...C.mut);
     doc.text(pt('Selbstbeobachtung · '+(name?name+' · ':'')+'vertraulich · '+fmtDate(S.from)+' bis '+fmtDate(S.to)),M,290);doc.text('Seite '+i+' von '+n,W-M,290,{align:'right'})}
@@ -2085,6 +2155,24 @@ window.addEventListener('hashchange',()=>{const v=VIEWS[(location.hash||'').repl
 /* ---------- Sheet ---------- */
 const root=$('#sheet');let sh=null;
 const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}};
+function markSugg(){const i=$('#act-input');if(!i)return;const v=i.value.trim().toLowerCase();root.querySelectorAll('[data-act="sheet-sug"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v.toLowerCase()===v)))}
+const SITEURL='https://psych26.github.io/wochenbuch/';
+function proUrl(){const base=(!window.claude&&/^https?:$/.test(location.protocol))?location.origin+location.pathname:SITEURL;const ids=MODS.map(m=>m.id).filter(id=>sh.ids.indexOf(id)>-1);return ids.length?base+'?bereiche='+ids.map(id=>MODS.find(m=>m.id===id).hash).join(','):base}
+let qrP=null;
+function openProLink(){
+  sh={type:'pro',ids:[]};
+  showSheet(head('Für Fachpersonen','Link mit ausgewählten Bereichen')+'<p class="pnote" style="margin:-.4rem 0 1rem">Wähle die Bereiche, die die Person nutzen soll. Wer den Link öffnet, sieht genau diese Bereiche und kann später weitere dazunehmen. Mit dem Link werden keine Daten übertragen.</p>'
+    +'<div class="sugg dist" role="group" aria-label="Bereiche">'+MODS.map(m=>'<button type="button" data-act="pro-mod" data-v="'+m.id+'" aria-pressed="false">'+m.t+'</button>').join('')+'</div>'
+    +'<label class="fl" for="pro-url">Link</label><input type="text" id="pro-url" readonly>'
+    +'<div class="actions" style="margin-top:.7rem"><button type="button" class="btn primary" data-act="pro-copy">Link kopieren</button></div><p class="pnote" id="pro-msg" role="status" aria-live="polite"></p>'
+    +'<div id="pro-qr" class="qrbox" aria-label="QR-Code zum Link"></div><p class="pnote" style="margin:.4rem 0 0">Den QR-Code kannst du abfotografieren, als Bildschirmfoto speichern oder ausdrucken.</p>');
+  paintProLink();
+}
+function paintProLink(){
+  const u=proUrl(),i=$('#pro-url');if(i)i.value=u;const m=$('#pro-msg');if(m)m.textContent='';
+  if(!qrP)qrP=(window.qrcode?Promise.resolve():loadScript(LIBBASE+'qrcode-generator@1.4.4/qrcode.js')).catch(e=>{qrP=null;throw e});
+  qrP.then(()=>{const b=$('#pro-qr');if(!b||!window.qrcode)return;const q=qrcode(0,'M');q.addData(u);q.make();b.innerHTML=q.createSvgTag({cellSize:5,margin:3,scalable:true})}).catch(()=>{const b=$('#pro-qr');if(b)b.innerHTML='<p class="pnote">Der QR-Code braucht eine Internetverbindung.</p>'});
+}
 function softFocus(el){if(!el)return;if(coarse()&&/^(INPUT|TEXTAREA)$/.test(el.tagName)){const pn=root.querySelector('.panel');if(pn){pn.setAttribute('tabindex','-1');pn.focus({preventScroll:true})}}else el.focus()}
 function showSheet(html){root.innerHTML='<div class="overlay" data-act="scrim"><div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">'+html+'</div></div>';root.hidden=false;document.body.style.overflow='hidden'}
 function hideSheet(){root.hidden=true;root.innerHTML='';document.body.style.overflow='';const fk=sh&&sh.fk;sh=null;return fk}
@@ -2102,7 +2190,7 @@ function openCell(d,k){
    +'<div class="fl" id="kind-lbl">Art des Eintrags</div>'
    +'<div class="seg kind" role="radiogroup" aria-labelledby="kind-lbl"><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="0">Schon passiert</button><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="1">Geplant</button></div>'
    +'<label class="fl" for="act-input" id="act-lbl">Was hast du gemacht?</label><input type="text" id="act-input" maxlength="80" autocomplete="off">'
-   +'<div class="sugg" aria-label="Vorschläge">'+suggList().map(x=>'<button type="button" data-act="sheet-sug" data-v="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'
+   +(()=>{const L=suggList(),b=x=>'<button type="button" data-act="sheet-sug" data-v="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>';return '<div class="suggwrap">'+(L.own.length?'<p class="sugl">Für dich</p><div class="sugg" aria-label="Deine Vorschläge">'+L.own.map(b).join('')+'</div><p class="sugl">Alltag</p>':'')+'<div class="sugg" aria-label="Vorschläge aus dem Alltag">'+L.day.map(b).join('')+'</div></div>'})()
    +(idx<defs.length-1?'<div class="fl" id="dur-lbl">Wie lange?</div><div class="wseg" role="radiogroup" aria-labelledby="dur-lbl" id="dur-seg">'+[1,2,3,4].filter(n=>idx+n<=defs.length).map(n=>'<button type="button" role="radio" aria-checked="'+(n===1)+'" data-act="sheet-dur" data-v="'+n+'">'+n+' Std.</button>').join('')+'</div><p class="pnote" style="margin:-.1rem 0 1.1rem">Längere Einträge werden in die folgenden leeren Felder übernommen.</p>':'')
    +'<div id="plan-box"><div class="fl" id="dif-lbl">Wie schwierig wird das? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><div class="wseg" role="radiogroup" aria-labelledby="dif-lbl" style="margin-bottom:1rem">'+['leicht','mittel','schwierig'].map((l,i)=>'<button type="button" role="radio" aria-checked="false" data-act="sheet-dif" data-v="'+(i+1)+'">'+l+'</button>').join('')+'</div>'
    +'<button type="button" class="donebtn" data-act="sheet-done" aria-pressed="false"><i class="tick"></i><span></span></button></div>'
@@ -2114,7 +2202,7 @@ function openCell(d,k){
    +'<div class="actions">'+(e?'<button type="button" class="btn danger" data-act="sheet-clear">Löschen</button>':'')+'<span class="sp"></span>'
    +(idx<defs.length-1?'<button type="button" class="btn" data-act="sheet-savenext">Speichern, weiter</button>':'')
    +'<button type="button" class="btn primary" data-act="sheet-save">Speichern</button></div>');
-  const inp=$('#act-input');inp.value=(e&&e.t)||'';paintKind();paintMood();paintFE();softFocus(inp);
+  const inp=$('#act-input');inp.value=(e&&e.t)||'';markSugg();paintKind();paintMood();paintFE();softFocus(inp);
 }
 function paintKind(){
   root.querySelectorAll('[data-act="sheet-kind"]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===sh.pl));
@@ -2359,6 +2447,11 @@ const H={
     const name='wochenbuch-'+out.exported.slice(0,10)+'.json';download(name,JSON.stringify(out),'application/json');lsSet('wb1-lastbackup',String(Date.now()));backupMsg('Sicherung erstellt: '+name);
   },
   'backup-import':()=>{const f=$('#backup-file');if(f)f.click()},
+  'invite-yes':()=>{state.mods=state.invite.ids.slice();state.invite=null;state.modsEdit=false;scheduleSettings();render()},
+  'invite-no':()=>{state.invite=null;render()},
+  'pro-link':()=>openProLink(),
+  'pro-mod':el=>{const id=el.dataset.v,a=sh.ids,i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);el.setAttribute('aria-pressed',String(i<0));paintProLink()},
+  'pro-copy':()=>{const u=proUrl(),m=$('#pro-msg');try{navigator.clipboard.writeText(u).then(()=>{m.textContent='Link kopiert.'},()=>{m.textContent='Kopieren nicht möglich. Markiere den Link und kopiere ihn von Hand.'})}catch(e){m.textContent='Kopieren nicht möglich. Markiere den Link und kopiere ihn von Hand.'}},
   mod:el=>{const id=el.dataset.v,a=(state.mods||[]).slice(),i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);state.mods=MODS.map(m=>m.id).filter(x=>a.indexOf(x)>-1);state.modsEdit=true;scheduleSettings();render();focusFk('mod:'+id)},
   'mods-done':()=>{if(!(state.mods||[]).length)return;state.modsEdit=false;introDone();render()},
   'mods-edit':()=>{state.modsEdit=true;render()},
@@ -2428,7 +2521,7 @@ const H={
   'act-del':el=>{const n=el.dataset.n;state.actOwn=state.actOwn.filter(x=>x!==n);delete state.act[n];scheduleSettings();render()},
   scrim:(el,e)=>{if(e.target===el)closeAndFocus()},
   'sheet-close':()=>closeAndFocus(),
-  'sheet-sug':el=>{const i=$('#act-input');i.value=el.dataset.v;i.focus()},
+  'sheet-sug':el=>{const i=$('#act-input');i.value=el.dataset.v;markSugg()},
   'sheet-mood':el=>{const v=+el.dataset.v;sh.m=sh.m===v?null:v;paintMood()},
   'sheet-kind':el=>{sh.pl=+el.dataset.v;if(!sh.pl)sh.dn=0;paintKind()},
   'sheet-done':()=>{sh.dn=sh.dn?0:1;paintKind()},
@@ -2462,6 +2555,8 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('input',e=>{
   const id=e.target.id;
+  if(id==='act-input')markSugg();
+  if(id==='sum-talk')lsSet('wb1-talk',e.target.value);
   if(id==='custom-input')state.customDraft=e.target.value;
   else if(id==='note'){const v=e.target.value;if(v.trim())state.data.notes[state.emoDay]=v;else delete state.data.notes[state.emoDay];scheduleSave()}
   else if(id==='review-good'||id==='review-change'){const r=Object.assign({},state.data.review||{}),k=id==='review-good'?'good':'change',v=e.target.value;if(v.trim())r[k]=v;else delete r[k];state.data.review=r;scheduleSave()}
@@ -2525,7 +2620,9 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.s
 (async function boot(){
   await initStore();
   await loadSettings();
-  try{const q=new URLSearchParams(location.search).get('bereiche');if(q){const mp={};MODS.forEach(m=>{mp[m.id]=m.id;mp[m.hash]=m.id});const a=q.split(',').map(x=>mp[x.trim().toLowerCase()]).filter(Boolean);if(a.length){state.mods=MODS.map(m=>m.id).filter(id=>a.indexOf(id)>-1);scheduleSettings()}}}catch(e){}
+  try{const q=new URLSearchParams(location.search).get('bereiche');if(q){const mp={};MODS.forEach(m=>{mp[m.id]=m.id;mp[m.hash]=m.id});const a=MODS.map(m=>m.id).filter(id=>q.split(',').map(x=>mp[x.trim().toLowerCase()]).indexOf(id)>-1);
+    if(a.length){const cur=state.mods||[];if(!cur.length){state.mods=a;scheduleSettings();state.invite={ids:a,done:1}}else if(cur.join()!==a.join())state.invite={ids:a}}
+    try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}catch(e){}
   await loadWeek();
   state.loading=false;state.st=baseStatus();render();
   if(state.view==='sum'){buildSum();loadPdfLibs().catch(()=>{})}
