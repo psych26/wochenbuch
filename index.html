@@ -448,6 +448,8 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .modetabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);max-width:420px;margin:0 0 1rem}
 .modetabs button{border:0;background:transparent;padding:.65rem 1rem;border-radius:999px;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
 .modetabs button:hover{color:var(--ink)}
+.backup .modetabs{max-width:none}
+.backup .modetabs button{padding:.55rem .3rem;font-size:.88rem}
 .modetabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .info.tipbox{margin:0;padding:.85rem 1.1rem;border:1px solid var(--line);border-radius:18px;background:var(--accent-soft)}
 .info.tipbox summary{color:var(--ink)}
@@ -1932,8 +1934,8 @@ async function exportPdf(){
 function lastBackup(){const v=+lsGet('wb1-lastbackup');return v>0?v:null}
 function hasLocalData(){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('wb1:anon:2')===0)return true}}catch(e){}return false}
 function backupDue(){if(window.claude||!hasLocalData())return false;const l=lastBackup();return !l||Date.now()-l>30*864e5}
-function privacyHTML(){
-  const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>',hd='<h3 style="font-size:1.05rem">Was mit deinen Daten geschieht</h3>';
+function privacyHTML(nh){
+  const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>',hd=nh?'':'<h3 style="font-size:1.05rem">Was mit deinen Daten geschieht</h3>';
   if(store.mode==='cloud')return '<div class="privacy">'+hd+li([
     '<b>Wo:</b> Deine Einträge werden in deinem Claude-Konto gespeichert, also auf den Servern von Anthropic. So siehst du sie auf allen Geräten, auf denen du mit diesem Konto angemeldet bist.',
     '<b>Wer sie sieht:</b> Sie liegen in einem privaten Bereich. Die Person, die diese Seite erstellt hat, kann sie nicht lesen, und andere, die die Seite öffnen, auch nicht.',
@@ -1954,12 +1956,18 @@ function privacyHTML(){
 }
 function backupHTML(){
   if(window.claude)return '<details class="card backup more"'+(state.dataOpen?' open':'')+'><summary><span>Deine Daten</span></summary><div class="stack" style="gap:.9rem;margin-top:.9rem">'+privacyHTML()+'</div></details>';
-  const l=lastBackup(),due=backupDue(),pin=!!pinData();
-  return '<details class="card backup more"'+(state.dataOpen?' open':'')+'><summary><span>Deine Daten, Sicherung und Sperre</span>'+(due?'<small>Sicherung empfohlen</small>':'')+'</summary><div class="stack" style="gap:.9rem;margin-top:.9rem">'+privacyHTML()+'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">Daten sichern</h3><p class="pnote">Sichere deine Einträge gelegentlich als Datei, zum Beispiel vor einem Gerätewechsel oder bevor du Browserdaten löschst.</p></div>' 
+  const l=lastBackup(),due=backupDue(),pin=!!pinData(),t=state.dataTab||(due?'save':'info');
+  const tb=(v,n)=>'<button data-act="data-tab" data-v="'+v+'" aria-pressed="'+(t===v)+'">'+n+'</button>';
+  let h='<details class="card backup more"'+(state.dataOpen?' open':'')+'><summary><span>Deine Daten, Sicherung und Sperre</span>'+(due?'<small>Sicherung empfohlen</small>':'')+'</summary><div class="stack" style="gap:.9rem;margin-top:.9rem">'
+   +'<div class="modetabs three" role="group" aria-label="Bereich" style="margin:0;box-shadow:none">'+tb('info','Deine Daten')+tb('save','Sichern')+tb('pin','Sperre')+'</div>';
+  if(t==='info')h+=privacyHTML(true);
+  else if(t==='save')h+='<p class="pnote">Sichere deine Einträge gelegentlich als Datei, zum Beispiel vor einem Gerätewechsel oder bevor du Browserdaten löschst. Die Datei ist nicht verschlüsselt, bewahre sie gut auf.</p>'
    +(due?'<p class="hint warn" style="margin:0">'+(l?'Deine letzte Sicherung ist über einen Monat her.':'Du hast deine Daten noch nie gesichert.')+' Sichere sie am besten jetzt.</p>':(l?'<p class="pnote">Letzte Sicherung: '+fmtDate(new Date(l))+'</p>':''))
    +'<div class="actions"><button class="btn" data-act="backup-export">Daten sichern</button><button class="btn" data-act="backup-import">Daten wiederherstellen</button><input type="file" id="backup-file" accept="application/json,.json" hidden></div>'
    +'<p class="pnote" id="backup-msg" role="status">'+esc(state.backupMsg||'Beim Wiederherstellen werden Einträge der gleichen Wochen ersetzt.')+'</p>'
-   +'<div style="border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.6rem"><h3 style="font-size:1.05rem">Sperre mit PIN</h3><p class="pnote">'+(pin?'Die Seite ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die Seite mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div></div></details>';
+;
+  else h+='<div style="display:grid;gap:.6rem"><p class="pnote">'+(pin?'Die Seite ist mit einer PIN geschützt. Nach 5 Minuten im Hintergrund wird sie wieder gesperrt.':'Wenn andere dein Gerät benutzen, kannst du die Seite mit einer PIN schützen.')+' Die PIN schützt vor neugierigen Blicken, die Einträge selbst werden nicht verschlüsselt.</p><div class="actions">'+(pin?'<button class="btn" data-act="pin-set">PIN ändern</button><button class="btn" data-act="pin-off">Sperre aufheben</button>':'<button class="btn" data-act="pin-set">PIN einrichten</button>')+'</div></div>';
+  return h+'</div></details>';
 }
 const PINK='wb1-pin';
 function pinData(){try{return JSON.parse(lsGet(PINK)||'null')}catch(e){return null}}
@@ -2362,6 +2370,7 @@ const H={
   'today-worry':()=>go('worry'),
   'today-backup':()=>{const b=$('.backup');if(b)b.scrollIntoView({behavior:'smooth'})},
   'concern-close':()=>{lsSet('wb1-concern-'+dstr(today0()),'1');render()},
+  'data-tab':el=>{state.dataTab=el.dataset.v;render()},
   'pin-set':()=>openPin(),
   'pin-off':()=>{try{localStorage.removeItem(PINK)}catch(e){}render()},
   'lock-k':el=>lockKey(el.dataset.v),
