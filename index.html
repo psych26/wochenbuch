@@ -487,6 +487,8 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .concern p{margin:.4rem 0 .9rem}
 .foot{text-align:center;margin:0}
 .invite{border:1.5px solid var(--accent);background:var(--accent-soft)}
+.a2hs{margin:.6rem 0 0;padding-left:1.3rem;display:grid;gap:.4rem}
+.a2h{font-size:1rem;margin:1rem 0 0}
 .invite .actions{margin-top:.8rem}
 .qrbox{margin-top:1rem;width:min(240px,70vw);background:#fff;border-radius:12px;border:1px solid var(--line)}
 .qrbox svg{display:block;width:100%;height:auto}
@@ -979,6 +981,24 @@ function concernHTML(){
   if(hi<2&&hl<3)return '';
   return '<section class="card concern" role="note"><div class="hbh"><h2>Eine schwere Woche</h2><button class="iconbtn sm" data-act="concern-close" aria-label="Hinweis für heute schliessen">'+ICO.x+'</button></div><p>Du hast diese Woche '+(hi>=2?'mehrmals sehr hohe Anspannung':'an mehreren Tagen Hoffnungslosigkeit')+' eingetragen. Das klingt nach einer schweren Zeit. Vielleicht hilft dir jetzt dein Krisenplan, oder sprich mit jemandem, dem du vertraust.</p><div class="actions"><button class="btn" data-act="go" data-v="kit">Mein Krisenplan</button><a class="btn" href="tel:143" style="text-decoration:none">Die Dargebotene Hand, 143</a></div></section>';
 }
+let a2hsEvt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();a2hsEvt=e;if(state.view==='home')render()});
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const devOS=()=>{const u=navigator.userAgent;return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'other'};
+function a2hsSteps(os){
+  if(os==='ios')return '<ol class="a2hs"><li>Öffne die Seite in Safari.</li><li>Tippe auf das Teilen-Symbol, das Quadrat mit dem Pfeil nach oben. Je nach Ansicht findest du es unter «…».</li><li>Wähle «Zum Home-Bildschirm». Falls du es nicht siehst, scrolle in der Liste etwas nach unten.</li><li>Tippe auf «Hinzufügen».</li></ol>';
+  if(os==='android')return '<ol class="a2hs"><li>Öffne die Seite in Chrome.</li><li>Tippe oben rechts auf die drei Punkte ⋮.</li><li>Wähle «Zum Startbildschirm hinzufügen» oder «App installieren».</li><li>Bestätige mit «Hinzufügen» oder «Installieren».</li></ol>';
+  return '<h3 class="a2h">iPhone und iPad</h3>'+a2hsSteps('ios')+'<h3 class="a2h">Android</h3>'+a2hsSteps('android')+'<p class="pnote">Am Computer kannst du die Seite in Chrome oder Edge über das Symbol rechts in der Adressleiste installieren oder einfach als Lesezeichen speichern.</p>';
+}
+function a2hsWhy(){return '<p style="margin:0">Dann öffnest du diese Seite mit einem Tipp, wie ein eigenes Programm mit eigenem Symbol, ohne Adressleiste und auch ohne Internet.'+(devOS()==='ios'?' Auf dem iPhone hat das noch einen wichtigen Vorteil: Safari löscht die Einträge dann nicht, wenn du die Seite länger nicht öffnest.':'')+'</p>'}
+function a2hsHTML(){
+  if(window.claude||isStandalone()||!state.introSeen||lsGet('wb1-a2hs')==='1')return '';
+  const os=devOS();if(os==='other')return '';
+  return '<section class="card a2hscard" aria-labelledby="a2hs-h"><h2 id="a2hs-h" style="font-size:1.15rem">Auf den Home-Bildschirm legen</h2>'+a2hsWhy()
+    +(os==='android'&&a2hsEvt?'':'<details class="info" style="margin-top:.7rem;padding-top:.6rem"><summary>So geht es</summary>'+a2hsSteps(os)+'</details>')
+    +'<div class="actions" style="margin-top:.8rem">'+(os==='android'&&a2hsEvt?'<button class="btn primary" data-act="a2hs-go">Jetzt hinzufügen</button>':'')+'<button class="btn" data-act="a2hs-hide">Nicht mehr anzeigen</button></div></section>';
+}
+function openA2hs(){sh={type:'a2hs'};showSheet(head('Auf den Home-Bildschirm legen','So geht es')+a2hsWhy()+(isStandalone()?'<p class="hint" style="margin-top:.8rem">Du nutzt die Seite bereits vom Home-Bildschirm aus.</p>':'')+'<div style="margin-top:.8rem">'+a2hsSteps(devOS())+'</div>')}
 function inviteHTML(){
   const v=state.invite;if(!v)return '';const nm=v.ids.map(id=>(MODS.find(m=>m.id===id)||{}).t).join(', ');
   if(v.done)return '<section class="card invite" role="status"><p style="margin:0"><b>Für dich eingeschaltet:</b> '+esc(nm)+'. Weitere Bereiche kannst du unten unter «Bereiche anpassen» jederzeit dazunehmen.</p><div class="actions"><button class="btn" data-act="invite-no">Verstanden</button></div></section>';
@@ -990,12 +1010,12 @@ function homeHTML(){
   let h='<div class="stack">',sumCard='';
   if(!sel.length||state.modsEdit)h+=modsHTML();
   else{
-    h+=inviteHTML()+concernHTML()+todayHTML();
+    h+=inviteHTML()+concernHTML()+todayHTML()+a2hsHTML();
     h+='<div class="homehead"><h2>Meine Bereiche</h2><button class="chipbtn" data-act="mods-edit">Bereiche anpassen</button></div>';
     GROUPS.forEach(g=>{const ms=sel.filter(m=>g[1].indexOf(m.id)>-1);if(ms.length)h+='<div class="ghd">'+g[0]+'</div><div class="homegrid rows">'+ms.map(toolCard).join('')+'</div>'});
     sumCard='<div class="homegrid rows"><a class="tool row" href="#zusammenfassung" data-act="go" data-v="sum"><span class="ti">'+svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>','',24)+'</span><span class="tx"><b>Rückblick</b><small>Die wichtigsten Punkte für einen Zeitraum, den du wählst, als Text oder PDF.</small></span><span class="arr" aria-hidden="true">'+ICO.r+'</span></a></div>';
   }
-  h+=crisisHTML()+sumCard+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p><p class="foot"><button class="linkbtn" data-act="pro-link">Für Fachpersonen: Link mit ausgewählten Bereichen erstellen</button></p>';
+  h+=crisisHTML()+sumCard+backupHTML()+'<p class="pnote foot">Diese Seite ersetzt keine Behandlung, stellt keine Diagnose und ist kein Notfalldienst.</p><p class="foot"><button class="linkbtn" data-act="a2hs-how">Auf den Home-Bildschirm legen</button></p><p class="foot"><button class="linkbtn" data-act="pro-link">Für Fachpersonen: Link mit ausgewählten Bereichen erstellen</button></p>';
   return h+'</div>';
 }
 
@@ -2053,7 +2073,7 @@ function privacyHTML(nh){
     web?'<b>Was das Internet trotzdem mitbekommt:</b> Die Seite wird von GitHub (Microsoft) geladen. Wie bei jeder Website sieht GitHub dabei, dass deine Internetverbindung die Seite aufgerufen hat, aber nicht, was du einträgst. Nach dem ersten Besuch funktioniert die Seite auch ohne Internet.'
        :'<b>Was das Internet trotzdem mitbekommt:</b> Diese Datei lädt Schriften von Google Fonts und für PDFs ein Werkzeug von jsDelivr. Diese Dienste sehen deine Internetadresse, aber nicht, was du einträgst.',
     '<b>Auf dem Gerät:</b> Die Einträge sind nicht verschlüsselt gespeichert. Wer dein entsperrtes Gerät benutzt und sich auskennt, könnte sie lesen. Die PIN unten hilft gegen neugierige Blicke, ersetzt aber keine Geräte-Sperre.',
-    '<b>Verlorengehen:</b> Wenn du Browserdaten löschst, im privaten Modus surfst oder das Gerät wechselst, sind die Einträge weg. Auf iPhone und iPad kann Safari sie löschen, wenn du die Seite längere Zeit nicht öffnest. Das passiert nicht, wenn du sie zum Home-Bildschirm hinzufügst.',
+    '<b>Verlorengehen:</b> Wenn du Browserdaten löschst, im privaten Modus surfst oder das Gerät wechselst, sind die Einträge weg. Auf iPhone und iPad kann Safari sie löschen, wenn du die Seite längere Zeit nicht öffnest. Das passiert nicht, wenn du sie zum Home-Bildschirm hinzufügst. <button class="linkbtn" data-act="a2hs-how" style="padding:0">So geht es</button>',
     '<b>Sicherungsdatei und PDF:</b> Beide sind nicht verschlüsselt. Wer die Datei hat, kann alles lesen. Bewahre sie gut auf und überlege, ob du sie per Mail oder in einen Cloud-Ordner legen willst.'])+'</div>';
 }
 function backupHTML(){
@@ -2450,6 +2470,9 @@ const H={
   'invite-yes':()=>{state.mods=state.invite.ids.slice();state.invite=null;state.modsEdit=false;scheduleSettings();render()},
   'invite-no':()=>{state.invite=null;render()},
   'pro-link':()=>openProLink(),
+  'a2hs-how':()=>openA2hs(),
+  'a2hs-hide':()=>{lsSet('wb1-a2hs','1');render()},
+  'a2hs-go':()=>{if(!a2hsEvt)return;const e=a2hsEvt;a2hsEvt=null;try{e.prompt();e.userChoice.then(r=>{if(r&&r.outcome==='accepted')lsSet('wb1-a2hs','1');render()})}catch(x){render()}},
   'pro-mod':el=>{const id=el.dataset.v,a=sh.ids,i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);el.setAttribute('aria-pressed',String(i<0));paintProLink()},
   'pro-copy':()=>{const u=proUrl(),m=$('#pro-msg');try{navigator.clipboard.writeText(u).then(()=>{m.textContent='Link kopiert.'},()=>{m.textContent='Kopieren nicht möglich. Markiere den Link und kopiere ihn von Hand.'})}catch(e){m.textContent='Kopieren nicht möglich. Markiere den Link und kopiere ihn von Hand.'}},
   mod:el=>{const id=el.dataset.v,a=(state.mods||[]).slice(),i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);state.mods=MODS.map(m=>m.id).filter(x=>a.indexOf(x)>-1);state.modsEdit=true;scheduleSettings();render();focusFk('mod:'+id)},
