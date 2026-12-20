@@ -456,6 +456,11 @@ label.fl,.fl{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
 .info.tipbox summary{color:var(--ink)}
 .info a{color:var(--accent);font-weight:700}
 .info.tipbox[open]{padding-bottom:1.1rem}
+.distinfo{border-top:0;margin:.1rem 0 .7rem;padding:0}
+.distinfo dl{margin:.6rem 0 0;display:grid;gap:.55rem;max-width:64ch}
+.distinfo dt{font-weight:700;font-size:.94rem}
+.distinfo dd{margin:0;font-size:.92rem;color:var(--ink)}
+.distinfo dd span{display:block;color:var(--muted);font-style:italic}
 .info ul{margin:.6rem 0 0;padding-left:1.15rem;display:grid;gap:.35rem;font-size:.94rem;max-width:64ch}
 /* Startseite kompakt */
 .ghd{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.5rem 0 -.5rem}
@@ -1280,7 +1285,7 @@ function actHTML(){
   });
   return h+infoHTML('act')+'</section></div>';
 }
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('thcfg'))state.thcfgOpen=d.open;if(d&&d.classList&&d.classList.contains('more'))state.dataOpen=d.open;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('thcfg'))state.thcfgOpen=d.open;if(d&&d.classList&&d.classList.contains('more'))state.dataOpen=d.open;if(d&&d.classList&&d.classList.contains('gridcfg'))state.gridOpen=d.open;if(d&&d.classList&&d.classList.contains('eatcfg'))state.eatCfgOpen=d.open;if(d&&d.classList&&d.classList.contains('actcat'))state.actOpen[+d.dataset.ci]=d.open;if(d&&d.classList&&d.classList.contains('tipbox'))state.tipsOpen=d.open;if(d&&d.classList&&d.classList.contains('distinfo'))state.distOpen=d.open},true);
 
 /* Positives Tagebuch */
 const goodOf=d=>(state.data.good[d]||[]).filter(x=>x&&x.t&&x.t.trim());
@@ -1298,7 +1303,7 @@ function goodHTML(){
 
 /* Gedankenprotokoll */
 const TSTEPS=['Situation','Gedanke und Gefühl','Prüfen','Neu einschätzen'];
-const DIST=[['sw','Schwarz-Weiss-Denken','alles oder nichts, ohne Zwischentöne'],['ka','Katastrophisieren','das Schlimmste erwarten'],['gl','Gedankenlesen','zu wissen glauben, was andere denken'],['wa','Wahrsagen','sicher sein, wie es ausgehen wird'],['ue','Verallgemeinern','aus einem Ereignis eine Regel machen, «immer», «nie»'],['ab','Positives abwerten','Gutes zählt nicht oder ist Zufall'],['em','Gefühl als Beweis','«Ich fühle es, also ist es so»'],['mu','Muss-Sätze','strenge Regeln mit «muss» und «sollte»'],['et','Etikettieren','sich oder andere mit einem Wort abstempeln'],['pe','Personalisieren','sich für alles verantwortlich fühlen']];
+const DIST=[['sw','Schwarz-Weiss-Denken','alles oder nichts, ohne Zwischentöne','«Wenn es nicht perfekt ist, habe ich versagt.»'],['ka','Katastrophisieren','das Schlimmste erwarten','«Wenn ich das vergesse, verliere ich bestimmt meine Stelle.»'],['gl','Gedankenlesen','zu wissen glauben, was andere denken','«Sie findet mich sicher langweilig.»'],['wa','Wahrsagen','sicher sein, wie es ausgehen wird','«Das klappt sowieso nicht.»'],['ue','Verallgemeinern','aus einem Ereignis eine Regel machen, «immer», «nie»','«Nie gelingt mir etwas.»'],['ab','Positives abwerten','Gutes zählt nicht oder ist Zufall','«Das Lob war nur aus Höflichkeit.»'],['em','Gefühl als Beweis','«Ich fühle es, also ist es so»','«Ich fühle mich dumm, also bin ich dumm.»'],['mu','Muss-Sätze','strenge Regeln mit «muss» und «sollte»','«Ich darf nie Fehler machen.»'],['et','Etikettieren','sich oder andere mit einem Wort abstempeln','«Ich bin ein Versager.»'],['pe','Personalisieren','sich für alles verantwortlich fühlen','«Sie ist schlecht gelaunt, sicher wegen mir.»']];
 const distName=id=>{const x=DIST.find(d=>d[0]===id);return x?x[1]:id};
 function thoughtHTML(){
   const list=state.data.thought.map((x,i)=>({x:x,i:i})).sort((a,b)=>String(b.x.ts).localeCompare(String(a.x.ts)));
@@ -1863,7 +1868,7 @@ function buildForm(id,w){
       const r=d.cell.raw;if(d.section==='body'&&r&&r.box){doc.setDrawColor(...C.ink);doc.setLineWidth(.3);doc.rect(d.cell.x+1.8,d.cell.y+d.cell.height/2-1.7,3.4,3.4)}
       if(dd)dd(d)}}));return doc.lastAutoTable.finalY};
   const g=(t,st)=>({content:pt(t),styles:Object.assign({textColor:C.hint,fontSize:7.6,halign:'center'},st||{})});
-  const ex=t=>({content:pt(t),styles:{textColor:C.hint,fontStyle:'italic',fillColor:C.soft}});
+  const ex=t=>({content:pt(t),styles:{textColor:C.hint,fontStyle:'italic',fillColor:C.soft,minCellHeight:8}});
   const sec=(t,n)=>[{content:pt(t),colSpan:n||8,styles:{fillColor:C.soft,fontStyle:'bold',textColor:C.ink}}];
   const eq=(first,n)=>{const cs={0:{cellWidth:first,fontStyle:'bold',halign:'left'}},cw=(W-2*M-first)/n;for(let i=1;i<=n;i++)cs[i]={cellWidth:cw};return cs};
   const fit=(y,rows,max,min)=>Math.max(min||6,Math.min(max,(H-15-y)/rows-.2));
@@ -2276,7 +2281,7 @@ function paintThought(){
   if(st===2)b+='<label class="fl" for="th-g">Was ging dir durch den Kopf?</label><textarea id="th-g" maxlength="500" placeholder="z. B. «Ich mache sowieso alles falsch.»">'+esc(x.g||'')+'</textarea>'+sc('b1','Wie stark glaubst du diesen Gedanken? (in %)')
     +'<label class="fl" for="th-e" style="margin-top:1rem">Welches Gefühl hattest du?</label><input type="text" id="th-e" maxlength="60" autocomplete="off" placeholder="z. B. Traurigkeit, Angst, Ärger" value="'+esc(x.e||'')+'">'+sc('f1','Wie stark war das Gefühl? (0 bis 100)');
   if(st===3)b+=(x.g?'<p class="hint">Dein Gedanke: «'+esc(x.g)+'»</p>':'')+'<label class="fl" for="th-p">Was spricht für den Gedanken?</label><textarea id="th-p" maxlength="600" placeholder="Welche Fakten passen dazu?">'+esc(x.p||'')+'</textarea>'
-    +'<div class="fl" style="margin-top:1rem">Erkennst du eine Denkfalle? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><div class="sugg dist">'+DIST.map(d=>'<button type="button" data-act="th-dist" data-v="'+d[0]+'" aria-pressed="'+((x.d||[]).indexOf(d[0])>-1)+'" title="'+esc(d[2])+'">'+d[1]+'</button>').join('')+'</div><details class="info" style="margin:0 0 1rem;padding-top:.6rem"><summary>Was bedeuten die Denkfallen?</summary><ul>'+DIST.map(d=>'<li><strong>'+d[1]+':</strong> '+d[2]+'</li>').join('')+'</ul></details>'
+    +'<div class="fl" style="margin-top:1rem">Erkennst du eine Denkfalle? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><details class="info distinfo"'+(state.distOpen?' open':'')+'><summary>Was bedeuten die Denkfallen?</summary><p>Denkfallen sind typische Denkmuster, in die alle Menschen manchmal geraten, besonders unter Stress. Oft passen mehrere. Es geht nicht darum, ob der Gedanke falsch ist, sondern darum, ihn genauer anzuschauen.</p><dl>'+DIST.map(d=>'<dt>'+d[1]+'</dt><dd>'+esc(d[2].charAt(0).toUpperCase()+d[2].slice(1))+(/»$/.test(d[2])?'':'.')+' <span>'+esc(d[3])+'</span></dd>').join('')+'</dl></details><div class="sugg dist">'+DIST.map(d=>'<button type="button" data-act="th-dist" data-v="'+d[0]+'" aria-pressed="'+((x.d||[]).indexOf(d[0])>-1)+'" title="'+esc(d[2])+'">'+d[1]+'</button>').join('')+'</div>'
     +'<label class="fl" for="th-c">Was spricht gegen den Gedanken?</label><textarea id="th-c" maxlength="600" placeholder="Welche Fakten passen nicht dazu? Was würdest du einer guten Freundin sagen?">'+esc(x.c||'')+'</textarea>'
     +'<label class="fl" for="th-a" style="margin-top:1rem">Wie kannst du es auch sehen?</label><textarea id="th-a" maxlength="500" placeholder="Ein ausgewogener, realistischer Gedanke">'+esc(x.a||'')+'</textarea>';
   if(st===4)b+=(x.g?'<p class="hint">Dein erster Gedanke: «'+esc(x.g)+'»</p>':'')+sc('b2','Wie stark glaubst du ihn jetzt? (in %)')+sc('f2','Wie stark ist das Gefühl'+(x.e?' ('+esc(x.e)+')':'')+' jetzt?');
