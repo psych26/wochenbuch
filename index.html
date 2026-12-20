@@ -675,7 +675,8 @@ const MOODS=[
 const SLEEPQ=['sehr schlecht','schlecht','mittel','gut','sehr gut'];
 const POS=['Glück','Zufriedenheit','Stolz','Zuversicht','Begeisterung','Freude','Liebe','Dankbarkeit','Mitgefühl','Zuneigung','Ruhe','Interesse','Überraschung'];
 const NEG=['Angst','Panik','Schmerz','Traurigkeit','Einsamkeit','Hoffnungslosigkeit','Neid','Eifersucht','Schuld','Ohnmacht','Scham','Ärger','Ekel','Verachtung','Groll'];
-const SUGG=['Schlafen','Aufstehen und Körperpflege','Essen','Arbeit oder Ausbildung','Haushalt','Einkaufen','Unterwegs','Bewegung oder Sport','Freunde oder Familie','Handy oder Social Media','Fernsehen oder Netflix','Ausruhen','Im Bett liegen'];
+const SUGG=['Arbeit oder Ausbildung','Essen','Haushalt','Freunde oder Familie','Handy oder Social Media','Fernsehen oder Netflix','Im Bett liegen','Unterwegs','Einkaufen','Bewegung oder Sport','Ausruhen','Aufstehen und Körperpflege','Schlafen'];
+const SUGGTODO=['Haushalt','Einkaufen','Wäsche waschen','Administratives erledigen','Bewegung oder Sport','Jemandem schreiben oder anrufen'];
 const LEVELS=['leicht','mittel','stark'];
 const WC={ja:'Kann ich angehen',nein:'Kann ich nicht ändern',unklar:'Weiss nicht'};
 const MODS=[
@@ -1287,11 +1288,30 @@ function actFav(){const all=ACTS.reduce((a,c)=>a.concat(c[1]),[]).concat(state.a
 const suggWords=t=>String(t).toLowerCase().split(/[^a-zäöüéèà]+/).filter(w=>w.length>3&&['oder','und','gehen','sein','treiben','machen'].indexOf(w)<0);
 function suggOverlap(a,b){const A=suggWords(a),B=suggWords(b);return a.toLowerCase()===b.toLowerCase()||A.some(w=>B.indexOf(w)>-1)}
 function suggList(){
-  const own=[],cnt={},seen=t=>own.some(x=>suggOverlap(x,t));
-  for(const k in state.data.plan){const t=(state.data.plan[k].t||'').trim();if(t)cnt[t]=(cnt[t]||0)+1}
-  Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).forEach(t=>{if(own.length<4&&!seen(t))own.push(t)});
-  actFav().forEach(t=>{if(own.length<6&&!seen(t))own.push(t)});
-  return {own:own,day:SUGG.filter(t=>!seen(t))};
+  const take=(src,max,out,avoid)=>{const res=[];src.forEach(t=>{if(res.length<max&&!res.some(x=>suggOverlap(x,t))&&!(avoid||[]).some(x=>suggOverlap(x,t)))res.push(t)});return res};
+  if(sh&&sh.pl){
+    const good=take((state.pastGood||[]).concat(actFav()),4);
+    const todo=take((state.pastOpen||[]).concat(SUGGTODO),4,null,good);
+    return [{l:'Tut dir gut',a:good},{l:'Kommt sonst zu kurz',a:todo}].filter(g=>g.a.length);
+  }
+  const cnt={};for(const k in state.data.plan){const t=(state.data.plan[k].t||'').trim();if(t)cnt[t]=(cnt[t]||0)+1}
+  const own=take(Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).concat(state.pastGood||[],actFav()),6);
+  const day=take(SUGG,7,null,own);
+  return own.length?[{l:'Für dich',a:own},{l:'Alltag',a:day}]:[{l:'',a:day}];
+}
+function suggHTML(){const b=x=>'<button type="button" data-act="sheet-sug" data-v="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>';
+  return suggList().map(g=>(g.l?'<p class="sugl">'+g.l+'</p>':'')+'<div class="sugg" aria-label="'+(g.l||'Vorschläge')+'">'+g.a.map(b).join('')+'</div>').join('')}
+function paintSugg(){const b=$('#sugg-box');if(b){b.innerHTML=suggHTML();markSugg()}}
+let pastP=null;
+function loadPastSugg(){
+  if(pastP&&Date.now()-state.pastAt<5*60e3)return;state.pastAt=Date.now();
+  const t=today0();pastP=collectRange({from:addDays(t,-28),to:t,n:29}).then(S=>{
+    const done=S.plan.filter(e=>!(e.pl&&!e.dn));
+    state.pastGood=topBy(actGroups(done),'m',6,.5,true).map(x=>x.name);
+    const oc={};S.plan.filter(e=>e.pl&&!e.dn&&e.t).forEach(e=>{const t=e.t.trim();oc[t]=(oc[t]||0)+1});
+    state.pastOpen=Object.keys(oc).sort((a,b)=>oc[b]-oc[a]).slice(0,3);
+    if(sh&&sh.type==='cell')paintSugg();
+  }).catch(()=>{});
 }
 function actRow(n,own){
   const r=actR(n),id=esc(n);
@@ -2203,6 +2223,7 @@ const head=(eyebrow,title)=>'<div class="phead"><div><p class="eyebrow">'+eyebro
 const scaleHTML=(act,lbl)=>'<div class="fl" id="'+act+'-lbl">'+lbl+'</div><div class="scale" role="radiogroup" aria-labelledby="'+act+'-lbl">'+[0,1,2,3,4,5,6,7,8,9,10].map(v=>'<button type="button" role="radio" aria-checked="false" data-act="'+act+'" data-v="'+v+'">'+v+'</button>').join('')+'</div>';
 
 function openCell(d,k){
+  loadPastSugg();
   const defs=slotDefs(),idx=defs.findIndex(x=>x.k===String(k)),sl=defs[idx]||defs[0],e=cellGet(d,sl.k);
   let pl=0;
   if(e){pl=e.pl?1:0}else{const st=new Date(dayDate(d));st.setHours(sl.h,0,0,0);pl=st>new Date()?1:0}
@@ -2211,7 +2232,7 @@ function openCell(d,k){
    +'<div class="fl" id="kind-lbl">Art des Eintrags</div>'
    +'<div class="seg kind" role="radiogroup" aria-labelledby="kind-lbl"><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="0">Schon passiert</button><button type="button" role="radio" aria-checked="false" data-act="sheet-kind" data-v="1">Geplant</button></div>'
    +'<label class="fl" for="act-input" id="act-lbl">Was hast du gemacht?</label><input type="text" id="act-input" maxlength="80" autocomplete="off">'
-   +(()=>{const L=suggList(),b=x=>'<button type="button" data-act="sheet-sug" data-v="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>';return '<div class="suggwrap">'+(L.own.length?'<p class="sugl">Für dich</p><div class="sugg" aria-label="Deine Vorschläge">'+L.own.map(b).join('')+'</div><p class="sugl">Alltag</p>':'')+'<div class="sugg" aria-label="Vorschläge aus dem Alltag">'+L.day.map(b).join('')+'</div></div>'})()
+   +'<div class="suggwrap" id="sugg-box"></div>'
    +(idx<defs.length-1?'<div class="fl" id="dur-lbl">Wie lange?</div><div class="wseg" role="radiogroup" aria-labelledby="dur-lbl" id="dur-seg">'+[1,2,3,4].filter(n=>idx+n<=defs.length).map(n=>'<button type="button" role="radio" aria-checked="'+(n===1)+'" data-act="sheet-dur" data-v="'+n+'">'+n+' Std.</button>').join('')+'</div><p class="pnote" style="margin:-.1rem 0 1.1rem">Längere Einträge werden in die folgenden leeren Felder übernommen.</p>':'')
    +'<div id="plan-box"><div class="fl" id="dif-lbl">Wie schwierig wird das? <span style="font-weight:400;color:var(--muted)">(optional)</span></div><div class="wseg" role="radiogroup" aria-labelledby="dif-lbl" style="margin-bottom:1rem">'+['leicht','mittel','schwierig'].map((l,i)=>'<button type="button" role="radio" aria-checked="false" data-act="sheet-dif" data-v="'+(i+1)+'">'+l+'</button>').join('')+'</div>'
    +'<button type="button" class="donebtn" data-act="sheet-done" aria-pressed="false"><i class="tick"></i><span></span></button></div>'
@@ -2230,6 +2251,7 @@ function paintKind(){
   $('#act-lbl').textContent=sh.pl?'Was hast du vor?':'Was hast du gemacht?';
   $('#act-input').placeholder=sh.pl?'z. B. Einkaufen, Sport, Anruf':'z. B. Arbeit, Spaziergang, Mittagessen';
   $('#plan-box').hidden=!sh.pl;
+  paintSugg();
   root.querySelectorAll('[data-act="sheet-dif"]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===sh.dif));
   root.querySelectorAll('[data-act="sheet-dur"]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.v===sh.dur));
   const db=$('.donebtn');db.setAttribute('aria-pressed',sh.dn?'true':'false');db.lastChild.textContent=sh.dn?'Erledigt':'Noch offen, tippe zum Abhaken';
