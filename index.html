@@ -242,6 +242,9 @@ button.tick[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink
 .lv i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3}
 .lv i.on{opacity:1}
 .chipwrap{display:inline-flex;align-items:center;gap:2px}
+.ckbtns{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;flex-basis:100%}
+.ckbtns .btn{flex:1 1 0;padding-inline:.6rem}
+.ckbtns .pnote{flex-basis:100%;margin:0}
 .chipx{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:grid;place-items:center}
 .chipx:hover{background:var(--neg-soft);color:var(--neg)}
 .customform{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
@@ -726,6 +729,7 @@ const svg=(p,f,sz)=>'<svg viewBox="0 0 24 24" width="'+(sz||18)+'" height="'+(sz
 const ICO={
   l:svg('<path d="m15 18-6-6 6-6"/>'), r:svg('<path d="m9 18 6-6-6-6"/>'),
   x:svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+  more:svg('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'),
   cal:svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15l2.5 2.5L16 13"/>'),
   face:svg('<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/>'),
   moon:svg('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>','currentColor'),
@@ -795,6 +799,7 @@ async function loadSettings(){
   let s=null;
   if(store.mode==='cloud'){try{const sn=await store.db.doc(wpath('settings')).get();if(sn.exists)s=clone(sn.data())}catch(e){store.err=true}}
   if(!s)s=readLocal('settings');
+  state.ck={};if(s&&s.ck&&typeof s.ck==='object')for(const k in s.ck)if(s.ck[k]==='pos'||s.ck[k]==='neg')state.ck[k]=s.ck[k];
   state.custom=Array.isArray(s&&s.custom)?s.custom.filter(x=>typeof x==='string'&&!POS.concat(NEG).some(y=>y.toLowerCase()===x.trim().toLowerCase())):[];
   const k=s&&s.kit;state.kit={h:[],m:[],l:[],p:[],w:[],f:[],s:[],r:[]};if(k&&typeof k==='object')['h','m','l','p','w','f','s','r'].forEach(g=>{if(Array.isArray(k[g]))state.kit[g]=k[g].filter(x=>typeof x==='string')});
   const gr=s&&s.grid;state.grid={mode:gr&&gr.mode==='24'?'24':'day',start:gr&&num(gr.start)?gr.start:6};
@@ -834,7 +839,7 @@ function scheduleSettings(){dirtySet=true;setStatus('pending');clearTimeout(save
 function flush(){
   clearTimeout(saveTimer);
   if(!dirty&&!dirtySet)return chain;
-  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),mods:state.mods?clone(state.mods):null,kit:clone(state.kit),grid:clone(state.grid),wt:state.wt,thFull:!!state.thFull,vals:clone(state.vals),eat:clone(state.eatCfg),act:{list:Object.keys(state.act).filter(n=>state.act[n]&&(state.act[n].p!=null||state.act[n].f!=null)).map(n=>({n:n,p:state.act[n].p,f:state.act[n].f})),own:clone(state.actOwn)}}:null;
+  const key=state.weekKey,pd=dirty?clone(state.data):null,ps=dirtySet?{custom:clone(state.custom),ck:clone(state.ck||{}),mods:state.mods?clone(state.mods):null,kit:clone(state.kit),grid:clone(state.grid),wt:state.wt,thFull:!!state.thFull,vals:clone(state.vals),eat:clone(state.eatCfg),act:{list:Object.keys(state.act).filter(n=>state.act[n]&&(state.act[n].p!=null||state.act[n].f!=null)).map(n=>({n:n,p:state.act[n].p,f:state.act[n].f})),own:clone(state.actOwn)}}:null;
   dirty=false;dirtySet=false;
   chain=chain.then(async()=>{
     let ok=true;
@@ -900,7 +905,8 @@ function emoCounts(days){
   const all=POS.concat(NEG,state.custom);
   return Object.keys(c).sort((a,b)=>c[b]-c[a]||all.indexOf(a)-all.indexOf(b)).map(n=>({name:n,n:c[n],lv:lv[n]?lv[n].reduce((a,b)=>a+b,0)/lv[n].length:null}));
 }
-const gcls=n=>POS.indexOf(n)>-1?'pos':NEG.indexOf(n)>-1?'neg':'oth';
+const gcls=n=>POS.indexOf(n)>-1?'pos':NEG.indexOf(n)>-1?'neg':((state.ck||{})[n]||'oth');
+const cuOf=k=>state.custom.filter(n=>((state.ck||{})[n]||'oth')===k);
 
 /* ---------- Rendering ---------- */
 const app=$('#app');
@@ -1158,10 +1164,12 @@ function emoHTML(){
   if(todayIdx()===0&&d===0&&new Date().getHours()<MORNING_UNTIL)h+='<p style="margin:1rem 0 0"><button class="chipbtn" data-act="emo-lastsun">Gestern, Sonntag, nachtragen</button></p>';
   h+='<div class="group"><h3>'+(isToday(d)?'Heute':isYesterday(d)?'Gestern, '+DAYS[d]:DAYS[d])+': Was hast du gespürt?</h3><div class="lvkey" aria-label="So gibst du die Stärke an">'+[1,2,3].map(l=>'<span><span class="lv" aria-hidden="true">'+[1,2,3].map(i=>'<i'+(i<=l?' class="on"':'')+'></i>').join('')+'</span>'+l+'× tippen: '+LEVELS[l-1]+'</span>').join('')+'<span>4× tippen: entfernen</span></div></div>';
   if(used('emo'))h=h.replace(/<div class="lvkey"[\s\S]*?<span>4× tippen: entfernen<\/span><\/div>/,'<p class="pnote" style="margin:.2rem 0 0">Mehrmals tippen = stärker, 4× = entfernen</p>');
-  h+='<div class="group" style="margin-top:.4rem"><h3>Angenehme Gefühle</h3><div class="chips">'+POS.map(n=>chipHTML(n,'pos',d)).join('')+'</div></div>';
-  h+='<div class="group"><h3>Unangenehme Gefühle</h3><div class="chips">'+NEG.map(n=>chipHTML(n,'neg',d)).join('')+'</div></div>';
-  h+='<div class="group"><h3>Andere Gefühle</h3><div class="chips">'+state.custom.map(n=>'<span class="chipwrap">'+chipHTML(n,'oth',d)+'<button class="chipx" data-act="custom-del" data-name="'+esc(n)+'" aria-label="'+esc(n)+' aus der Liste entfernen">'+ICO.x+'</button></span>').join('')+'</div>'
-   +'<form class="customform" id="custom-form"><label class="sr" for="custom-input">Eigenes Gefühl</label><input type="text" id="custom-input" data-fk="custominput" maxlength="30" autocomplete="off" placeholder="Eigenes Gefühl hinzufügen" value="'+esc(state.customDraft)+'"><button class="btn" type="submit">Hinzufügen</button></form></div>';
+  const cw=(n,k)=>'<span class="chipwrap">'+chipHTML(n,k,d)+'<button class="chipx" data-act="custom-opt" data-name="'+esc(n)+'" aria-label="'+esc(n)+': zuordnen oder entfernen">'+ICO.more+'</button></span>';
+  h+='<div class="group" style="margin-top:.4rem"><h3>Angenehme Gefühle</h3><div class="chips">'+POS.map(n=>chipHTML(n,'pos',d)).join('')+cuOf('pos').map(n=>cw(n,'pos')).join('')+'</div></div>';
+  h+='<div class="group"><h3>Unangenehme Gefühle</h3><div class="chips">'+NEG.map(n=>chipHTML(n,'neg',d)).join('')+cuOf('neg').map(n=>cw(n,'neg')).join('')+'</div></div>';
+  const oth=cuOf('oth');
+  h+='<div class="group"><h3>'+(oth.length?'Andere Gefühle':'Eigenes Gefühl')+'</h3>'+(oth.length?'<div class="chips">'+oth.map(n=>cw(n,'oth')).join('')+'</div>':'')
+   +'<form class="customform" id="custom-form"><label class="sr" for="custom-input">Eigenes Gefühl</label><input type="text" id="custom-input" data-fk="custominput" maxlength="30" autocomplete="off" placeholder="Eigenes Gefühl hinzufügen" value="'+esc(state.customDraft)+'"><div class="ckbtns"><span class="pnote">Hinzufügen als</span><button class="btn" type="submit" data-k="pos">angenehm</button><button class="btn" type="submit" data-k="neg">unangenehm</button></div></form></div>';
   h+='<div class="notes"><label class="fl" for="note">Notiz zum Tag (optional)</label><textarea id="note" maxlength="600" placeholder="Was hat diese Gefühle ausgelöst?">'+esc(D.notes[d]||'')+'</textarea></div></section>';
   const top=emoCounts().slice(0,6);
   h+='<section class="card"><div class="planhead"><div><h2>Wochenüberblick</h2><p>Häufigste Gefühle und alle Tage auf einen Blick. Tippe auf einen Kreis, um ihn zu ändern.</p></div></div>';
@@ -1171,7 +1179,7 @@ function emoHTML(){
   h+='</tr></thead><tbody>';
   const grp=(title,list,cls)=>{if(!list.length)return;h+='<tr class="gh"><th colspan="8">'+title+'</th></tr>';
     list.forEach(n=>{h+='<tr><th class="rn" scope="row">'+esc(n)+'</th>';for(let i=0;i<7;i++){const on=emoOf(i).indexOf(n)>-1;h+='<td><button class="dot '+cls+'" data-act="emodot" data-name="'+esc(n)+'" data-d="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(n)+', '+DAYS[i]+'" data-fk="m:'+esc(n)+':'+i+'"></button></td>'}h+='</tr>'})};
-  grp('Angenehme Gefühle',POS,'pos');grp('Unangenehme Gefühle',NEG,'neg');grp('Andere',state.custom,'oth');
+  grp('Angenehme Gefühle',POS.concat(cuOf('pos')),'pos');grp('Unangenehme Gefühle',NEG.concat(cuOf('neg')),'neg');grp('Andere',cuOf('oth'),'oth');
   h+='</tbody></table></div>'+infoHTML('emo')+'</section></div>';
   return h;
 }
@@ -1528,7 +1536,7 @@ function eatStats(S){
   S.days.forEach(dd=>{const t=dd.eat.filter(x=>x.st!=='skip').map(x=>tmin(x.tm)).filter(v=>v!=null).sort((a,b)=>a-b);for(let i=1;i<t.length;i++)if(t[i]-t[i-1]>240)gaps++});
   return{lc:E.filter(x=>x.lc).length,x:E.filter(x=>x.x).length,cp:E.filter(x=>cpOf(x).length).length,skip:E.filter(x=>x.st==='skip').length,planned:E.filter(x=>x.m&&x.st).length,gaps:gaps};
 }
-function emoPos(S){let p=0,n=0;S.emo.forEach(x=>x.names.forEach(nm=>{if(POS.indexOf(nm)>-1){p++;n++}else if(NEG.indexOf(nm)>-1)n++}));return n?p/n*100:null}
+function emoPos(S){let p=0,n=0;S.emo.forEach(x=>x.names.forEach(nm=>{const c=gcls(nm);if(c==='pos'){p++;n++}else if(c==='neg')n++}));return n?p/n*100:null}
 const AREAS=[['plan','Wochenplan'],['emo','Gefühle'],['good','Positives Tagebuch'],['thought','Gedankenprotokolle'],['worry','Sorgen'],['ten','Spannung'],['sleep','Schlaf'],['eat','Essen']];
 function areaHas(S,id){return !!({plan:S.plan.length||S.reviews.length,emo:S.emo.length||S.notes.length,good:S.good.length,thought:S.thought.length,worry:S.worry.length,ten:S.ten.length||S.tenL.length,sleep:S.nights.length,eat:S.eatL.length})[id]}
 function filterS(S,ex){
@@ -1894,7 +1902,7 @@ function buildPdf(){
         columnStyles:Object.assign({0:{cellWidth:42}},...[1,2,3,4,5,6,7].map(i=>({[i]:{cellWidth:(W-2*M-42)/7}}))),
         didParseCell:h=>{if(h.section==='body'&&h.column.index>0&&!ds[h.column.index-1])h.cell.styles.fillColor=C.none},
         didDrawCell:h=>{if(h.section!=='body'||h.column.index===0)return;const d=ds[h.column.index-1],n=names[h.row.index];if(!d||d.emo.indexOf(n)<0)return;
-          const lv=(d.inten||{})[n]||0,r=lv?[0,.9,1.35,1.8][lv]:1.2;doc.setFillColor(...(POS.indexOf(n)>-1?[63,175,134]:NEG.indexOf(n)>-1?[214,96,124]:[150,160,160]));doc.circle(h.cell.x+h.cell.width/2,h.cell.y+h.cell.height/2,r,'F')}});
+          const lv=(d.inten||{})[n]||0,r=lv?[0,.9,1.35,1.8][lv]:1.2;doc.setFillColor(...(gcls(n)==='pos'?[63,175,134]:gcls(n)==='neg'?[214,96,124]:[150,160,160]));doc.circle(h.cell.x+h.cell.width/2,h.cell.y+h.cell.height/2,r,'F')}});
     });
     if(T&&S.notes.length){sub('Tagesnotizen');table({head:[['Datum','Notiz']],body:S.notes.map(x=>[dl(x.dt),pt(x.t)]),columnStyles:{0:{cellWidth:20},1:{cellWidth:W-2*M-20}}})}
   }
@@ -2470,8 +2478,13 @@ const H={
   emo:el=>{const d=+el.dataset.d,n=el.dataset.name,on=emoOf(d).indexOf(n)>-1,l=on?(levelOf(d,n)||1):0;setEmo(d,n,on?(l>=3?0:l+1):1)},
   emodot:el=>{const d=+el.dataset.d,n=el.dataset.name,on=emoOf(d).indexOf(n)>-1;if(on)setEmo(d,n,0);else{const a=emoOf(d).slice();a.push(n);state.data.emo[d]=a;scheduleSave();render()}},
   'emo-lastsun':async()=>{await changeWeek(addDays(state.weekStart,-7));state.emoDay=6;render()},
+  'custom-opt':el=>{const n=el.dataset.name,k=(state.ck||{})[n]||'oth';sh={type:'ck',name:n,fk:'custominput'};
+    showSheet(head('Eigenes Gefühl',n)+'<div class="fl" id="ck-lbl">Zuordnung</div><div class="wseg" role="radiogroup" aria-labelledby="ck-lbl">'+[['pos','angenehm'],['neg','unangenehm'],['oth','offen lassen']].map(x=>'<button type="button" role="radio" aria-checked="'+(k===x[0])+'" data-act="ck-set" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'
+      +'<p class="pnote" style="margin:.6rem 0 1.2rem">Die Zuordnung zählt im Rückblick beim Anteil angenehmer Gefühle mit.</p><button class="btn danger" data-act="custom-del" data-name="'+esc(n)+'">Aus der Liste entfernen</button><p class="pnote" style="margin:.4rem 0 0">Dabei werden auch die Einträge dieses Gefühls in dieser Woche gelöscht.</p>')},
+  'ck-set':el=>{const v=el.dataset.v;state.ck=state.ck||{};if(v==='oth')delete state.ck[sh.name];else state.ck[sh.name]=v;scheduleSettings();hideSheet();render()},
   'custom-del':el=>{
-    const n=el.dataset.name;state.custom=state.custom.filter(x=>x!==n);
+    if(sh&&sh.type==='ck')hideSheet();
+    const n=el.dataset.name;if(state.ck)delete state.ck[n];state.custom=state.custom.filter(x=>x!==n);
     for(const k in state.data.emo){state.data.emo[k]=state.data.emo[k].filter(x=>x!==n);if(!state.data.emo[k].length)delete state.data.emo[k]}
     for(const k in state.data.inten){delete state.data.inten[k][n];if(!Object.keys(state.data.inten[k]).length)delete state.data.inten[k]}
     scheduleSettings();scheduleSave();render();
@@ -2608,7 +2621,8 @@ document.addEventListener('submit',e=>{
   if(e.target.id!=='custom-form')return;e.preventDefault();
   const v=$('#custom-input').value.trim().slice(0,30);if(!v)return;
   const all=POS.concat(NEG,state.custom),ex=all.find(x=>x.toLowerCase()===v.toLowerCase()),name=ex||v;
-  if(!ex){state.custom.push(name);scheduleSettings()}
+  const k=e.submitter&&e.submitter.dataset?e.submitter.dataset.k:null;
+  if(!ex){state.custom.push(name);if(k==='pos'||k==='neg')(state.ck=state.ck||{})[name]=k;scheduleSettings()}
   state.customDraft='';
   if(emoOf(state.emoDay).indexOf(name)<0)setEmo(state.emoDay,name,1);else render();
   focusFk('custominput');
