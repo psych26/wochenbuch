@@ -591,7 +591,11 @@ input[type="time"]::-webkit-date-and-time-value,input[type="date"]::-webkit-date
 .qsb[aria-pressed="true"][data-v="ok"]{background:var(--eat);border-color:var(--eat);color:var(--eat-ink)}
 .qsb[aria-pressed="true"][data-v="diff"]{background:var(--m0-bg);border-color:var(--m0-bg);color:var(--m0-fg)}
 .qsb[aria-pressed="true"][data-v="skip"]{background:var(--neg-soft);border-color:var(--neg);color:var(--ink)}
-.paper{margin:2.2rem 0 0;padding:1.1rem 1.2rem;border:1.5px dashed var(--line-strong);border-radius:20px;display:grid;gap:.7rem}
+.paper{margin:2rem 0 0;padding:0 .2rem;display:grid;gap:.5rem}
+.paperh{margin:0;font-weight:700;color:var(--muted);font-size:.92rem}
+.ib{display:inline-grid;place-items:center;width:30px;height:30px;margin:-4px 0 -4px .45rem;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;color:var(--muted);font:italic 700 .9rem/1 Georgia,serif;vertical-align:middle;cursor:pointer;flex:none}
+.ib[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ibtext{margin:.5rem 0 .2rem;padding:.7rem .9rem;border-radius:14px;background:var(--surface-2);font-size:.92rem;line-height:1.45;color:var(--ink)}
 .paper h2{font-size:1.05rem;margin:0 0 .2rem}
 .paper .pnote{margin:0}
 .printrow{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem}
@@ -713,12 +717,14 @@ const INFO={
   eat:['Das Protokoll ist ein zentraler Teil der kognitiven Verhaltenstherapie bei Essstörungen. Es zeigt, wann und in welchen Situationen schwierige Momente entstehen, und hilft, ein regelmässiges Essmuster aufzubauen. Mit dem optionalen Essensplan übst du regelmässiges Essen. Trage möglichst direkt nach dem Essen ein, ohne Kalorien oder Gewicht. Am Anfang kann das ungewohnt oder unangenehm sein, das ist normal.','Fairburn (2008), Kognitive Verhaltenstherapie bei Essstörungen (CBT-E).'],
   worry:['Aufschreiben entlastet: Sorgen, die notiert sind und wenn möglich einen nächsten Schritt haben, kreisen abends weniger. In Studien schliefen Menschen nach einem solchen Aufschreiben schneller ein oder grübelten weniger. Am besten schon am frühen Abend, nicht erst im Bett.','Carney &amp; Waters (2006), Constructive Worry; Scullin et al. (2018).']
 };
+function ib(key,txt){const o=!!(state.ibOpen||{})[key];return {b:'<button type="button" class="ib" data-act="ib" data-v="'+key+'" aria-expanded="'+o+'" aria-controls="ib-'+key+'" aria-label="Erklärung anzeigen">i</button>',p:'<p class="ibtext" id="ib-'+key+'"'+(o?'':' hidden')+'>'+txt+'</p>'}}
 function infoHTML(id){const x=INFO[id];return '<details class="info"><summary>Wozu ist das gut?</summary><p>'+x[0]+'</p><p class="source">'+x[1]+'</p></details>'}
 const PRINTV={eat:[['diary','Esstagebuch'],['plan','Essensplan']],thought:[['short','Kurz, 2 Schritte'],['full','Ausführlich, 4 Schritte']]};
 function printRow(id){
   const ic=svg('<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/>');
   const vs=PRINTV[id]||[['',id==='act'?'Liste als PDF':'Vorlage als PDF']];
-  return '<section class="paper" aria-labelledby="paper-h"><div><h2 id="paper-h">Lieber auf Papier?</h2><p class="pnote">Eine leere Vorlage zum Ausdrucken und von Hand Ausfüllen. Sie erfasst dasselbe wie hier, deine Einträge sind nicht darin.</p></div>'
+  const pp=ib('paper-'+id,'Eine leere Vorlage zum Ausdrucken und von Hand Ausfüllen. Sie erfasst dasselbe wie hier, deine Einträge sind nicht darin.');
+  return '<section class="paper" aria-labelledby="paper-h"><p class="paperh" id="paper-h">Lieber auf Papier?'+pp.b+'</p>'+pp.p
     +'<div class="printrow">'+vs.map(v=>'<button class="chipbtn" data-act="print" data-v="'+id+'"'+(v[0]?' data-w="'+v[0]+'"':'')+'>'+ic+v[1]+'</button>').join('')+'</div><p class="pnote" id="print-msg-'+id+'" role="status" style="margin:0"></p></section>';
 }
 const MORNING_UNTIL=11;
@@ -936,8 +942,7 @@ function headerHTML(){
   if(state.view==='home'){
     return '<header class="top"><div class="toprow"><p class="eyebrow">'+greeting()+' · '+DAYS[(t.getDay()+6)%7]+', '+t.getDate()+'. '+ML[t.getMonth()]+'</p>'
       +(state.app==='available'?'<button class="chipbtn" data-act="app">Auf dem Computer installieren</button>':'')+'</div>'
-      +'<h1>Selbstbeobachtung</h1><p class="lede">Protokolle und Übungen, um besser zu verstehen, wie es dir geht. Für dich allein oder begleitend zu einer Therapie oder Beratung.</p>'
-      +'<div>'+statusHTML()+'</div></header>';
+      +'<h1>Selbstbeobachtung</h1>'+(state.introSeen?'':'<p class="lede">Protokolle und Übungen, um besser zu verstehen, wie es dir geht. Für dich allein oder begleitend zu einer Therapie oder Beratung.</p><div>'+statusHTML()+'</div>')+'</header>';
   }
   const ti=TITLES[state.view],wl=weekLabel(),cur=isCurrentWeek();
   const top='<header class="top sub"><a class="back" href="#" data-act="go" data-v="home">'+ICO.back+'Übersicht</a>'
@@ -995,9 +1000,10 @@ function todayItems(){
 function todayHTML(){
   const it=todayItems();if(!it.length)return '';
   const n=weekDaysFilled();
-  let h='<section class="card"><div class="planhead" style="margin-bottom:.8rem"><div><h2>Heute</h2><p>'+(n?'Diese Woche hast du an '+pl(n,'Tag','Tagen')+' etwas eingetragen. Schön, dass du dranbleibst.':'Was heute ansteht. Alles ist freiwillig.')+'</p></div></div><ul class="tdl">';
+  const tip=ib('today','<b>Tipp: Erinnerungen helfen.</b> Am leichtesten bleibst du dran, wenn dich dein Handy erinnert. Stell dir eine tägliche Erinnerung ein, zum Beispiel in der App «Erinnerungen» auf dem iPhone oder in Google Kalender auf Android: morgens fürs Schlaftagebuch, abends für Gefühle oder drei gute Dinge.');
+  let h='<section class="card"><div class="planhead" style="margin-bottom:.8rem"><div><h2>Heute'+tip.b+'</h2>'+tip.p+'<p>'+(n?'Diese Woche hast du an '+pl(n,'Tag','Tagen')+' etwas eingetragen. Schön, dass du dranbleibst.':'Was heute ansteht. Alles ist freiwillig.')+'</p></div></div><ul class="tdl">';
   it.forEach(x=>{h+='<li><button class="tdi'+(x.done?' done':'')+'" data-act="'+x.a+'" data-v="'+esc(x.v==null?'':String(x.v))+'"><span class="tck" aria-hidden="true"></span><span class="tx"><b>'+esc(x.t)+'</b>'+(x.s?'<small>'+esc(x.s)+'</small>':'')+'</span>'+ICO.r+'</button></li>'});
-  return h+'</ul><details class="info"><summary>Tipp: Erinnerungen helfen</summary><p>Am leichtesten bleibst du dran, wenn dich dein Handy erinnert. Stell dir eine tägliche Erinnerung ein, zum Beispiel in der App «Erinnerungen» auf dem iPhone oder in Google Kalender auf Android: morgens fürs Schlaftagebuch, abends für Gefühle oder drei gute Dinge.</p></details></section>';
+  return h+'</ul></section>';
 }
 function concernHTML(){
   if(!isCurrentWeek()||lsGet('wb1-concern-'+dstr(today0()))==='1')return '';
@@ -1123,15 +1129,16 @@ function patternsHTML(){
   for(const k in state.data.plan){const e=state.data.plan[k];if(num(e.m))days[+k.split('_')[0]].push(e.m)}
   const total=days.reduce((a,x)=>a+x.length,0),list=actGroups();
   const hasFE=list.some(g=>g.f!=null||g.e!=null);
-  let h='<section class="card patterns"><div class="planhead" style="margin:0"><div><h2>Muster der Woche</h2><p>Was tut dir gut, und wie stark schwankt deine Stimmung im Lauf des Tages?</p></div></div>';
+  const pi=ib('pat','Was tut dir gut, und wie stark schwankt deine Stimmung? Die Zahl bei einer Tätigkeit zeigt, wie oft sie bewertet wurde, oder ihren Durchschnitt. Mit mehr Einträgen werden die Muster verlässlicher.'),ri=ib('rng','Ein langer Balken heisst: Innerhalb eines Tages gab es grosse Unterschiede. Ein einzelner Punkt heisst: Es gab nur einen Wert.');
+  let h='<section class="card patterns"><div class="planhead" style="margin:0"><div><h2>Muster der Woche'+pi.b+'</h2>'+pi.p+'</div></div>';
   if(total<3&&!hasFE)return h+'<p class="pnote">Sobald du ein paar Einträge mit Stimmung hast, siehst du hier, welche Tätigkeiten mit guter oder schlechter Stimmung zusammenfallen.</p></section>';
   const up=topBy(list,'m',5,.5,true),down=topBy(list,'m',5,-.5,false);
   h+='<div class="pgrid"><div><h3>Hebt die Stimmung</h3>'+chipsOf(up,'pos',g=>g.mn+'×')+'</div><div><h3>Drückt die Stimmung</h3>'+chipsOf(down,'neg',g=>g.mn+'×')+'</div>';
   if(hasFE)h+='<div><h3>Viel Freude</h3>'+chipsOf(topBy(list,'f',5,5,true),'pos',g=>'Ø '+fmt1(g.f))+'</div><div><h3>Viel Erfolg</h3>'+chipsOf(topBy(list,'e',5,5,true),'pos',g=>'Ø '+fmt1(g.e))+'</div>';
-  h+='</div><p class="pnote">Die Zahl zeigt, wie oft eine Tätigkeit bewertet wurde, oder ihren Durchschnitt. Mit mehr Einträgen werden die Muster verlässlicher.</p>';
+  h+='</div>';
   if(total){
     const y=v=>8+(2-v)/4*84;
-    h+='<div><h3 class="h3s">Schwankung pro Tag</h3><div class="rng" role="img" aria-label="Tiefster und höchster Stimmungswert pro Tag"><div class="ax">'+MOODS.map(m=>'<span style="top:'+y(m.v)+'%">'+m.sym+'</span>').join('')+'</div>';
+    h+='<div><h3 class="h3s">Schwankung pro Tag'+ri.b+'</h3>'+ri.p+'<div class="rng" role="img" aria-label="Tiefster und höchster Stimmungswert pro Tag"><div class="ax">'+MOODS.map(m=>'<span style="top:'+y(m.v)+'%">'+m.sym+'</span>').join('')+'</div>';
     for(let d=0;d<7;d++){
       const a=days[d];let inner='';
       if(a.length){const mx=Math.max.apply(null,a),mn=Math.min.apply(null,a),cl=v=>MOODS.find(m=>m.v===v).cls;
@@ -1139,13 +1146,14 @@ function patternsHTML(){
         inner+='<i class="pt '+cl(mx)+'" style="top:'+y(mx)+'%"></i>';if(mx!==mn)inner+='<i class="pt '+cl(mn)+'" style="top:'+y(mn)+'%"></i>'}
       h+='<div class="col'+(isToday(d)?' today':'')+'"><div class="tr">'+inner+'</div><span>'+DS[d]+'</span></div>';
     }
-    h+='</div><p class="pnote" style="margin-top:.6rem">Ein langer Balken heisst: Innerhalb eines Tages gab es grosse Unterschiede. Ein einzelner Punkt heisst: Es gab nur einen Wert.</p></div>';
+    h+='</div></div>';
   }
   return h+'</section>';
 }
 function reviewHTML(){
   const r=state.data.review||{};
-  return '<section class="card"><div class="planhead"><div><h2>Wochenrückblick</h2><p>Zwei kurze Fragen, am besten am Ende der Woche.</p></div></div>'
+  const ri=ib('rev','Zwei kurze Fragen, am besten am Ende der Woche. Die Antworten erscheinen auch im Rückblick.');
+  return '<section class="card"><div class="planhead"><div><h2>Wochenrückblick'+ri.b+'</h2>'+ri.p+'</div></div>'
    +'<div class="stack"><div><label class="fl" for="review-good">Was hat mir diese Woche gutgetan?</label><textarea id="review-good" maxlength="800" placeholder="z. B. Spaziergang am Mittwoch, Treffen mit …">'+esc(r.good||'')+'</textarea></div>'
    +'<div><label class="fl" for="review-change">Was möchte ich nächste Woche anders machen?</label><textarea id="review-change" maxlength="800" placeholder="z. B. eine angenehme Aktivität fest einplanen">'+esc(r.change||'')+'</textarea></div></div></section>';
 }
@@ -2520,6 +2528,7 @@ const H={
   'invite-yes':()=>{state.mods=state.invite.ids.slice();state.invite=null;state.modsEdit=false;scheduleSettings();render()},
   'invite-no':()=>{state.invite=null;render()},
   'pro-link':()=>openProLink(),
+  ib:el=>{const k=el.dataset.v,o=!(state.ibOpen=state.ibOpen||{})[k];state.ibOpen[k]=o;el.setAttribute('aria-expanded',String(o));const t=$('#ib-'+k);if(t)t.hidden=!o},
   'a2hs-how':()=>openA2hs(),
   'a2hs-hide':()=>{lsSet('wb1-a2hs','1');render()},
   'a2hs-go':()=>{if(!a2hsEvt)return;const e=a2hsEvt;a2hsEvt=null;try{e.prompt();e.userChoice.then(r=>{if(r&&r.outcome==='accepted')lsSet('wb1-a2hs','1');render()})}catch(x){render()}},
